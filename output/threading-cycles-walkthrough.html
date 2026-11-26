@@ -1,0 +1,373 @@
+<section id="threading-cycles-walkthrough" aria-label="G92、G76、G32 外螺纹刀路对比">
+  <style>
+    #threading-cycles-walkthrough {
+      color: var(--foreground, CanvasText);
+      --motion: var(--viz-series-1, var(--chart-1, LinkText));
+      --structure: var(--muted-foreground, GrayText);
+      --edge: var(--border, GrayText);
+      display: grid;
+      gap: 6px;
+    }
+    #threading-cycles-walkthrough .choices,
+    #threading-cycles-walkthrough .steps,
+    #threading-cycles-walkthrough .values {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+    }
+    #threading-cycles-walkthrough .values { gap: 2px 12px; }
+    #threading-cycles-walkthrough .plots {
+      display: grid;
+      grid-template-columns: 1.58fr 1fr;
+      gap: 12px;
+    }
+    #threading-cycles-walkthrough figure { min-width: 0; margin: 0; }
+    #threading-cycles-walkthrough figcaption { font-weight: 500; }
+    #threading-cycles-walkthrough .plot { width: 100%; height: 134px; display: block; }
+    #threading-cycles-walkthrough .plot text { fill: currentColor; font-size: 12px; }
+    #threading-cycles-walkthrough .plot .muted { fill: var(--structure); }
+    #threading-cycles-walkthrough .plot .mark { fill: var(--motion); }
+    #threading-cycles-walkthrough code { overflow-wrap: anywhere; }
+    @media (max-width: 585px) {
+      #threading-cycles-walkthrough .plots { grid-template-columns: 1fr; gap: 1px; }
+      #threading-cycles-walkthrough .plot { height: 104px; }
+    }
+  </style>
+  <div class="choices">
+    <div class="btn-group" role="group" aria-label="螺纹指令">
+      <button type="button" class="btn btn-sm" data-mode="G92" aria-pressed="true">G92</button>
+      <button type="button" class="btn btn-sm" data-mode="G76" aria-pressed="false">G76</button>
+      <button type="button" class="btn btn-sm" data-mode="G32" aria-pressed="false">G32</button>
+    </div>
+    <label for="threading-pass" class="text-small">刀次</label>
+    <select class="form-select" id="threading-pass"></select>
+  </div>
+  <div class="steps">
+    <button type="button" class="btn btn-sm btn-primary" data-play>播放</button>
+    <button type="button" class="btn btn-sm" data-step="-1" aria-label="上一段">‹</button>
+    <button type="button" class="btn btn-sm" data-step="1" aria-label="下一段">›</button>
+    <div class="btn-group" role="group" aria-label="走刀段">
+      <button type="button" class="btn btn-sm" data-segment="0">P0→P1</button>
+      <button type="button" class="btn btn-sm" data-segment="1">P1→P2</button>
+      <button type="button" class="btn btn-sm" data-segment="2">P2→P3</button>
+      <button type="button" class="btn btn-sm" data-segment="3">P3→P0</button>
+    </div>
+  </div>
+  <div class="plots">
+    <figure>
+      <figcaption id="threading-side-caption">纵剖 · 刀尖相对棒料</figcaption>
+      <svg class="plot" data-side role="img" aria-labelledby="threading-side-caption"></svg>
+    </figure>
+    <figure>
+      <figcaption id="threading-tooth-caption">牙槽放大 · 60° 理论尖刀</figcaption>
+      <svg class="plot" data-tooth role="img" aria-labelledby="threading-tooth-caption"></svg>
+    </figure>
+  </div>
+  <div class="text-small">
+    <div aria-live="polite"><strong data-action></strong> <code data-code></code></div>
+    <div class="values tabular-nums" data-values aria-label="实时坐标和切深"></div>
+  </div>
+  <script>
+  (() => {
+    const root = document.getElementById("threading-cycles-walkthrough");
+    const get = (which) => root.querySelector(which);
+    const side = get("[data-side]");
+    const tooth = get("[data-tooth]");
+    const passField = get("#threading-pass");
+    const playButton = get("[data-play]");
+    const modeButtons = [...root.querySelectorAll("[data-mode]")];
+    const stepButtons = [...root.querySelectorAll("[data-step]")];
+    const segmentButtons = [...root.querySelectorAll("[data-segment]")];
+
+    const lead = 1.5;
+    const stock = { z0: 0, chamfer: 0.5, grooveStart: 15, grooveEnd: 18, rGroove: 3.9, rOuter: 4.925 };
+    const cycle = { r: 6, z: -3, end: 16.5, depth: 0.9, finish: 0.05, first: 0.25, min: 0.05 };
+    const tanHalf = Math.tan(Math.PI / 6);
+    const manualDepths = [0.250, 0.425, 0.575, 0.700, 0.800, 0.850, 0.900];
+    const actions = ["切入到本刀深度", "主轴同步车牙", "径向让出槽口", "快速返回起点"];
+    const lengths = [480, 2100, 460, 820];
+    const starts = [0, 1, 2, 3];
+    const ends = [1, 2, 3, 0];
+    const fine = (x) => x.toFixed(3);
+    const xAt = (depth) => 2 * (stock.rOuter - depth);
+    const percent = (start, end, proportion) => start + (end - start) * proportion;
+
+    function automaticPasses() {
+      const roughEnd = cycle.depth - cycle.finish;
+      const passes = [];
+      let depth = 0;
+      for (let n = 1; depth < roughEnd; n += 1) {
+        depth = Math.min(roughEnd, Math.max(depth + cycle.min, cycle.first * Math.sqrt(n)));
+        passes.push({ depth, label: depth === roughEnd ? "粗切到位" : "模拟粗切 " + n });
+      }
+      passes.push(
+        { depth: cycle.depth, label: "精切 1" },
+        { depth: cycle.depth, label: "精切 2" }
+      );
+      return passes;
+    }
+
+    const manualPasses = manualDepths.map((depth, i) => ({ depth, label: "第 " + (i + 1) + " 刀" }));
+    const passesByMode = { G92: manualPasses, G76: automaticPasses(), G32: manualPasses };
+    let mode = "G92";
+    let passIndex = 0;
+    let segment = 1;
+    let fraction = 1;
+    let playing = false;
+    let animation = 0;
+
+    function pointsFor(depth) {
+      const startZ = cycle.z + (mode === "G76" ? depth * tanHalf : 0);
+      const radius = stock.rOuter - depth;
+      return [[cycle.z, cycle.r], [startZ, radius], [cycle.end, radius], [cycle.end, cycle.r]];
+    }
+
+    function sample(points) {
+      const start = points[starts[segment]];
+      const end = points[ends[segment]];
+      return [percent(start[0], end[0], fraction), percent(start[1], end[1], fraction)];
+    }
+
+    function ncLine(pass) {
+      if (mode === "G76") return "G76 X8.050 Z16.5 R0.0 P900 Q250 F1.5";
+      if (mode === "G92") {
+        return passIndex === 0 ? "G92 X" + fine(xAt(pass.depth)) + " Z16.5 R0.0 F1.5" : "X" + fine(xAt(pass.depth));
+      }
+      return ["G00 X" + fine(xAt(pass.depth)), "G32 Z16.5 F1.5", "G00 X12.0", "G00 Z-3.0"][segment];
+    }
+
+    function plotSize(svg) {
+      const { width, height } = svg.getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      return { width, height };
+    }
+
+    const line = (a, b, color, width = 1, dash = "") =>
+      '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] +
+      '" stroke="' + color + '" stroke-width="' + width + '" stroke-dasharray="' + dash + '"/>';
+    const poly = (points, fill, stroke, width = 1, opacity = 1) =>
+      '<polyline points="' + points.map((p) => p.join(",")).join(" ") +
+      '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + width + '" opacity="' + opacity + '"/>';
+    const label = ([x, y], value, anchor = "start", cls = "") =>
+      '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" class="' + cls + '">' + value + '</text>';
+
+    function drawSide(points, cursor) {
+      const { width, height } = plotSize(side);
+      const scale = Math.min((width - 20) / 26.75, (height - 53) / 3.2);
+      const map = ([z, r]) => [width - 10 - (z + 4.5) * scale, 19 + (6.35 - r) * scale];
+      const boundary = [
+        [stock.z0, 3.45], [stock.z0, stock.rOuter - stock.chamfer],
+        [stock.chamfer, stock.rOuter], [stock.grooveStart, stock.rOuter],
+        [stock.grooveStart, stock.rGroove], [stock.grooveEnd, stock.rGroove],
+        [stock.grooveEnd, 6], [21.25, 6], [21.25, 3.45], [stock.z0, 3.45]
+      ];
+      const edge = "var(--edge)";
+      const ink = "var(--motion)";
+      const first = map(points[starts[segment]]);
+      const last = map(points[ends[segment]]);
+      const pos = map(cursor);
+      const pointLabels = [
+        [-5, -6, "end"], [6, 17, "end"], [-6, 29, "end"], [-5, -6, "end"]
+      ];
+
+      let html = poly(boundary.map(map), "var(--muted, transparent)", edge);
+      const [partLeft, partRight] = [map([21.25, 3.56])[0], map([0, 3.56])[0]];
+      const axisY = height - 17;
+      html += line([partLeft, axisY], [partRight, axisY], edge);
+      html += label([partLeft, axisY - 6], "← +Z", "start", "muted");
+      for (const z of [18, 15, 0]) {
+        const [x] = map([z, 0]);
+        html += line([x, axisY - 3], [x, axisY + 3], edge);
+        html += label([x, height - 2], "Z" + z, "middle", "muted");
+      }
+      html += label([width - 72, 12], "↑ 径向", "end", "muted");
+      for (let i = 0; i < 4; i += 1) {
+        html += line(map(points[starts[i]]), map(points[ends[i]]),
+          "var(--structure)", 1.1, i === 1 ? "" : "4 4");
+      }
+      html += line(first, last, ink, 1.5, segment === 1 ? "" : "4 4");
+      html += line(first, pos, ink, 2.3, segment === 1 ? "" : "4 4");
+      points.forEach((point, i) => {
+        const [x, y] = map(point);
+        const [dx, dy, anchor] = pointLabels[i];
+        html += '<circle cx="' + x + '" cy="' + y + '" r="2.1" fill="var(--foreground, CanvasText)"/>';
+        html += label([x + dx, Math.min(y + dy, axisY - 6)], "P" + i, anchor, i === ends[segment] ? "mark" : "");
+      });
+      html += '<circle cx="' + pos[0] + '" cy="' + pos[1] + '" r="4" fill="' + ink + '"/>';
+      side.innerHTML = html;
+    }
+
+    function drawTooth(depth, previous, cutHere) {
+      const { width, height } = plotSize(tooth);
+      const center = width / 2;
+      const scale = Math.min((height - 39) / cycle.depth, (width - 24) / (lead + 0.20));
+      const crown = 15;
+      const map = ([z, h]) => [center - z * scale, crown + h * scale];
+      const profile = (h, shift) => [
+        [shift + h * tanHalf, 0], [shift, h], [shift - h * tanHalf, 0]
+      ].map(map);
+      const shift = (h) => mode === "G76" ? (h - cycle.depth) * tanHalf : 0;
+      const left = map([cycle.depth * tanHalf, 0]);
+      const right = map([-cycle.depth * tanHalf, 0]);
+      const nextCrest = lead * 0.5;
+      let html = line(map([nextCrest, 0]), left, "var(--structure)");
+      html += line(right, map([-nextCrest, 0]), "var(--structure)");
+      html += poly(profile(cycle.depth, 0), "none", "var(--edge)", 1.3);
+      html += line(map([0, 0]), map([0, cycle.depth]), "var(--edge)", 1, "2 4");
+      if (previous > 0) html += poly(profile(previous, shift(previous)), "none", "var(--structure)", 1.25, 0.75);
+      const currentProfile = profile(depth, shift(depth));
+      html += line(currentProfile[0], currentProfile[1], "var(--motion)", 2.3, cutHere ? "" : "4 3");
+      html += line(currentProfile[1], currentProfile[2], "var(--motion)", 2.3, cutHere ? "" : "4 3");
+      const [x, y] = currentProfile[1];
+      html += '<circle cx="' + x + '" cy="' + y + '" r="3.1" fill="var(--motion)"/>';
+      html += label([12, height - 2], cutHere ? "实线 · 本刀已过截面" : "虚线 · 本刀待切", "start", "mark");
+      tooth.innerHTML = html;
+    }
+
+    function render() {
+      const passes = passesByMode[mode];
+      const pass = passes[passIndex];
+      const previous = passIndex === 0 ? 0 : passes[passIndex - 1].depth;
+      const points = pointsFor(pass.depth);
+      const cursor = sample(points);
+      const cutHere = segment > 1 || (segment === 1 && cursor[0] >= stock.grooveStart / 2);
+      drawSide(points, cursor);
+      drawTooth(pass.depth, previous, cutHere);
+      get("[data-values]").textContent = "X " + fine(cursor[1] * 2) + " · Z " + fine(cursor[0]) +
+        "　r " + fine(cursor[1]) + "　本刀单边 " + fine(pass.depth - previous) +
+        "　截面余深 " + fine(cycle.depth - (cutHere ? pass.depth : previous)) + " mm";
+    }
+
+    function controls() {
+      const pass = passesByMode[mode][passIndex];
+      modeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
+      segmentButtons.forEach((button) =>
+        button.setAttribute("aria-pressed", String(Number(button.dataset.segment) === segment)));
+      playButton.textContent = playing ? "暂停" : "播放";
+      passField.value = String(passIndex);
+      const block = ncLine(pass) + ";";
+      const action = actions[segment];
+      if (get("[data-code]").textContent !== block) get("[data-code]").textContent = block;
+      if (get("[data-action]").textContent !== action) get("[data-action]").textContent = action;
+    }
+
+    function setPassChoices() {
+      passField.replaceChildren(...passesByMode[mode].map((pass, i) => {
+        const option = document.createElement("option");
+        option.value = String(i);
+        option.textContent = pass.label + " · X" + fine(xAt(pass.depth));
+        return option;
+      }));
+    }
+
+    function save() {
+      window.openai?.setWidgetState?.({
+        modelContent: { mode, pass: passesByMode[mode][passIndex].label, segment: "P" + segment + "→P" + ends[segment] },
+        privateContent: { mode, passIndex, segment }
+      })?.catch(() => {});
+    }
+
+    function restore(snapshot) {
+      const value = snapshot?.privateContent;
+      if (!value || !Object.hasOwn(passesByMode, value.mode)) return false;
+      if (!Number.isInteger(value.passIndex) || !passesByMode[value.mode][value.passIndex]) return false;
+      if (!Number.isInteger(value.segment) || !actions[value.segment]) return false;
+      ({ mode, passIndex, segment } = value);
+      fraction = 1;
+      return true;
+    }
+
+    function pause() {
+      playing = false;
+      cancelAnimationFrame(animation);
+    }
+
+    function advance(direction) {
+      const index = passIndex * 4 + segment + direction;
+      if (index < 0 || index >= passesByMode[mode].length * 4) return false;
+      passIndex = Math.floor(index / 4);
+      segment = index % 4;
+      return true;
+    }
+
+    function jump() {
+      fraction = 1;
+      controls();
+      render();
+      save();
+    }
+
+    function play() {
+      playing = true;
+      if (fraction === 1) fraction = 0;
+      let since = performance.now() - fraction * lengths[segment];
+      const tick = (now) => {
+        fraction = Math.min(1, (now - since) / lengths[segment]);
+        render();
+        if (fraction === 1) {
+          if (!advance(1)) {
+            pause();
+            controls();
+            save();
+            return;
+          }
+          since = now;
+          fraction = 0;
+          controls();
+        }
+        animation = requestAnimationFrame(tick);
+      };
+      controls();
+      animation = requestAnimationFrame(tick);
+    }
+
+    modeButtons.forEach((button) => button.addEventListener("click", () => {
+      if (mode === button.dataset.mode) return;
+      pause();
+      mode = button.dataset.mode;
+      passIndex = 0;
+      setPassChoices();
+      jump();
+    }));
+    passField.addEventListener("change", () => {
+      pause();
+      passIndex = Number(passField.value);
+      jump();
+    });
+    playButton.addEventListener("click", () => {
+      if (playing) {
+        pause();
+        controls();
+        save();
+      } else {
+        play();
+      }
+    });
+    stepButtons.forEach((button) => button.addEventListener("click", () => {
+      pause();
+      advance(Number(button.dataset.step));
+      jump();
+    }));
+    segmentButtons.forEach((button) => button.addEventListener("click", () => {
+      pause();
+      segment = Number(button.dataset.segment);
+      jump();
+    }));
+    window.addEventListener("openai:set_globals", (event) => {
+      if (!restore(event.detail?.globals?.widgetState)) return;
+      pause();
+      setPassChoices();
+      controls();
+      render();
+    });
+    restore(window.openai?.widgetState);
+    setPassChoices();
+    controls();
+    render();
+    const observer = new ResizeObserver(render);
+    observer.observe(side);
+    observer.observe(tooth);
+  })();
+  </script>
+</section>

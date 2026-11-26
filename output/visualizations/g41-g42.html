@@ -1,0 +1,159 @@
+<div id="g41-g42-land">
+  <div class="viz-controls" role="group" aria-label="选择独立的外圆教学示例">
+    <button type="button" class="btn" data-mode="G41" aria-pressed="true">G41　P0 → P1</button>
+    <button type="button" class="btn" data-mode="G42" aria-pressed="false">G42　P1 → P0</button>
+    <button type="button" class="btn" data-play>播放</button>
+  </div>
+  <div class="views">
+    <figure>
+      <figcaption>工件固定看刀尖</figcaption>
+      <svg data-view="part" role="img" aria-label="右端面为 Z0，正 Z 向左。台阶件下侧的刀尖圆弧与外圆相切。"></svg>
+    </figure>
+    <figure>
+      <figcaption>刀位固定看棒料</figcaption>
+      <svg data-view="machine" role="img" aria-label="同一局部以刀位为参照。主轴箱带棒料移动，棒料的轴向位移与相对走刀方向相反。"></svg>
+    </figure>
+  </div>
+  <div class="viz-row tabular-nums"><code data-line></code><span data-position></span><span>刀尖 R0.4 · 圆心 r5.4 mm</span></div>
+  <p class="text-small" data-side aria-live="polite"></p>
+  <span class="sr-only" aria-live="polite" data-status></span>
+</div>
+<style>
+  #g41-g42-land {display:grid; gap:calc(var(--font-size-base)*.55)}
+  #g41-g42-land .views {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:calc(var(--font-size-base)*.5)}
+  #g41-g42-land figure {min-width:0; margin:0}
+  #g41-g42-land .views svg {width:100%; height:126px; display:block; color:var(--foreground)}
+  #g41-g42-land .views text {fill:var(--foreground)}
+  #g41-g42-land .views .metal {fill:var(--muted)}
+  #g41-g42-land .views .edge {fill:none; stroke:var(--foreground); stroke-width:1.5}
+  #g41-g42-land .views .guide {stroke:var(--muted-foreground); stroke-dasharray:3 4; fill:none}
+  #g41-g42-land .views .nose {fill:none; stroke:var(--viz-series-1)}
+  #g41-g42-land .views .ink {fill:var(--viz-series-1)}
+  #g41-g42-land .views .surface-point {fill:var(--foreground)}
+  #g41-g42-land .views .moving-arrow {stroke:var(--viz-series-1); stroke-width:2; fill:none}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('g41-g42-land');
+  const controls = Array.from(root.querySelectorAll('[data-mode]'));
+  const play = root.querySelector('[data-play]');
+  const line = root.querySelector('[data-line]');
+  const position = root.querySelector('[data-position]');
+  const side = root.querySelector('[data-side]');
+  const status = root.querySelector('[data-status]');
+  const surfaceR = 5, noseR = 0.4, zStart = 1, zEnd = 3;
+  const profile = [[0, 5], [4, 5], [4, 6], [5.3, 6]];
+  const ns = 'http://www.w3.org/2000/svg';
+  let mode = 'G41', fraction = 0, frame = 0, startedAt = 0;
+  function shape(parent, tag, attrs, content) {
+    const el = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    if (content !== undefined) el.textContent = content;
+    parent.appendChild(el);
+    return el;
+  }
+  function build(svg) {
+    const machine = svg.dataset.view === 'machine';
+    const metal = shape(svg, 'polygon', {class:'metal'});
+    const edge = shape(svg, 'polyline', {class:'edge'});
+    const path = shape(svg, 'line', {class:'guide'});
+    const points = [zStart, zEnd].map((z, i) => ({
+      z, dot:shape(svg,'circle',{r:2.2,class:'surface-point'}),
+      text:shape(svg,'text',{'text-anchor':'middle',class:'text-small'},'P'+i)
+    }));
+    shape(svg, 'text', {x:4, y:14, class:'text-small'}, '← +Z　径向外 ↓');
+    const label = shape(svg, 'text', {'text-anchor':'middle',class:'text-small'});
+    const arrow = shape(svg, 'path', {class:'moving-arrow'});
+    const tool = shape(svg, 'g', {'data-nose':''});
+    const circle = shape(tool, 'circle', {class:'guide',cx:0,cy:0});
+    const lip = shape(tool, 'path', {class:'nose','stroke-width':2.3});
+    const center = shape(tool, 'circle', {class:'ink',cx:0,cy:0,r:2.5});
+    const contact = shape(tool, 'circle', {class:'ink',cx:0,r:2.6});
+    const radius = shape(tool, 'line', {class:'nose',x1:0,y1:0,x2:0});
+    const zZero = shape(svg,'text',{class:'text-small'},'Z0');
+    const partLabel = shape(svg,'text',{'text-anchor':'middle',class:'text-small'},'工件 Ø10');
+    let width, unit;
+    const y = r => 59 + (r - surfaceR) * unit;
+    function draw(z, sign) {
+      if (!width) return;
+      const fixedZ = machine ? z : 2;
+      const x = value => width / 2 - (value - fixedZ) * unit;
+      const centerY = y(surfaceR+noseR), surfaceY = y(surfaceR), radiusPx = noseR*unit;
+      const cropTop = 20;
+      const rim = profile.map(([pz,r]) => x(pz)+','+y(r)).join(' ');
+      edge.setAttribute('points',x(0)+','+cropTop+' '+rim);
+      metal.setAttribute('points',x(0)+','+cropTop+' '+rim+' '+x(5.3)+','+cropTop);
+      for (const [key,value] of Object.entries({x1:x(zStart),y1:centerY,x2:x(zEnd),y2:centerY})) path.setAttribute(key,value);
+      for (const p of points) {
+        p.dot.setAttribute('cx',x(p.z)); p.dot.setAttribute('cy',surfaceY);
+        p.text.setAttribute('x',x(p.z)); p.text.setAttribute('y',surfaceY-7);
+      }
+      zZero.setAttribute('x',x(0)+4); zZero.setAttribute('y',surfaceY-13);
+      partLabel.setAttribute('x',x(2)); partLabel.setAttribute('y',cropTop+14);
+      tool.setAttribute('transform','translate('+x(z)+' '+centerY+')');
+      tool.setAttribute('data-r',surfaceR+noseR);
+      circle.setAttribute('r',radiusPx);
+      const arcX = radiusPx*Math.sqrt(3)/2, arcY = -radiusPx/2;
+      lip.setAttribute('d','M '+(-arcX)+' '+arcY+' A '+radiusPx+' '+radiusPx+' 0 0 1 '+arcX+' '+arcY);
+      radius.setAttribute('y2',-radiusPx); contact.setAttribute('cy',-radiusPx);
+      const motion = machine ? sign : -sign;
+      const middle = width/2, yArrow = 117, stopX = middle + 24*motion;
+      arrow.setAttribute('d','M '+(middle-24*motion)+' '+yArrow+' H '+stopX+' m '+(-6*motion)+' -4 l '+(6*motion)+' 4 l '+(-6*motion)+' 4');
+      arrow.setAttribute('data-direction',motion);
+      label.setAttribute('x',middle); label.setAttribute('y',yArrow-10);
+      label.textContent = machine ? '棒料移动' : '相对走刀';
+    }
+    return {svg, draw, resize() {
+      width = svg.getBoundingClientRect().width || 320;
+      unit = Math.min(43,(width-20)/7.3);
+      svg.setAttribute('viewBox','0 0 '+width+' 126');
+    }};
+  }
+  const views = Array.from(root.querySelectorAll('[data-view]'), build);
+  function render() {
+    const forward = mode === 'G41', sign = forward ? 1 : -1;
+    const z = forward ? zStart+(zEnd-zStart)*fraction : zEnd-(zEnd-zStart)*fraction;
+    for (const view of views) view.draw(z, sign);
+    for (const button of controls) button.setAttribute('aria-pressed',button.dataset.mode === mode);
+    line.textContent = forward ? 'G41 已建立 · G01 W2.0' : 'G42 已建立 · G01 W-2.0';
+    position.textContent = '轮廓 X10.00　Z'+z.toFixed(2)+' mm';
+    const relation = forward ? '沿 +Z 看，圆心在左手边，工件在右手边。' : '沿 −Z 看，圆心在右手边，工件在左手边。';
+    if (side.textContent !== relation) side.textContent = relation;
+    play.textContent = frame ? '暂停' : fraction >= 1 ? '重播' : fraction > 0 ? '继续' : '播放';
+  }
+  function stop() { cancelAnimationFrame(frame); frame = 0; }
+  function remember() {
+    window.openai?.setWidgetState?.({modelContent:{mode},privateContent:{fraction}})?.catch(()=>{});
+  }
+  function restore(saved) {
+    if (!saved || !['G41','G42'].includes(saved.modelContent?.mode)) return;
+    stop();
+    mode = saved.modelContent.mode;
+    const value = saved.privateContent?.fraction;
+    fraction = Number.isFinite(value) ? Math.min(1,Math.max(0,value)) : 0;
+    render();
+  }
+  function tick(now) {
+    fraction = Math.min(1,(now-startedAt)/3000);
+    if (fraction >= 1) {frame = 0; status.textContent = '到达本例终点'; remember();}
+    else frame = requestAnimationFrame(tick);
+    render();
+  }
+  controls.forEach(button => button.addEventListener('click', () => {
+    stop(); mode = button.dataset.mode; fraction = 0; status.textContent = '';
+    render(); remember();
+  }));
+  play.addEventListener('click', () => {
+    if (frame) {stop(); render(); remember(); return;}
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fraction = fraction >= 1 ? 0 : 1; render(); remember(); return;
+    }
+    if (fraction >= 1) fraction = 0;
+    status.textContent = ''; startedAt = performance.now()-3000*fraction;
+    frame = requestAnimationFrame(tick); render();
+  });
+  window.addEventListener('openai:set_globals', e => restore(e.detail?.globals?.widgetState));
+  function resize() { for (const view of views) view.resize(); render(); }
+  new ResizeObserver(resize).observe(root); resize(); restore(window.openai?.widgetState);
+})();
+</script>
