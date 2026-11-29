@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>ESPRIT 2019 锥形台阶倒角件 零基础学习手册</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "STHeiti", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.68;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+  code, pre {
+    font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+    font-size: 9.2pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.45;
+    page-break-inside: avoid;
+  }
+  h1, h2, h3, h4 {
+    color: #0f172a;
+    margin-top: 1.1em;
+    margin-bottom: 0.45em;
+    page-break-after: avoid;
+  }
+  h1 {
+    font-size: 17pt;
+    border-bottom: 2.5px solid #1d4ed8;
+    padding-bottom: 6px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 13pt;
+    border-left: 4px solid #2563eb;
+    padding-left: 8px;
+    margin-top: 1.25em;
+  }
+  h3 {
+    font-size: 11.2pt;
+    color: #1e3a8a;
+  }
+  p {
+    margin: 0.45em 0;
+  }
+  ul, ol {
+    margin: 0.4em 0 0.7em 0;
+    padding-left: 1.5em;
+  }
+  li {
+    margin: 0.25em 0;
+  }
+  .chapter {
+    page-break-before: always;
+  }
+  .cover {
+    min-height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18mm 8mm 10mm 8mm;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 42%, #f8fafc 100%);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 9.5pt;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .cover-title {
+    font-size: 25pt;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    margin: 18px 0 10px 0;
+    border: none;
+    padding: 0;
+  }
+  .cover-sub {
+    font-size: 13pt;
+    color: #475569;
+    margin-bottom: 24px;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  .cover-meta td {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 10pt;
+  }
+  .cover-meta td:first-child {
+    width: 28%;
+    background: #eff6ff;
+    font-weight: 600;
+    color: #1e3a8a;
+  }
+  .cover-foot {
+    font-size: 9.5pt;
+    color: #64748b;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 10px;
+  }
+  .toc-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 14px 18px;
+    background: #f8fafc;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+  .toc-item:last-child {
+    border-bottom: none;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #94a3b8;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ctr {
+    text-align: center;
+  }
+  .tip, .warn, .note {
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin: 10px 0 12px 0;
+    font-size: 9.8pt;
+    page-break-inside: avoid;
+  }
+  .tip {
+    background: #ecfdf5;
+    border-left: 4px solid #10b981;
+  }
+  .warn {
+    background: #fff7ed;
+    border-left: 4px solid #f59e0b;
+  }
+  .note {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+  }
+  .box-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .fig {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px;
+    margin: 10px 0 14px 0;
+    background: #fafafa;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .fig img {
+    max-width: 100%;
+    max-height: 115mm;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 3px;
+  }
+  .fig-cap {
+    font-size: 9pt;
+    color: #475569;
+    margin-top: 6px;
+  }
+  .two-col {
+    display: flex;
+    gap: 10px;
+    page-break-inside: avoid;
+  }
+  .two-col .fig {
+    flex: 1;
+    margin: 6px 0 12px 0;
+  }
+  .two-col .fig img {
+    max-height: 75mm;
+  }
+  .tag-ok {
+    color: #047857;
+    font-weight: 700;
+  }
+  .tag-warn {
+    color: #b45309;
+    font-weight: 700;
+  }
+  .qa-item {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    page-break-inside: avoid;
+  }
+  .qa-q {
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .qa-a {
+    color: #334155;
+    margin-top: 4px;
+    font-size: 9.6pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 封面 ==================== -->
+<div class="cover">
+  <div>
+    <span class="cover-badge">零基础实操复盘与记忆手册</span>
+    <h1 class="cover-title">ESPRIT 2019 锥形台阶倒角件<br>零基础学习手册</h1>
+    <div class="cover-sub">从读图换算、坐标系映射、.EMS 机床装载到独立手工建模、剪裁凹弧与实体复检的完整闭环记录</div>
+
+    <table class="cover-meta">
+      <tr><td>整理日期</td><td>2026-11-29</td></tr>
+      <tr><td>CAM 软件</td><td>ESPRIT 2019 经典版（Build <code>19.19.191.2081</code>，运行于 Parallels Windows 11 虚拟机）</td></tr>
+      <tr><td>目标机床</td><td>津上 TSUGAMI S205A / S206A 走心机（同时备有 B0260TF、BO265、SB-20 机床文件）</td></tr>
+      <tr><td>练习零件</td><td>锥形台阶倒角件（<code>Ø16 × 35 mm</code>，含 <code>R0.60</code>、<code>C1</code>、锥面 <code>Ø9.08→Ø9.56→Ø12</code>、两处 <code>R0.50</code>）</td></tr>
+      <tr><td>主要产出文件</td><td>手工练习工程 <code>阶梯锥倒角_手工练习.esp</code>；参考脚本 <code>build_model.py</code>；参考模型 <code>锥形台阶倒角.step</code></td></tr>
+      <tr><td>适用场景</td><td>后续复习记忆、操作查表、同类回转轴/走心机零件建模复用</td></tr>
+    </table>
+  </div>
+
+  <div class="tip">
+    <span class="box-title">本手册阅读建议</span>
+    1. 每次新建走心机车削模型前，先花 1 分钟看<strong>第 3 章（红 X = 机床 Z）</strong>，避免再把零件摆到蓝箭头 Z 上。<br>
+    2. 动手画轮廓前，直接按<strong>第 2 章换算口诀</strong>和 <strong>第 5 章 12 点坐标表</strong>打点连线，画完天生顺着棒料。<br>
+    3. 遇到倒圆角选错边、串链失败或要挖内凹圆弧，直接翻<strong>第 6 章踩坑对照表</strong>与<strong>第 7 章自检标准</strong>。
+  </div>
+
+  <div class="cover-foot">
+    本手册严格基于 2026-11-29 实机操作、COM 接口实测数据及图纸核对结果编写；文中未在实机后处理上最终验证或尚待同步更新的条目，均已明确标注“待验证 / 待更新”。
+  </div>
+</div>
+
+<!-- ==================== 目录 ==================== -->
+<div class="chapter">
+  <h1>目录</h1>
+  <div class="toc-box">
+    <div class="toc-item"><span><strong>第 1 章　今日学习路线总览</strong></span><span>全流程脉络与阶段成果</span></div>
+    <div class="toc-item"><span><strong>第 2 章　读图与尺寸换算</strong></span><span>轴向闭合、12 点坐标、凹弧识图</span></div>
+    <div class="toc-item"><span><strong>第 3 章　ESPRIT 2019 坐标系（最重要）</strong></span><span>轴向映射、ZXY 旋转、基准点与 +Z 朝向</span></div>
+    <div class="toc-item"><span><strong>第 4 章　装载走心机 .EMS 机床文件</strong></span><span>存放路径、5 个文件、加载与验真</span></div>
+    <div class="toc-item"><span><strong>第 5 章　手工建模完整步骤（逐步操作）</strong></span><span>打点、连线、自动链特征、旋转、圆角与剪裁</span></div>
+    <div class="toc-item"><span><strong>第 6 章　踩坑与纠错记录（时间顺序）</strong></span><span>8 个实操坑点 + 手册纠偏说明</span></div>
+    <div class="toc-item"><span><strong>第 7 章　复检方法与最终结果</strong></span><span>面数/顶点实测、15 秒零瑕疵修法、文件清单</span></div>
+    <div class="toc-item"><span><strong>第 8 章　下次练习计划</strong></span><span>毛坯修正、车削轮廓、刀路与后处理验证</span></div>
+    <div class="toc-item"><span><strong>附录 A–D</strong></span><span>快捷键速查、菜单路径、文件目录表、10 道自测题与答案</span></div>
+  </div>
+
+  <div class="note">
+    <span class="box-title">今天最大的 3 个核心收获（先背这 3 条）</span>
+    <ul>
+      <li><strong>铁律 1（车削坐标方向）</strong>：ESPRIT 2019 经典版车削里，<strong>红箭头 X = 主轴/棒料轴线（机床 Z）</strong>、<strong>绿箭头 Y = 径向（机床 X）</strong>、<strong>蓝箭头 Z = 横向（机床 Y）</strong>。零件必须躺在 X 轴上，不要摆到蓝箭头 Z 上。</li>
+      <li><strong>铁律 2（串链命令规则）</strong>：中文版命令叫<strong>「自动链特征」</strong>，它<strong>只串你当前已经选中的线段</strong>，且最怕底边画重线；必须先 <code>Shift+单击</code> 或框选全部轮廓线，再点「自动链特征」。</li>
+      <li><strong>铁律 3（圆角与凹弧技巧）</strong>：倒圆角前开<strong>「子元素」</strong>；选圆柱面会两头同时倒圆，选端面只倒一圈边；遇到<strong>向里凹的 R0.50 圆弧</strong>，「实体倒圆角」倒不出来，要用<strong>「画圆 → 自动链特征 → 旋转剪裁 360°」</strong>一刀切出来。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 第 1 章 ==================== -->
+<div class="chapter">
+  <h1>第 1 章　今日学习路线总览</h1>
+  <p>今天从完全零基础开始，围绕「锥形台阶倒角件」完成了从识图、装机床到独立手工建模和模型复检的全部动作，整个推进过程共 11 个关键环节：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:7%;">序号</th>
+        <th style="width:20%;">阶段</th>
+        <th style="width:43%;">做了什么</th>
+        <th style="width:30%;">阶段产出 / 结论</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ctr">1</td>
+        <td>看懂工程图纸</td>
+        <td>核对三视图尺寸、总长 35、各级直径及倒角/圆角定义，换算成半剖面坐标</td>
+        <td>确认全部轴向尺寸闭合，列出 P0–P11 共 12 个轮廓点</td>
+      </tr>
+      <tr>
+        <td class="ctr">2</td>
+        <td>生成 cadkit 参考模型</td>
+        <td>用 Python <code>build123d</code> 编写 <code>build_model.py</code>，做 B-Rep 尺寸、体积与四视图校验</td>
+        <td>生成 <code>锥形台阶倒角.step</code> 与四视图校验图（后续需同步更新凹弧与朝向）</td>
+      </tr>
+      <tr>
+        <td class="ctr">3</td>
+        <td>导入与方向排查</td>
+        <td>将 STEP 导入 ESPRIT 后发现工件沿蓝箭头 <code>+Z</code> 伸出，与绿色棒料垂直</td>
+        <td>定位原因：默认按 <code>+Z</code> 建模，未按 ESPRIT 经典车削 <code>-X</code> 方向摆放</td>
+      </tr>
+      <tr>
+        <td class="ctr">4</td>
+        <td>搞清经典版坐标映射</td>
+        <td>通过实机窗口与 COM 接口读取 <code>LatheMachineSetup</code> 与工作平面定义</td>
+        <td>确认红 <code>X</code>=机床 <code>Z</code>、绿 <code>Y</code>=机床 <code>X</code>、蓝 <code>Z</code>=机床 <code>Y</code>；掌握 <code>ZXY</code> 绕 <code>Y</code> 轴转 <code>-90°</code></td>
+      </tr>
+      <tr>
+        <td class="ctr">5</td>
+        <td>装载走心机 .EMS 库</td>
+        <td>把 5 个走心机 <code>.EMS</code> 文件拷贝到 ESPRIT <code>Technology</code> 目录并加载进工程</td>
+        <td>主副双轴、3 组排刀、<code>Ø18.5</code> 棒料生效，学会 4 条加载验真标志</td>
+      </tr>
+      <tr>
+        <td class="ctr">6</td>
+        <td>零基础打点与连线</td>
+        <td>直接在 <code>XYZ + UVW</code> 平面按 <code>X∈[-35, 0], Y=D/2</code> 打出 12 个点并用「线段 2」封闭</td>
+        <td>12 个关键点坐标 100% 精准，天生顺着棒料无需再旋转</td>
+      </tr>
+      <tr>
+        <td class="ctr">7</td>
+        <td>解决「自动链特征」卡点</td>
+        <td>排查只串单段线的原因：命令先选再串，且底边重叠多画了 1 条线</td>
+        <td>删掉多余重线后，<code>Shift+单击</code> 串出 1 个完整的闭合 <code>1 链特征</code></td>
+      </tr>
+      <tr>
+        <td class="ctr">8</td>
+        <td>旋转 360° 成实体</td>
+        <td>用「旋转凸台／剪裁实体」选中闭合链和底部 <code>X</code> 轴中心线</td>
+        <td>成功生成封闭的 3D 阶梯锥轴实体</td>
+      </tr>
+      <tr>
+        <td class="ctr">9</td>
+        <td>倒圆角与误选排错</td>
+        <td>分别处理 <code>C1</code> 处多倒 <code>R0.60</code>、<code>Ø16</code> 后端面及 <code>Ø12</code> 锥面交界多倒圆角问题</td>
+        <td>总结出「点端面不点圆柱侧面」的防误选法则</td>
+      </tr>
+      <tr>
+        <td class="ctr">10</td>
+        <td>发现并挖出内凹 R0.50</td>
+        <td>对照原图放大确认 <code>Ø16</code> 台阶外缘为向里凹的弧，用画圆+旋转剪裁挖出</td>
+        <td>建立 <code>2 链特征</code>（<code>(-27, 8)</code> 半径 <code>0.5</code> 圆）并 <code>360°</code> 旋转剪裁成功</td>
+      </tr>
+      <tr>
+        <td class="ctr">11</td>
+        <td>实体几何自动复检</td>
+        <td>保存为 <code>阶梯锥倒角_手工练习.esp</code>，通过 COM 读取面类型与 16 个顶点坐标</td>
+        <td>主尺寸与 3 处圆角全部精准（仅 <code>X=-17</code> 留有 <code>0.01 mm</code> 微小残留）</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 第 2 章 ==================== -->
+<div class="chapter">
+  <h1>第 2 章　读图与尺寸换算</h1>
+
+  <h2>2.1 原图识别与尺寸完整性检查</h2>
+  <p>在任何 CAD/CAM 软件中开始画图前，第一步都是<strong>核对总长、确认每段串联尺寸是否闭合、把直径换算成半径、标出图纸未明确标注的地方</strong>。</p>
+
+  <div class="fig">
+    <img src="images/01_drawing.png" alt="锥形台阶倒角件原工程图纸">
+    <div class="fig-cap">图 2-1　锥形台阶倒角件工程图纸（三组视图联合给出全部定形与定位尺寸）</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>特征区间</th>
+        <th>图纸标注值</th>
+        <th>尺寸说明与换算校验</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>零件总长</td>
+        <td class="num"><code>35 mm</code></td>
+        <td>各段轴向累加：<code>1.45 + 9.55 + 6 + 10 + 8 = 35.00 mm</code>（完全闭合）</td>
+      </tr>
+      <tr>
+        <td>小端圆柱与端面圆角</td>
+        <td class="num"><code>Ø6</code>、长 <code>1.45</code>、<code>R0.60</code></td>
+        <td><code>R0.60</code> 从 <code>Ø4.8</code>（<code>Z=0</code>）过渡到 <code>Ø6</code>（<code>0.60 mm</code>），圆柱直段剩 <code>0.85 mm</code></td>
+      </tr>
+      <tr>
+        <td>前端倒角</td>
+        <td class="num"><code>C1</code></td>
+        <td><code>1.00 × 45°</code>，从 <code>Ø6</code> 扩径到 <code>Ø8</code>（轴向占 <code>1.00 mm</code>，从 <code>1.45</code> 到 <code>2.45</code>）</td>
+      </tr>
+      <tr>
+        <td>第二阶圆柱</td>
+        <td class="num"><code>Ø8</code>、<code>9.55</code>（含 <code>C1</code>）</td>
+        <td>从 <code>1.45</code> 量到台阶端面 <code>11.00</code>（<code>1.45 + 9.55 = 11.00</code>），<code>Ø8</code> 直段长 <code>8.55 mm</code></td>
+      </tr>
+      <tr>
+        <td>锥前小台阶与斜角</td>
+        <td class="num"><code>Ø9.08</code> → <code>Ø9.56</code></td>
+        <td><strong>【图纸未标、按假设处理】</strong>：图纸给出两处边缘直径 <code>Ø9.08</code> 和 <code>Ø9.56</code>，但未印 <code>C</code>/<code>R</code> 值；半径差 <code>(9.56 - 9.08) / 2 = 0.24 mm</code>，按 <code>0.24 × 45°</code> 倒角建模（轴向 <code>11.00 → 11.24</code>）</td>
+      </tr>
+      <tr>
+        <td>中间锥段</td>
+        <td class="num">跨度 <code>6</code>（<code>11 → 17</code>）</td>
+        <td>从 <code>(11.24, Ø9.56)</code> 锥扩到 <code>(17.00, Ø12)</code>，半锥角约 <code>11.96°</code>（总锥角约 <code>23.92°</code>）</td>
+      </tr>
+      <tr>
+        <td>中段圆柱</td>
+        <td class="num"><code>Ø12</code>、长 <code>10</code></td>
+        <td>从 <code>17.00</code> 到 <code>27.00</code></td>
+      </tr>
+      <tr>
+        <td><code>Ø12 → Ø16</code> 台阶双圆角</td>
+        <td class="num">内凹 <code>R0.50</code>、外缘凹 <code>R0.50</code></td>
+        <td><code>Ø12</code> 根部是常规内凹圆角 <code>R0.50</code>；<strong><code>Ø16</code> 外缘的 <code>R0.50</code> 也是向里凹的圆弧</strong>（详见 2.3 节）</td>
+      </tr>
+      <tr>
+        <td>大端圆柱</td>
+        <td class="num"><code>Ø16</code>、长 <code>8</code></td>
+        <td>从 <code>27.00</code> 到 <code>35.00</code>，大端后端面为锋利直角（无倒角）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.2 画图坐标换算两个口诀与 12 点坐标表</h2>
+  <div class="note">
+    <span class="box-title">半剖面换算口诀（直接照着输点，永远不会画反）</span>
+    <ul>
+      <li><strong>横向 <code>X</code></strong> = 离小端端面的距离，<strong>往棒料里面（向左）一律加负号</strong>（<code>0</code> 到 <code>-35</code>）；</li>
+      <li><strong>纵向 <code>Y</code></strong> = 图纸标注直径 <code>Ø</code> <strong>除以 <code>2</code></strong>（半径）；<code>Z</code> 坐标全部填 <code>0</code>。</li>
+      <li>三个 <code>R</code> 圆角（<code>R0.60</code> 与两处 <code>R0.50</code>）画直线骨架时<strong>先按尖角直角画</strong>，生成实体后再分别倒圆角或旋转剪裁。</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%;">点号</th>
+        <th class="num" style="width:12%;"><code>X</code> (mm)</th>
+        <th class="num" style="width:12%;"><code>Y</code> (mm)</th>
+        <th class="num" style="width:10%;"><code>Z</code> (mm)</th>
+        <th style="width:56%;">对应图纸位置与计算说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="ctr"><strong>P0</strong></td><td class="num"><code>0</code></td><td class="num"><code>0</code></td><td class="num"><code>0</code></td><td>小端端面中心（编程零点 / 全局原点）</td></tr>
+      <tr><td class="ctr"><strong>P1</strong></td><td class="num"><code>0</code></td><td class="num"><code>3</code></td><td class="num"><code>0</code></td><td>小端外缘（<code>Ø6 ÷ 2 = 3</code>）</td></tr>
+      <tr><td class="ctr"><strong>P2</strong></td><td class="num"><code>-1.45</code></td><td class="num"><code>3</code></td><td class="num"><code>0</code></td><td><code>Ø6</code> 圆柱终点 / <code>C1</code> 倒角起点</td></tr>
+      <tr><td class="ctr"><strong>P3</strong></td><td class="num"><code>-2.45</code></td><td class="num"><code>4</code></td><td class="num"><code>0</code></td><td><code>C1</code> 终点（<code>-1.45 - 1 = -2.45</code>）/ <code>Ø8</code> 起点（<code>Ø8 ÷ 2 = 4</code>）</td></tr>
+      <tr><td class="ctr"><strong>P4</strong></td><td class="num"><code>-11</code></td><td class="num"><code>4</code></td><td class="num"><code>0</code></td><td><code>Ø8</code> 终点（<code>1.45 + 9.55 = 11</code>，往左取负）</td></tr>
+      <tr><td class="ctr"><strong>P5</strong></td><td class="num"><code>-11</code></td><td class="num"><code>4.54</code></td><td class="num"><code>0</code></td><td>锥前立面顶端（<code>Ø9.08 ÷ 2 = 4.54</code>）</td></tr>
+      <tr><td class="ctr"><strong>P6</strong></td><td class="num"><code>-11.24</code></td><td class="num"><code>4.78</code></td><td class="num"><code>0</code></td><td>小斜角终点 / 锥面小端起点（<code>Ø9.56 ÷ 2 = 4.78</code>，<code>45°</code> 退 <code>0.24</code>）</td></tr>
+      <tr><td class="ctr"><strong>P7</strong></td><td class="num"><code>-17</code></td><td class="num"><code>6</code></td><td class="num"><code>0</code></td><td>锥面大端（<code>11 + 6 = 17</code>，<code>Ø12 ÷ 2 = 6</code>）</td></tr>
+      <tr><td class="ctr"><strong>P8</strong></td><td class="num"><code>-27</code></td><td class="num"><code>6</code></td><td class="num"><code>0</code></td><td><code>Ø12</code> 圆柱终点（<code>17 + 10 = 27</code>）</td></tr>
+      <tr><td class="ctr"><strong>P9</strong></td><td class="num"><code>-27</code></td><td class="num"><code>8</code></td><td class="num"><code>0</code></td><td><code>Ø16</code> 台阶外缘尖角（<code>Ø16 ÷ 2 = 8</code>；同时是凹弧剪裁圆心）</td></tr>
+      <tr><td class="ctr"><strong>P10</strong></td><td class="num"><code>-35</code></td><td class="num"><code>8</code></td><td class="num"><code>0</code></td><td>大端外缘（总长 <code>27 + 8 = 35</code>）</td></tr>
+      <tr><td class="ctr"><strong>P11</strong></td><td class="num"><code>-35</code></td><td class="num"><code>0</code></td><td class="num"><code>0</code></td><td>大端后端面中心（回中心轴）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 关键识图纠偏：<code>Ø16</code> 台阶外缘为什么是“内凹 R0.50”？</h2>
+  <div class="two-col">
+    <div style="flex:1.45;">
+      <p>如果只凭常规车床件经验扫一眼，很容易把 <code>Ø16</code> 靠 <code>Ø12</code> 那一侧的 <code>R0.50</code> 当成“外凸倒圆角”（也就是先在 <code>Ø16</code> 上倒圆角）。但把原图放大 4 倍后可以清楚看到：</p>
+      <ul>
+        <li><code>Ø16</code> 最外径直线一直水平延伸到垂直台阶线向左退 <code>0.50 mm</code> 的位置（<code>X = -27.5, Ø16</code>），形成一个<strong>锋利的凸尖角</strong>；</li>
+        <li>从 <code>(-27.5, Ø16)</code> 开始，轮廓<strong>向零件内部凹陷</strong>成 <code>1/4</code> 圆弧，圆心位于空气里的 <strong><code>(-27, 8)</code></strong>；</li>
+        <li>凹弧接到垂直台阶面上的 <code>(-27, Ø15)</code>，然后垂直往下走到 <code>Ø13</code>，再接 <code>Ø12</code> 根部的内凹 <code>R0.50</code>。</li>
+      </ul>
+      <p>这个发现直接决定了建模方法：普通「实体倒圆角」只能倒出外凸弧，<strong>向里凹的弧必须用旋转剪裁（或一开始就在草图里画圆弧剪去）</strong>才能做出来。</p>
+    </div>
+    <div class="fig" style="flex:0.85;">
+      <img src="images/09_shoulder_zoom.png" alt="原图Ø16台阶4倍放大">
+      <div class="fig-cap">图 2-2　原图右视图 <code>Ø16–Ø12</code> 台阶 4 倍放大：可见上下两处 <code>R0.50</code> 均向内凹</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 第 3 章 ==================== -->
+<div class="chapter">
+  <h1>第 3 章　ESPRIT 2019 坐标系（最重要）</h1>
+  <p>这是初学者在 ESPRIT 2019 经典版里最容易困惑、也最需要背牢的一章。很多用过 Mastercam、UG、Fusion 360 或新版 ESPRIT EDGE 的同学，一看到屏幕上的蓝色 <code>Z</code> 箭头就想把棒料顺着蓝箭头摆，结果一导入就和绿色毛坯差了 <code>90°</code>。</p>
+
+  <div class="two-col">
+    <div class="fig">
+      <img src="images/02_wrong_axis.png" alt="沿蓝色Z轴导入导致方向错误">
+      <div class="fig-cap">图 3-1　错误朝向：工件沿蓝箭头 <code>+Z</code> 伸出，与绿色棒料垂直</div>
+    </div>
+    <div class="fig">
+      <img src="images/03_rotated_ok.png" alt="旋转后顺着红X轴绿色棒料">
+      <div class="fig-cap">图 3-2　正确朝向：工件顺着红箭头 <code>-X</code> 躺在绿色棒料内部</div>
+    </div>
+  </div>
+
+  <h2>3.1 屏幕世界坐标 vs 车床 / 走心机 NC 坐标映射</h2>
+  <p>在 <strong>ESPRIT 2019 经典版车削模式</strong>中，屏幕三色坐标轴代表 CAD 世界坐标，与最终机床 NC 代码坐标存在固定映射（<strong>实机界面与 COM 接口实测确认</strong>，不同于 Mastercam / 新版 ESPRIT EDGE）：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ESPRIT 2019 屏幕世界轴</th>
+        <th>颜色</th>
+        <th>对应车床 / 走心机 NC 轴</th>
+        <th>图形区里的直观证据</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>全局 <code>X</code> 轴</strong></td>
+        <td>红色</td>
+        <td><strong>机床 <code>Z</code> 轴（主轴 / 棒料轴线）</strong></td>
+        <td>绿色棒料毛坯永远顺着红箭头 <code>X</code> 轴画出来</td>
+      </tr>
+      <tr>
+        <td><strong>全局 <code>Y</code> 轴</strong></td>
+        <td>绿色</td>
+        <td><strong>机床 <code>X</code> 轴（径向 / 直径）</strong></td>
+        <td>卡盘两片爪子线框画在 <code>X-Y</code> 平面内，沿 <code>±Y</code> 上下夹持</td>
+      </tr>
+      <tr>
+        <td><strong>全局 <code>Z</code> 轴</strong></td>
+        <td>蓝色</td>
+        <td><strong>机床 <code>Y</code> 轴（横向动力头方向）</strong></td>
+        <td>垂直于 2D 车削剖面；<code>LatheMachineSetup</code> 中读到 <code>LenAxis=Z</code>、<code>DiaAxis=X</code>、<code>TransAxis=Y</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <span class="box-title">记住一句话：永远不要把车削工件摆到蓝箭头 Z 上</span>
+    在 ESPRIT 2019 经典版里，只要做车削或走心机加工，<strong>零件回转中心线必须对齐红箭头 <code>X</code>（绿色棒料中心线）</strong>，半剖面画在 <code>X-Y</code> 平面（工作平面选 <code>XYZ</code>，视图选 <code>UVW</code>）。
+  </div>
+
+  <h2>3.2 为什么转方向要选 <code>ZXY</code> 平面？</h2>
+  <p>ESPRIT 的「绕点旋转」永远围绕<strong>当前工作平面的法向轴（<code>W</code> 轴）</strong>转动。记忆口诀是：<strong>前两个字母 = 转动所在的平面，第三个字母 = 旋转轴</strong>。</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>工作平面</th>
+        <th>转动所在平面（<code>U-V</code>）</th>
+        <th>旋转轴 / 法向（<code>W</code>）</th>
+        <th>作用效果</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>XYZ</code></td>
+        <td><code>X-Y</code> 平面</td>
+        <td>绕全局 <strong><code>Z</code> 轴</strong>转</td>
+        <td><code>X ↔ Y</code> 互转（若零件已在 <code>Z</code> 轴上，只会原地自转）</td>
+      </tr>
+      <tr>
+        <td><strong><code>ZXY</code></strong></td>
+        <td><strong><code>Z-X</code> 平面</strong></td>
+        <td>绕全局 <strong><code>Y</code> 轴</strong>转</td>
+        <td><strong><code>Z ↔ X</code> 互转</strong>（把沿 <code>+Z</code> 导入的模型转到棒料 <code>X</code> 轴必须选它）</td>
+      </tr>
+      <tr>
+        <td><code>YZX</code></td>
+        <td><code>Y-Z</code> 平面</td>
+        <td>绕全局 <strong><code>X</code> 轴</strong>转</td>
+        <td><code>Y ↔ Z</code> 互转（相当于绕车床主轴旋转 C 轴角度）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>在 <code>ZXY</code> 工作平面下，<code>U = +Z</code>、<code>V = +X</code>、<code>W = +Y</code>，按右手定则：</p>
+  <ul>
+    <li><strong>输入 <code>+90°</code></strong>：<code>U → V</code>，把 <code>+Z</code> 转到 <code>+X</code>（伸到棒料右侧外面）；</li>
+    <li><strong>输入 <code>-90°</code></strong>：<code>U → -V</code>，把 <code>+Z</code> 转到 <strong><code>-X</code>（正好转进左侧绿色棒料里面）</strong>。</li>
+  </ul>
+  <p><strong>把旧模型转正的标准操作</strong>：顶部工作平面选 <code>ZXY</code> → 选中实体 → <strong>编辑 → 复制</strong> → 勾选<strong>「移动（Move）」</strong> → 选<strong>旋转</strong> → 中心选原点 <code>(0, 0, 0)</code> → 角度填 <strong><code>-90</code></strong> → 确定 → 工作平面切回 <code>XYZ</code>。</p>
+
+  <h2>3.3 XYZ 基准点怎么调？走心机 <code>+Z</code> 朝料内怎么设？</h2>
+  <p><strong>1. 基准点调整原则：</strong>屏幕上的全局 <code>XYZ</code> 三色原点是固定不动的，不能直接拖动箭头。要改变编程零点，只能通过<strong>移动工件</strong>或<strong>修改毛坯起止位置</strong>来实现。常规车削推荐把<strong>小端成品端面放在 <code>X = 0</code></strong>（若需留平端面余量，只改毛坯前端余量，不移动工件，这样编出的程序端面依然是 <code>Z0</code>）。如需平移实体，用「编辑 → 复制 → 勾选移动 → 平移」，输入 <code>dX, dY, dZ</code> 即可。</p>
+
+  <p><strong>2. 走心机 <code>+Z</code> 朝向（待实机后处理验证）：</strong></p>
+  <p>在 <code>LatheMachineSetup</code> 的主轴方向枚举 <code>espSpindleOrientation</code> 中有 4 个值：<code>LeftPositive = 0</code>（左正向）、<code>LeftNegative = 1</code>（左负向）、<code>RightPositive = 2</code>（右正向）、<code>RightNegative = 3</code>（右负向）。</p>
+  <div class="warn">
+    <span class="box-title">【待验证提示】LeftNegative 与后处理的配合</span>
+    默认单主轴车床配置与加载后的 <code>Main Spindle</code> 在当前文档中实测为 <code>Orientation = 0 (LeftPositive)</code>。针对走心机“往棒料内部为 <code>+Z</code>”的要求，将主轴方向改为 <strong>左负向（<code>LeftNegative</code>）</strong> 属于<strong>候选调整做法，目前尚未在本机后处理中出代码验证</strong>。<br>
+    <strong>验证方法：</strong>后期生成一条简单的端面/外圆车削刀路并用你的津上走心机后处理（如 <code>.asc</code>）输出 NC 程序，确认小端端面输出为 <code>Z0</code>、向大端 <code>Ø16</code> 车削时 <code>Z</code> 值递增到 <code>+35.0</code>，即可确认完全匹配。
+  </div>
+</div>
+
+<!-- ==================== 第 4 章 ==================== -->
+<div class="chapter">
+  <h1>第 4 章　装载走心机 .EMS 机床文件</h1>
+  <p><code>.EMS</code> 是 ESPRIT 的机床设置文件（Machine Setup），里面保存了主副主轴数量、排刀架/刀塔站位、3D 机床仿真外壳模型以及默认棒料规格。相比每次手工修改默认单主轴车床设置，直接装载对应的走心机 <code>.EMS</code> 文件更准确省心。</p>
+
+  <h2>4.1 ESPRIT 2019 机床设置目录与已放人的 5 个文件</h2>
+  <p>通过 COM 接口 <code>Configuration.GetFileDirectory(1)</code>（<code>espFileTypeMachineSetup = 1</code>）实测查得本机 ESPRIT 2019 的机床文件读取路径如下：</p>
+  <ul>
+    <li><strong>Windows 虚拟机内路径</strong>：<code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\Technology</code></li>
+    <li><strong>macOS 宿主机对应路径</strong>：<code>~/Documents/DP Technology/ESPRIT/Data/Technology</code></li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>文件名</th>
+        <th class="num">文件大小（字节）</th>
+        <th>对应机型 / 用途说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>B0260TF.EMS</code></td><td class="num">1,544,227</td><td>津上 B0260TF 走心机设置</td></tr>
+      <tr><td><code>BO265模型.EMS</code></td><td class="num">3,947,815</td><td>津上 BO265 走心机模型与设置</td></tr>
+      <tr><td><code>S205A新款.EMS</code></td><td class="num">7,045,943</td><td>津上 S205A 新款走心机（含 3D 机床实体）</td></tr>
+      <tr><td><code>S206A新款.EMS</code></td><td class="num">6,801,539</td><td>津上 S206A 新款走心机（含 3D 机床实体）</td></tr>
+      <tr><td><code>SB-20.EMS</code></td><td class="num">861,779</td><td>星牌 STAR SB-20 走心机设置</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4.2 加载步骤与「判断是否加载成功」的 4 个标志</h2>
+  <p><strong>加载操作路径：</strong>菜单栏 <strong>加工 → 通用加工 → 机床设置（Machine Setup）</strong> → 点击 <strong>打开（Open）</strong> → 默认就会打开上述 <code>Technology</code> 文件夹 → 选中目标 <code>.EMS</code> 文件并确定。</p>
+
+  <div class="fig">
+    <img src="images/04_ems_loaded.png" alt="EMS加载成功后的ESPRIT界面">
+    <div class="fig-cap">图 4-1　成功加载走心机 <code>.EMS</code> 后：绿色棒料自动变为 <code>Ø18.5</code> 紧包零件</div>
+  </div>
+
+  <p>加载完可通过以下 <strong>4 个直观标志</strong> 判断是否真的加载成功：</p>
+  <ol>
+    <li><strong>看「机床设置 → 装配」树</strong>：默认只有 1 个 <code>主轴主轴-1</code>；加载走心机 <code>.EMS</code> 后会变成双主轴与多排刀（本次在 <code>锥形台阶倒角.esp</code> 实测为：<code>Main Spindle</code> + <code>Sub Spindle</code>；<code>T1-T55 Gang</code> 35 站、<code>T31-T34 Gang</code> 5 站、<code>T91-T92 And Sub</code> 3 站）。</li>
+    <li><strong>看图形区棒料与卡盘线框</strong>：棒料直径会自动刷新成模板值（本次从默认 <code>Ø32</code> 变为 <code>Ø18.5</code>），导套/卡爪线框同步刷新。</li>
+    <li><strong>点一下顶部「仿真」</strong>：像 <code>S205A新款.EMS</code>、<code>S206A新款.EMS</code> 这类大文件内嵌了 3D 机床实体，开启仿真可直接看到排刀架、导套与主副轴模型。</li>
+    <li><strong>看创建刀具时的站位下拉</strong>：在「加工 → 车削刀具」里，安装位置会出现 <code>T1-T55 Gang</code> 等走心机排刀站号。</li>
+  </ol>
+
+  <div class="warn">
+    <span class="box-title">加载 .EMS 后必须立刻检查「零件毛坯长度」</span>
+    本次实测加载 <code>.EMS</code> 后，模板自带的 <code>PartStockLength</code> 默认值只有 <strong><code>10 mm</code></strong>（小于本零件总长 <code>35 mm</code>），所以图 4-1 里绿色线框压在了大端 <code>Ø16</code> 上。每次加载完 <code>.EMS</code>，务必去 <strong>机床设置 → 毛坯</strong> 把零件长度改成 <strong><code>35 ~ 38 mm</code></strong>（如需留平端面/切断余量）。
+  </div>
+</div>
+
+<!-- ==================== 第 5 章 ==================== -->
+<div class="chapter">
+  <h1>第 5 章　手工建模完整步骤（逐步操作）</h1>
+  <p>掌握本章 8 个步骤，就可以零基础在 ESPRIT 2019 里独立画出所有同类型回转轴台阶零件。核心逻辑：<strong>直接在正确车削方向上画上半边剖面 → 串成 1 条闭合链 → 旋转 360° → 倒外凸圆角 / 旋转剪裁内凹弧</strong>。</p>
+
+  <h2>5.1 新建文档与视图准备</h2>
+  <ol>
+    <li><strong>文件 → 新建</strong>，去 <strong>工具 → 系统单位</strong> 确认当前为<strong>公制（毫米）</strong>。</li>
+    <li>顶部「层和平面」下拉框选 <strong><code>XYZ</code></strong>；顶部视图下拉框选 <strong><code>UVW</code></strong>（正对 <code>X-Y</code> 平面，红 <code>X</code> 朝右、绿 <code>Y</code> 朝上）。</li>
+    <li>点击窗口右下角状态栏的 <strong>「捕捉」</strong> 使之处于按下高亮状态（后续连线才能准确吸到点上）。</li>
+  </ol>
+
+  <h2>5.2 打出 12 个轮廓点（笛卡尔点）</h2>
+  <p>点击菜单 <strong>创建 → 点 → 笛卡尔点</strong>（或工具栏小圆点图标），按第 2 章表中的 <code>P0 ~ P11</code> 逐组输入 <code>X / Y</code>（<code>Z</code> 全为 <code>0</code>），每输完一组点确认生成。12 个点全部打完后，点工具栏<strong>「适合窗口」</strong>查看点阵外形是否与图纸上半边轮廓一致。</p>
+
+  <h2>5.3 用「线段 2」按顺序首尾连线</h2>
+  <p>点击工具栏 <strong>「线段 2」</strong>（或 <strong>创建 → 线段 → 线段 2</strong>），确认「捕捉」开启，依次点击：<br>
+  <code>P0 → P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10 → P11 → P0</code><br>
+  最后一段 <strong><code>P11 → P0</code></strong> 沿 <code>X</code> 轴贴底，既用于封闭轮廓，下一步还充当旋转轴。连完按 <strong><code>Esc</code></strong> 退出画线命令。</p>
+
+  <h2>5.4 生成闭合链：「自动链特征」</h2>
+  <div class="two-col">
+    <div style="flex:1.25;">
+      <p>ESPRIT 2019 中文版里没有“自动连接”，对应的命令叫<strong>「自动链特征」</strong>。它的规则是：<strong>只把当前已经选中的线段串成链</strong>，如果只点一条线就点它，只会生成一条单段链。</p>
+      <ol>
+        <li><strong>先检查有没有重线</strong>：如果某段边重叠画了 2 条（比如底边 <code>P11→P0</code> 画了两遍变成 13 条线），删掉多余的那 1 条；</li>
+        <li><strong>再全选全部 12 条线段</strong>：按住 <strong><code>Shift</code> 键</strong>单击任意一条外轮廓线（会自动串联选中整圈），或者直接用鼠标拉一个大框把所有线段全部框选高亮；</li>
+        <li><strong>点击「自动链特征」</strong>：左侧「特征管理」里只出现 <strong>1 个「1 链特征」</strong>，且屏幕显示为一个完整闭合环，才算成功。</li>
+      </ol>
+    </div>
+    <div class="fig" style="flex:0.95;">
+      <img src="images/05_chain_broken.png" alt="自动链特征只选单条线生成3个半截链">
+      <div class="fig-cap">图 5-1　踩坑实录：未全选线且底边重线，导致左侧生成了 3 个半截链特征</div>
+    </div>
+  </div>
+
+  <h2>5.5 旋转 360° 生成 3D 实体</h2>
+  <p>点击菜单 <strong>创建 → 实体 → 旋转凸台／剪裁实体</strong>（或在绘图工具栏点旋转图标）：</p>
+  <ul>
+    <li><strong>轮廓</strong>：选中左侧特征管理里的 <code>1 链特征</code>；</li>
+    <li><strong>旋转轴</strong>：单击最底下沿 <code>X</code> 轴的那条直线（<code>P11-P0</code>）；</li>
+    <li><strong>角度</strong>：填 <code>360</code>，类型选 <strong>凸台（新建实体）</strong>，点确定。切换视图到<strong>「等角」+「着色」</strong>即可看到完整 3D 轴体。</li>
+  </ul>
+
+  <h2>5.6 实体倒圆角（小端 <code>R0.60</code> 与 <code>Ø12</code> 根部凹 <code>R0.50</code>）</h2>
+  <div class="two-col">
+    <div style="flex:1.35;">
+      <p>使用「实体倒圆角」前，<strong>必须先点亮右下角「子元素」</strong>，否则一点就选中整个实体。面对实体的选面/选边原则如下：</p>
+      <ul>
+        <li><strong>选一个“面”，软件会把该面上的所有边界一起倒圆</strong>；</li>
+        <li>因此<strong>绝对不要点圆柱侧面</strong>（圆柱侧面左右两头各有 1 圈边，会把旁边不该倒的棱角也倒圆）；</li>
+        <li><strong>小端 <code>R0.60</code></strong>：半径填 <code>0.6</code>，直接点击<strong>最右端 <code>Ø6</code> 那个平的圆形小端面</strong>（它只有外侧 1 圈边，绝不会伤到旁边的 <code>C1</code>）；</li>
+        <li><strong><code>Ø12</code> 根部内凹 <code>R0.50</code></strong>：半径填 <code>0.5</code>，只点击 <code>Ø12</code> 与台阶立面交接的那<strong>一圈内凹圆边</strong>（不要选整个环形台阶面，否则会把 <code>Ø16</code> 也倒成外凸圆角）。</li>
+      </ul>
+    </div>
+    <div class="fig" style="flex:0.85;">
+      <img src="images/06_fillet_dialog.jpg" alt="实体倒圆角对话框">
+      <div class="fig-cap">图 5-2　实体倒圆角窗口：含「半径」「选择倒圆项」「扩展到相切面」</div>
+    </div>
+  </div>
+
+  <h2>5.7 用「画圆 + 旋转剪裁」切出 <code>Ø16</code> 外缘内凹 <code>R0.50</code></h2>
+  <p>因为 <code>Ø16</code> 台阶外缘是向零件内部凹陷的 <code>R0.50</code> 弧，「实体倒圆角」做不出来，必须用旋转剪裁一刀切出：</p>
+  <ol>
+    <li><strong>切回平面视图</strong>：工作平面选 <code>XYZ</code>，视图选 <code>UVW</code>，建议切到「线框」模式，关掉「子元素」并保持「捕捉」点亮。</li>
+    <li><strong>画剪裁小圆</strong>：点击 <strong>创建 → 圆 → 圆 1</strong>（注意：ESPRIT 画圆不弹圆心输入框，直接在图上点选），将鼠标移至 <code>Ø16</code> 台阶右上角原 <code>P9</code> 点，看右下角坐标变成 <strong><code>X -27.0000  Y 8.0000  Z 0.0000</code></strong> 时单击定圆心 → 键盘输入 <strong><code>0.5</code></strong> 回车。</li>
+    <li><strong>串链并旋转剪裁</strong>：按 <code>Esc</code> 退出画圆 → 选中这个小圆 → 点 <strong>「自动链特征」</strong> 生成 <code>2 链特征</code> → 打开 <strong>「旋转凸台／剪裁实体」</strong> → 轮廓选 <code>2 链特征</code>、旋转轴选底边 <code>X</code> 轴线、<strong>类型改选「剪裁（Cut）」</strong>、角度填 <code>360</code> → 确定。</li>
+  </ol>
+  <div class="tip">
+    <span class="box-title">为什么这个 <code>Ø1</code> 的圆一旋转就刚刚好切出内凹 <code>R0.50</code>？</span>
+    因为圆心在尖角 <code>(-27, 8)</code>、半径为 <code>0.5</code>，这个圆的 4 个象限里只有左下角 <code>1/4</code> 落在实体材料内（<code>X∈[-27.5, -27], Y∈[7.5, 8]</code>），其余 <code>3/4</code> 全在实体外的空气里；旋转 <code>360°</code> 做布尔剪裁后，恰好精准削掉这 <code>1/4</code> 圆弧区，留下光滑内凹的 <code>R0.50</code>。
+  </div>
+
+  <h2>5.8 保存练习工程</h2>
+  <p>完成后关闭「子元素」，切回「等角 + 着色」检查无误，点 <strong>文件 → 保存</strong>（本次已保存为 <code>阶梯锥倒角_手工练习.esp</code>）。</p>
+</div>
+
+<!-- ==================== 第 6 章 ==================== -->
+<div class="chapter">
+  <h1>第 6 章　踩坑与纠错记录（时间顺序）</h1>
+  <p>把今天实操中遇到的每一个卡点按发生时间整理成对照表，以后碰到同类报错直接查表即可秒解。</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%;">序号</th>
+        <th style="width:26%;">遇到的现象</th>
+        <th style="width:32%;">真实原因</th>
+        <th style="width:36%;">正确做法 / 解决方式</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ctr">1</td>
+        <td>导入 STEP 后工件沿蓝箭头 <code>+Z</code> 伸出，和绿色棒料成 <code>90°</code></td>
+        <td>STEP 按 <code>+Z</code> 建模；ESPRIT 2019 经典车削的棒料轴线固定在红箭头 <code>X</code> 上</td>
+        <td>工作平面切到 <code>ZXY</code> → 编辑→复制（勾移动）→ 绕原点转 <code>-90°</code>；或直接按 <code>X∈[-35, 0]</code> 手工建模</td>
+      </tr>
+      <tr>
+        <td class="ctr">2</td>
+        <td>找不到「自动连接」，点「自动链特征」只选中 1 条线</td>
+        <td>ESPRIT 2019 中文版叫「自动链特征」，且只串联当前已选中的线段</td>
+        <td>先用 <code>Shift+单击</code> 或拉大框选中全部 12 条线，再点「自动链特征」</td>
+      </tr>
+      <tr>
+        <td class="ctr">3</td>
+        <td>线框全选后还是没串成 1 条完整闭合链</td>
+        <td>COM 实测共有 13 条线，底边 <code>(-35,0)→(0,0)</code> 重叠画了 2 遍</td>
+        <td>单击选中底边按 <code>Delete</code> 删掉 1 条重线，删掉旧的半截链特征后重串</td>
+      </tr>
+      <tr>
+        <td class="ctr">4</td>
+        <td>小端倒 <code>R0.60</code> 后，<code>C1</code> 交界处也多出一圈凹圆角</td>
+        <td>点选了 <code>Ø6</code> 圆柱侧面，软件把圆柱左右两圈边界同时倒了圆角</td>
+        <td>点<strong>最右端平的圆形小端面</strong>（只有 1 圈边）或只点最右端单条圆边</td>
+      </tr>
+      <tr>
+        <td class="ctr">5</td>
+        <td>找不到菜单「实体 → 移除面 / 删除圆角」</td>
+        <td>手册/指引写漏了一级菜单：ESPRIT 2019 没有顶级「实体」菜单，实体命令在「创建」菜单下</td>
+        <td>取消弹窗，用 <code>Ctrl+Z</code> 撤回或删实体用 <code>1 链特征</code> 10 秒重转</td>
+      </tr>
+      <tr>
+        <td class="ctr">6</td>
+        <td>担心按 <code>Ctrl+Z</code> 会把后面倒好的圆角一起撤掉</td>
+        <td>连续操作历史栈按时间顺序撤销，撤回早期步骤确实会连带撤掉后续步骤</td>
+        <td>记清倒圆顺序；若需要修正早期圆角，直接用 <code>Ctrl+Z</code> 退回后按正确顺序重倒 2–3 下最快</td>
+      </tr>
+      <tr>
+        <td class="ctr">7</td>
+        <td>选台阶环形立面一次倒好两处 <code>R0.50</code>，但 <code>Ø16</code> 变成了外凸圆角</td>
+        <td>原图放大确认 <code>Ø16</code> 台阶外缘也是<strong>内凹圆弧</strong>，普通「实体倒圆角」只能倒外凸边</td>
+        <td><code>Ø12</code> 根部单独选边倒 <code>R0.50</code>；<code>Ø16</code> 外缘改用「画 <code>(-27, 8)</code> 半径 <code>0.5</code> 圆 → 旋转剪裁 360°」</td>
+      </tr>
+      <tr>
+        <td class="ctr">8</td>
+        <td>最终模型在 <code>X=-17</code>（<code>Ø12</code> 接锥面处）仍多出一个极小 <code>R0.50</code></td>
+        <td>先前操作中多倒在锥面交界处的圆角少撤了 1 步（切点 <code>-16.9488 / -17.0524</code>）</td>
+        <td>径向仅差 <code>0.01 mm</code> 不影响练习；若追求 0 瑕疵，删实体用 <code>1 链特征</code>+<code>2 链特征</code> 15 秒重出即可</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <span class="box-title">本手册作者（AI）此前在对话中说错、现已全面纠正的 3 处地方</span>
+    <ol>
+      <li><strong>左右方向口误</strong>：此前一度将靠 <code>Ø12</code> 一侧的 <code>Ø16</code> 台阶面写成了“左端面”，实际在你的视角里 <code>Ø16</code> 在左、<code>Ø12</code> 在右，靠 <code>Ø12</code> 那一侧应为 <code>Ø16</code> 的<strong>右侧立面</strong>。</li>
+      <li><strong><code>Ø16</code> 外缘圆弧凹凸判断错误</strong>：前期误以为 <code>Ø16</code> 台阶外缘是常规外凸 <code>R0.50</code>，经你提示并 4 倍放大原图后已确认并纠正为<strong>向里凹的 <code>R0.50</code></strong>（因此第 7 章特别注明参考 <code>.step</code> 文件尚待同步更新）。</li>
+      <li><strong>菜单路径遗漏</strong>：此前写成「实体 → 移除面」，忽略了 ESPRIT 2019 实体命令统一归在顶级菜单 <strong>「创建」</strong> 下（创建 → 实体）。</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ==================== 第 7 章 ==================== -->
+<div class="chapter">
+  <h1>第 7 章　复检方法与最终结果</h1>
+
+  <h2>7.1 如何科学检查自己画的实体准不准？</h2>
+  <ul>
+    <li><strong>看面数与圆角数</strong>：本零件不含任何孔/槽，理论完美 B-Rep 应该共有 <strong><code>14</code> 个面</strong>：平面 <code>4</code> 个（小端面、<code>Ø8→Ø9.08</code> 环面、<code>Ø12→Ø16</code> 台阶面、大端面）+ 圆柱面 <code>4</code> 个（<code>Ø6、Ø8、Ø12、Ø16</code>）+ 圆锥面 <code>3</code> 个（<code>C1</code>、<code>0.24×45°</code> 小斜肩、主锥面）+ 圆环/圆角面 <strong><code>3</code> 个</strong>（<code>R0.60</code>、<code>Ø12</code> 凹 <code>R0.50</code>、<code>Ø16</code> 凹 <code>R0.50</code>）。</li>
+    <li><strong>看顶点坐标</strong>：只要在每个特征转折处没有多余的圆环面、且每个回转顶点 <code>(X, R)</code> 对应 <code>2R = 图纸直径</code>，即可确认 100% 精准。</li>
+  </ul>
+
+  <div class="two-col">
+    <div class="fig">
+      <img src="images/07_first_solid.png" alt="首次生成实体检查">
+      <div class="fig-cap">图 7-1　首次成形：<code>C1</code> 处误多出凹 <code>R0.60</code></div>
+    </div>
+    <div class="fig">
+      <img src="images/08_overfillet.png" alt="大端与锥面多倒圆角">
+      <div class="fig-cap">图 7-2　中间排错：<code>Ø16</code> 后端面与 <code>X=-17</code> 多倒圆角</div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <img src="images/10_final.png" alt="最终手工练习完成效果">
+    <div class="fig-cap">图 7-3　最终版本（<code>阶梯锥倒角_手工练习.esp</code>）：置于 <code>Ø18.5</code> 绿色棒料内的手工实体</div>
+  </div>
+
+  <h2>7.2 最终实测核对表（2026-11-29 17:30 COM 实机读取结果）</h2>
+  <p>实测状态：<code>Doc = 阶梯锥倒角_手工练习.esp</code>，<code>Solids = 1</code>，<code>IsClosed = True</code>，<code>Faces = 15</code>（平面 <code>4</code>、圆柱 <code>4</code>、圆锥 <code>3</code>、圆环/圆角 <code>4</code>），<code>Verts = 16</code>。</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th class="num">实测 <code>X</code></th>
+        <th class="num">实测半径 <code>R</code></th>
+        <th class="num">对应直径 <code>Ø</code></th>
+        <th>对应图纸特征与判定</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num"><code>0.0000</code></td><td class="num"><code>0.0000</code></td><td class="num"><code>0.0000</code></td><td>小端中心原点 <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">2</td><td class="num"><code>0.0000</code></td><td class="num"><code>2.4000</code></td><td class="num"><code>4.8000</code></td><td>小端 <code>R0.60</code> 端面起点 <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">3</td><td class="num"><code>-0.6000</code></td><td class="num"><code>3.0000</code></td><td class="num"><code>6.0000</code></td><td>小端 <code>R0.60</code> 切入 <code>Ø6</code> 圆柱 <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">4</td><td class="num"><code>-1.4500</code></td><td class="num"><code>3.0000</code></td><td class="num"><code>6.0000</code></td><td><code>Ø6</code> 终点 / <code>C1</code> 起点（已恢复锋利交线） <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">5</td><td class="num"><code>-2.4500</code></td><td class="num"><code>4.0000</code></td><td class="num"><code>8.0000</code></td><td><code>C1</code> 终点 / <code>Ø8</code> 起点 <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">6</td><td class="num"><code>-11.0000</code></td><td class="num"><code>4.0000</code></td><td class="num"><code>8.0000</code></td><td><code>Ø8</code> 终点（直角内角） <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">7</td><td class="num"><code>-11.0000</code></td><td class="num"><code>4.5400</code></td><td class="num"><code>9.0800</code></td><td>锥前立面顶端 <code>Ø9.08</code> <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">8</td><td class="num"><code>-11.2400</code></td><td class="num"><code>4.7800</code></td><td class="num"><code>9.5600</code></td><td>小斜角终点 / 主锥面起点 <code>Ø9.56</code> <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">9</td><td class="num"><code>-16.9488</code></td><td class="num"><code>5.9891</code></td><td class="num"><code>11.9783</code></td><td><span class="tag-warn">⚠️ 残留圆角起点</span>（与 <code>Ø12</code> 径向仅差 <code>0.01 mm</code>）</td></tr>
+      <tr><td class="num">10</td><td class="num"><code>-17.0524</code></td><td class="num"><code>6.0000</code></td><td class="num"><code>12.0000</code></td><td><span class="tag-warn">⚠️ 残留圆角终点</span>（轴向宽约 <code>0.10 mm</code>）</td></tr>
+      <tr><td class="num">11</td><td class="num"><code>-26.5000</code></td><td class="num"><code>6.0000</code></td><td class="num"><code>12.0000</code></td><td><code>Ø12</code> 根部内凹 <code>R0.50</code> 起点 <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">12</td><td class="num"><code>-27.0000</code></td><td class="num"><code>6.5000</code></td><td class="num"><code>13.0000</code></td><td><code>Ø12</code> 根部内凹 <code>R0.50</code> 终点 <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">13</td><td class="num"><code>-27.0000</code></td><td class="num"><code>7.5000</code></td><td class="num"><code>15.0000</code></td><td><code>Ø16</code> 台阶内凹 <code>R0.50</code> 立面终点（旋转剪裁成功） <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">14</td><td class="num"><code>-27.5000</code></td><td class="num"><code>8.0000</code></td><td class="num"><code>16.0000</code></td><td><code>Ø16</code> 外缘内凹 <code>R0.50</code> 锋利外角 <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">15</td><td class="num"><code>-35.0000</code></td><td class="num"><code>8.0000</code></td><td class="num"><code>16.0000</code></td><td>大端后端面外缘（锋利直角） <span class="tag-ok">✅ 精准</span></td></tr>
+      <tr><td class="num">16</td><td class="num"><code>-35.0000</code></td><td class="num"><code>0.0000</code></td><td class="num"><code>0.0000</code></td><td>大端后端面中心 <span class="tag-ok">✅ 精准</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <span class="box-title">15 秒清掉 <code>X = -17</code> 残留、做成 14 面零瑕疵版的方法</span>
+    因为你工程里已经完整保留了 <code>1 链特征</code>（外轮廓）和 <code>2 链特征</code>（凹弧剪裁圆），只需 3 步就能重新生成零瑕疵实体：<br>
+    1. 关掉「子元素」→ 选中当前灰色实体按 <code>Delete</code> 删掉；<br>
+    2. 选 <code>1 链特征</code> + 底边 <code>X</code> 轴线 → 旋转凸台 <code>360°</code>；<br>
+    3. 开「子元素」只倒最右端小圆面 <code>R0.60</code> 和 <code>Ø12</code> 根部单条凹边 <code>R0.50</code> → 关「子元素」选 <code>2 链特征</code> + <code>X</code> 轴线做旋转<strong>剪裁</strong> <code>360°</code>。
+  </div>
+
+  <h2>7.3 本零件相关文件清单</h2>
+  <table>
+    <thead>
+      <tr><th>文件</th><th>位置 / 状态说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>阶梯锥倒角_手工练习.esp</code></td><td>你亲手完成并保存的 ESPRIT 练习工程（位于 Windows 虚拟机内当前打开/保存目录），主轮廓与 3 处圆角准确</td></tr>
+      <tr><td><code>build_model.py</code></td><td>工作区 <code>锥形台阶倒角/build_model.py</code>（cadkit 参数化参考脚本，<strong>待更新</strong>：<code>Ø16</code> 凹弧与 <code>-X</code> 方向）</td></tr>
+      <tr><td><code>锥形台阶倒角.step</code></td><td>工作区及 <code>加工工序学习/output/</code> 下 STEP（<strong>待更新</strong>：当前仍沿 <code>+Z</code> 且 <code>Ø16</code> 外缘为外凸 <code>R0.50</code>）</td></tr>
+      <tr><td><code>锥形台阶倒角_四视图校验.png</code></td><td>脚本导出的四视图校验图（同上，待脚本更新后同步重出）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig">
+    <img src="images/11_cadkit_views.png" alt="cadkit参考模型四视图校验">
+    <div class="fig-cap">图 7-4　早先脚本版参考模型四视图（注意：此版沿 <code>+Z</code> 且 <code>Ø16</code> 外缘为外凸，<strong>待更新</strong>与手工版对齐）</div>
+  </div>
+</div>
+
+<!-- ==================== 第 8 章 ==================== -->
+<div class="chapter">
+  <h1>第 8 章　下次练习计划（从建模过渡到走心机 CAM 编程）</h1>
+  <p>你已经顺利完成了「建模 + 装机床」阶段，下次打开 <code>阶梯锥倒角_手工练习.esp</code> 可以直接按下面 5 步继续往下练 CAM 刀路：</p>
+  <ol>
+    <li><strong>先把毛坯长度调对</strong>：打开 <strong>加工 → 通用加工 → 机床设置 → 毛坯</strong>，确认棒料直径为 <code>Ø18.5</code>，把 <code>PartStockLength</code> 从模板默认的 <code>10</code> 改成 <strong><code>35 ~ 38 mm</code></strong>（若按标准留平端面 <code>0.1 mm</code> 余量 + 切断槽宽可相应预留）。</li>
+    <li><strong>创建车削轮廓特征</strong>：在「加工 → 创建车削轮廓」中拾取当前实体并确认旋转轴为全局 <code>X</code> 轴，检查生成的外圆轮廓线是否精准贴合 <code>R0.60 → Ø6 → C1 → Ø8 → 锥面 → Ø12 → 凹R0.50 → Ø16</code>（注意锥面切入与 <code>Ø16</code> 内凹 <code>R0.50</code> 处刀具干涉）。</li>
+    <li><strong>试编基础车削工序</strong>（可对照本仓库 <code>AGENTS.md</code> 的津上 S205A/S206A 练习件常规刀位与工艺约定作为参考）：
+      <ul>
+        <li><code>T0707</code>（外圆车刀，理想刀尖）：端面车削 + 外圆粗精车（含小端 <code>R0.60</code>、<code>C1</code> 与锥面，注意刀尖背角能否车进 <code>Ø16</code> 凹 <code>R0.50</code>）；</li>
+        <li><code>T0808</code>（<code>2.0 mm</code> 宽切断刀）：在 <code>Z = 35</code> 大端外侧切断。</li>
+      </ul>
+    </li>
+    <li><strong>跑 3D 走心机仿真</strong>：在加载了 <code>S205A新款.EMS</code> / <code>S206A新款.EMS</code> 的环境中启动实体仿真，检查排刀架、导套与毛坯是否碰撞。</li>
+    <li><strong>出 NC 代码验证 <code>+Z</code> 朝向（重点闭环）</strong>：用走心机后处理生成一次试切代码，核对端面 <code>Z0</code> 及往大端 <code>Z</code> 值是否为正递增（<code>0 → +35</code>），最终验证 <code>Orientation</code> 设置是否与后处理完全匹配。</li>
+  </ol>
+</div>
+
+<!-- ==================== 附录 ==================== -->
+<div class="chapter">
+  <h1>附录：速查表与自测题</h1>
+
+  <h2>附录 A　常用快捷键与界面按钮速查</h2>
+  <table>
+    <thead>
+      <tr><th>操作 / 按钮</th><th>所在位置</th><th>用途与注意事项</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>工作平面下拉</strong>（<code>XYZ/ZXY/YZX</code>）</td><td>顶部工具栏（层和平面旁）</td><td><code>XYZ</code> 车削画图；<code>ZXY</code> 用来把 <code>+Z</code> 转到 <code>-X</code></td></tr>
+      <tr><td><strong>视图下拉</strong>（<code>UVW</code> / 等角）</td><td>顶部工作平面右侧</td><td><code>UVW</code> 正对当前平面；<code>等角</code> 立体查看</td></tr>
+      <tr><td><strong>捕捉</strong></td><td>窗口右下角状态栏</td><td>打点连线、圆心对齐前必须点亮</td></tr>
+      <tr><td><strong>子元素</strong></td><td>窗口右下角状态栏</td><td>选单个面或单条棱边倒圆角前点亮；用完记得关掉</td></tr>
+      <tr><td><strong><code>Shift + 单击</code></strong></td><td>键盘 + 鼠标左键</td><td>一次性选中首尾相连的一整圈线段，方便「自动链特征」</td></tr>
+      <tr><td><strong><code>Esc</code></strong></td><td>键盘左上角</td><td>随时退出当前画点、画线、画圆命令</td></tr>
+      <tr><td><strong><code>Ctrl + Z</code></strong></td><td>键盘快捷键</td><td>按时间顺序撤销上一步（注意会连带撤掉后续圆角）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>附录 B　今日用到的菜单路径速查</h2>
+  <table>
+    <thead>
+      <tr><th>功能名称</th><th>ESPRIT 2019 中文版菜单路径</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>确认系统单位（公制）</td><td>工具 → 系统单位</td></tr>
+      <tr><td>打开「层和平面」工具栏</td><td>工具 → 自定义 → 工具栏 → 勾选「层和平面」</td></tr>
+      <tr><td>打轮廓点</td><td>创建 → 点 → 笛卡尔点</td></tr>
+      <tr><td>两点画直线</td><td>创建 → 线段 → 线段 2</td></tr>
+      <tr><td>圆心+半径画圆</td><td>创建 → 圆 → 圆 1（点圆心后直接敲半径回车）</td></tr>
+      <tr><td>线段串联成链</td><td>特征 / 工具栏 → 自动链特征（须先选中所有线段）</td></tr>
+      <tr><td>旋转成 3D 实体 / 旋转剪裁</td><td>创建 → 实体 → 旋转凸台／剪裁实体</td></tr>
+      <tr><td>实体倒圆角</td><td>创建 → 实体 → 实体倒圆角（需先开「子元素」）</td></tr>
+      <tr><td>旋转 / 平移实体</td><td>编辑 → 复制 → 勾选「移动（Move）」→ 旋转 / 平移</td></tr>
+      <tr><td>加载机床 .EMS / 改毛坯</td><td>加工 → 通用加工 → 机床设置（打开 .EMS / 改毛坯直径与长度）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>附录 C　ESPRIT 2019 实测默认文件目录表</h2>
+  <p>以下路径全部通过 <code>IConfiguration.GetFileDirectory(FileType)</code> 在本机 ESPRIT 2019 中实测读取：</p>
+  <table>
+    <thead>
+      <tr><th class="ctr">索引</th><th>用途（<code>espFileType</code>）</th><th>Windows 虚拟机内路径</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="ctr">0 / 5</td><td>ESPRIT 图纸工程（<code>.esp</code>）</td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\Esprit_Files</code></td></tr>
+      <tr><td class="ctr">1 / 3</td><td><strong>机床设置（<code>.EMS</code>）/ 工序页</strong></td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\Technology</code></td></tr>
+      <tr><td class="ctr">2</td><td>NC 代码输出（<code>.nc</code>）</td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\NC_Files</code></td></tr>
+      <tr><td class="ctr">4</td><td>后处理文件（<code>.asc / .pst</code>）</td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\Post</code></td></tr>
+      <tr><td class="ctr">6</td><td>文档模板</td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\Templates</code></td></tr>
+      <tr><td class="ctr">7 / 8</td><td>刀具库 / 刀具页</td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\Tools</code></td></tr>
+      <tr><td class="ctr">10</td><td>DNC</td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\DNC</code></td></tr>
+      <tr><td class="ctr">12</td><td>用户数据库</td><td><code>C:\Mac\Home\Documents\DP Technology\ESPRIT\Data\Technology\UserDataBases</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>附录 D　自我记忆检测 10 题（附答案）</h2>
+  <div class="qa-item">
+    <div class="qa-q">1. ESPRIT 2019 经典版车削画面里，红箭头 X、绿箭头 Y、蓝箭头 Z 分别对应机床的哪三个轴？</div>
+    <div class="qa-a"><strong>答：</strong>红 <code>X</code> = 机床主轴/棒料轴线（<code>Z</code>）；绿 <code>Y</code> = 机床径向（<code>X</code>）；蓝 <code>Z</code> = 横向（<code>Y</code>）。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">2. 如果导入的 STEP 零件躺在了蓝箭头 +Z 上，应该切到哪个工作平面、绕原点转多少度才能进绿色棒料（-X）？</div>
+    <div class="qa-a"><strong>答：</strong>切到 <code>ZXY</code> 平面（绕全局 <code>Y</code> 轴旋转），绕原点转 <code>-90°</code>（若转反了伸向 <code>+X</code>，再转 <code>180°</code> 即可）。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">3. ESPRIT 2019 里怎么移动全局 XYZ 三色原点？</div>
+    <div class="qa-a"><strong>答：</strong>全局原点本身不能拖动，需要通过「编辑 → 复制 → 移动/平移」移动工件，或者修改毛坯起止位置来调整编程零点落点。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">4. 手工画半剖面时，如果直接按棒料方向画在 XYZ + UVW 平面，X 和 Y 分别填什么？</div>
+    <div class="qa-a"><strong>答：</strong><code>X</code> 填“离小端端面的距离取负号”（<code>0</code> 到 <code>-35</code>），<code>Y</code> 填“图纸直径 ÷ 2”（半径）。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">5. 为什么点了「自动链特征」却只串了一条线或者串不完整？</div>
+    <div class="qa-a"><strong>答：</strong>「自动链特征」只串联当前已选中的线段，且如果有重叠画的线会分叉。必须先清理重线，并用 <code>Shift+单击</code> 或框选全部线后再点它。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">6. 选不中实体上的单条圆边或单个端面时，应该检查屏幕右下角的哪个开关？</div>
+    <div class="qa-a"><strong>答：</strong>检查右下角「子元素」开关是否点亮。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">7. 给小端倒 R0.60 时，为什么建议点「最右端平的圆形小端面」而不点「Ø6 圆柱侧面」？</div>
+    <div class="qa-a"><strong>答：</strong>点一个面会把该面所有的边界一起倒圆。圆柱侧面有左右两圈边，会把接 <code>C1</code> 那一侧也误倒上 <code>R0.60</code>；小圆端面只有最外 1 圈边，绝不会伤到旁边。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">8. 遇到像 Ø16 外缘那样“向零件内部凹进去的 R0.50 圆弧”，为什么不能用「实体倒圆角」？应该怎么画？</div>
+    <div class="qa-a"><strong>答：</strong>「实体倒圆角」在凸角上只能倒出外凸圆角。应以尖角 <code>(-27, 8)</code> 为圆心画半径 <code>0.5</code> 的圆 → 自动链特征 → 用「旋转凸台／剪裁实体」选「剪裁」转 <code>360°</code> 切出来。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">9. 怎么判断一个新的 .EMS 走心机文件已经成功加载进了当前 ESPRIT 文档？</div>
+    <div class="qa-a"><strong>答：</strong>看 4 处：① 机床设置→装配树出现双主轴与多组排刀；② 绿色棒料与导套线框按模板尺寸刷新；③ 打开仿真能看到 3D 走心机模型；④ 创建刀具时站位下拉出现 <code>T1-T55 Gang</code> 等排刀站号。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">10. 成功加载走心机 .EMS 后，为什么还必须马上去看「毛坯设置」并最终用后处理验证代码？</div>
+    <div class="qa-a"><strong>答：</strong>① <code>.EMS</code> 模板自带的零件毛坯长度可能偏小（如默认仅 <code>10 mm</code>），需改成 <code>35 ~ 38 mm</code>；② 走心机 <code>+Z</code> 是否朝料内取决于主轴 <code>Orientation</code> 与后处理共同作用，必须以实际输出 NC 代码（<code>Z0 → +35</code>）为准。</div>
+  </div>
+</div>
+
+</body>
+</html>
