@@ -1,0 +1,7 @@
+.DS_Store
+/tmp/book/
+__pycache__/
+
+# ESPRIT 自动备份及含本机配置的导出文件
+*.esp_bak[0-9]*
+/ESPRIT 设置备份/
