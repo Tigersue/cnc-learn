@@ -2,6 +2,7 @@
 /tmp/book/
 __pycache__/
 
-# ESPRIT 自动备份及含本机配置的导出文件
+# ESPRIT 自动备份及含本机配置的导出文件（仅放行不含许可字段的 .reg 工具栏备份）
 *.esp_bak[0-9]*
-/ESPRIT 设置备份/
+/ESPRIT 设置备份/*
+!/ESPRIT 设置备份/*.reg
