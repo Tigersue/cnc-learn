@@ -1,0 +1,235 @@
+{
+  "standard": "Tsugami S205A/S206A Manual (3281-LTQ0C-05 §7.5.8 & §7.10.1/4/5) + Swiss-lathe industry standards",
+  "defaults": {
+    "standard_bar_diameters_mm": [4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 14.0, 15.0, 16.0, 17.0, 18.0, 18.5, 20.0, 22.0, 25.0],
+    "face_stock_mm": 0.5,
+    "min_od_radial_allowance_mm": 0.75,
+    "rough_x_stock_mm": 0.2,
+    "rough_z_stock_mm": 0.05,
+    "end_extension_mm": 2.2
+  },
+  "materials": {
+    "POM": {
+      "label": "工程塑料 POM (练习件默认)",
+      "source": "仓库练习约定 + 行业走心机塑料车削标准（津上手册 §7.10 未单列塑料）",
+      "speed_mode": "CSS",
+      "max_rpm": 4000,
+      "rough_x_stock": 0.2,
+      "rough_z_stock": 0.05,
+      "end_extension": 2.2,
+      "face": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 150,
+        "rpm_fallback": 2650,
+        "fpr": 0.07,
+        "doc": 0.5
+      },
+      "rough_od": {
+        "tool_id": "T0606-55/r0.4",
+        "css": 150,
+        "rpm_fallback": 2650,
+        "fpr": 0.12,
+        "doc": 1.0
+      },
+      "finish_od": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 150,
+        "rpm_fallback": 2650,
+        "fpr": 0.07
+      },
+      "cutoff": {
+        "tool_id": "T0707-2.0qieduan",
+        "speed_mode": "RPM",
+        "css": 110,
+        "rpm": 2000,
+        "fpr": 0.05
+      },
+      "notes": "POM 宜适当放大进给以利断屑、避免长条缠屑。"
+    },
+    "S45C": {
+      "label": "碳钢 S45C",
+      "source": "津上 S205A/S206A 手册 §7.10.1 (80-100 m/min) & §7.10.5 (7-98)",
+      "speed_mode": "CSS",
+      "max_rpm": 3500,
+      "rough_x_stock": 0.2,
+      "rough_z_stock": 0.05,
+      "end_extension": 2.2,
+      "face": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 90,
+        "rpm_fallback": 1600,
+        "fpr": 0.04,
+        "doc": 0.5
+      },
+      "rough_od": {
+        "tool_id": "T0606-55/r0.4",
+        "css": 90,
+        "rpm_fallback": 1600,
+        "fpr": 0.09,
+        "doc": 0.8
+      },
+      "finish_od": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 90,
+        "rpm_fallback": 1600,
+        "fpr": 0.04
+      },
+      "cutoff": {
+        "tool_id": "T0707-2.0qieduan",
+        "speed_mode": "CSS",
+        "css": 65,
+        "rpm": 1150,
+        "fpr": 0.03
+      },
+      "notes": "参考 §7.10.4：接近中心阶段实际生产建议降至 0.010 mm/rev 以下。"
+    },
+    "SUM": {
+      "label": "易切削钢 SUM24L / SUM31-43",
+      "source": "津上 S205A/S206A 手册 §7.10.1 (SUM31-43: 90-150 m/min) & §7.10.4 (碳钢×1.0-1.4)",
+      "speed_mode": "CSS",
+      "max_rpm": 4000,
+      "rough_x_stock": 0.2,
+      "rough_z_stock": 0.05,
+      "end_extension": 2.2,
+      "face": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 120,
+        "rpm_fallback": 2100,
+        "fpr": 0.05,
+        "doc": 0.5
+      },
+      "rough_od": {
+        "tool_id": "T0606-55/r0.4",
+        "css": 120,
+        "rpm_fallback": 2100,
+        "fpr": 0.10,
+        "doc": 0.8
+      },
+      "finish_od": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 120,
+        "rpm_fallback": 2100,
+        "fpr": 0.05
+      },
+      "cutoff": {
+        "tool_id": "T0707-2.0qieduan",
+        "speed_mode": "CSS",
+        "css": 85,
+        "rpm": 1500,
+        "fpr": 0.03
+      },
+      "notes": "SUM11-24 可上调线速度至 160 m/min 及以上。"
+    },
+    "Brass": {
+      "label": "黄铜 C3604 / H59",
+      "source": "津上 S205A/S206A 手册 §7.10.1 (120-200 m/min) & §7.10.5 (7-97)",
+      "speed_mode": "CSS",
+      "max_rpm": 4500,
+      "rough_x_stock": 0.2,
+      "rough_z_stock": 0.05,
+      "end_extension": 2.2,
+      "face": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 160,
+        "rpm_fallback": 2800,
+        "fpr": 0.06,
+        "doc": 0.5
+      },
+      "rough_od": {
+        "tool_id": "T0606-55/r0.4",
+        "css": 160,
+        "rpm_fallback": 2800,
+        "fpr": 0.12,
+        "doc": 1.0
+      },
+      "finish_od": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 160,
+        "rpm_fallback": 2800,
+        "fpr": 0.06
+      },
+      "cutoff": {
+        "tool_id": "T0707-2.0qieduan",
+        "speed_mode": "CSS",
+        "css": 110,
+        "rpm": 1950,
+        "fpr": 0.045
+      },
+      "notes": "参考 §7.10.4：黄铜切断近心阶段建议 0.015 mm/rev 以下。"
+    },
+    "Aluminum": {
+      "label": "铝合金 6061 / 2017",
+      "source": "津上 S205A/S206A 手册 §7.10.1 (100-180 m/min) & §7.10.4 (黄铜×0.9-1.0)",
+      "speed_mode": "CSS",
+      "max_rpm": 4500,
+      "rough_x_stock": 0.2,
+      "rough_z_stock": 0.05,
+      "end_extension": 2.2,
+      "face": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 140,
+        "rpm_fallback": 2500,
+        "fpr": 0.06,
+        "doc": 0.5
+      },
+      "rough_od": {
+        "tool_id": "T0606-55/r0.4",
+        "css": 140,
+        "rpm_fallback": 2500,
+        "fpr": 0.12,
+        "doc": 1.0
+      },
+      "finish_od": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 140,
+        "rpm_fallback": 2500,
+        "fpr": 0.06
+      },
+      "cutoff": {
+        "tool_id": "T0707-2.0qieduan",
+        "speed_mode": "CSS",
+        "css": 100,
+        "rpm": 1750,
+        "fpr": 0.04
+      },
+      "notes": "建议使用锋利正前角抛光铝合金刀片防积屑瘤。"
+    },
+    "SUS304": {
+      "label": "奥氏体不锈钢 SUS304 (18-8)",
+      "source": "津上 S205A/S206A 手册 §7.10.1 (35-40 m/min 保守基准) + 涂层硬质合金行业标准 (60-80 m/min)",
+      "speed_mode": "CSS",
+      "max_rpm": 2500,
+      "rough_x_stock": 0.2,
+      "rough_z_stock": 0.05,
+      "end_extension": 2.2,
+      "face": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 70,
+        "rpm_fallback": 1250,
+        "fpr": 0.035,
+        "doc": 0.5
+      },
+      "rough_od": {
+        "tool_id": "T0606-55/r0.4",
+        "css": 70,
+        "rpm_fallback": 1250,
+        "fpr": 0.07,
+        "doc": 0.6
+      },
+      "finish_od": {
+        "tool_id": "T0505-55/r0.2",
+        "css": 70,
+        "rpm_fallback": 1250,
+        "fpr": 0.035
+      },
+      "cutoff": {
+        "tool_id": "T0707-2.0qieduan",
+        "speed_mode": "CSS",
+        "css": 50,
+        "rpm": 900,
+        "fpr": 0.02
+      },
+      "notes": "若使用非涂层硬质合金，按手册 §7.10.1 下调线速度至 35-40 m/min；实切务必开充分切削油冷却。"
+    }
+  }
+}
