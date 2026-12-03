@@ -1,0 +1,115 @@
+<div id="esprit-work-planes">
+  <style>
+    #esprit-work-planes {
+      display: grid;
+      gap: calc(var(--font-size-base) * .5);
+    }
+    #esprit-work-planes .axes {
+      display: block;
+      width: 100%;
+      height: 245px;
+      color: var(--foreground);
+    }
+    #esprit-work-planes .plane {
+      fill: color-mix(in srgb, var(--blue) 10%, var(--background));
+      stroke: var(--border);
+    }
+    #esprit-work-planes .axis {
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+    #esprit-work-planes .axis-label {
+      fill: currentColor;
+      font-weight: 500;
+    }
+  </style>
+  <div class="viz-controls" role="group" aria-label="工作平面">
+    <button type="button" class="btn" data-plane="XYZ" aria-pressed="false">XYZ</button>
+    <button type="button" class="btn" data-plane="YZX" aria-pressed="false">YZX</button>
+    <button type="button" class="btn" data-plane="ZXY" aria-pressed="true">ZXY</button>
+  </div>
+  <svg class="axes" role="img" aria-label="全局坐标与工作平面坐标">
+    <defs>
+      <marker id="esprit-u-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--red)" stroke-width="1.8"/>
+      </marker>
+      <marker id="esprit-v-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--green)" stroke-width="1.8"/>
+      </marker>
+      <marker id="esprit-w-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M1 1 L7 4 L1 7" fill="none" stroke="var(--blue)" stroke-width="1.8"/>
+      </marker>
+    </defs>
+    <polygon class="plane"></polygon>
+    <line class="axis" data-axis="X"></line>
+    <line class="axis" data-axis="Y"></line>
+    <line class="axis" data-axis="Z"></line>
+    <circle class="origin" r="3" fill="currentColor"></circle>
+    <text class="axis-label" data-label="X" text-anchor="start">+X · V</text>
+    <text class="axis-label" data-label="Y" text-anchor="end">+Y · W</text>
+    <text class="axis-label" data-label="Z" text-anchor="middle">+Z · U</text>
+    <text class="origin-label" text-anchor="middle" fill="var(--muted-foreground)">P0</text>
+  </svg>
+  <p class="selection" aria-live="polite">绘图面 ZX　·　旋转轴 +Y</p>
+  <script>
+    (() => {
+      const root = document.getElementById('esprit-work-planes');
+      const svg = root.querySelector('svg');
+      const buttons = Array.from(root.querySelectorAll('[data-plane]'));
+      const points = { X: [1, .48], Y: [-1, .48], Z: [0, -1.13] };
+      const local = ['U', 'V', 'W'];
+      const colors = { U: 'var(--red)', V: 'var(--green)', W: 'var(--blue)' };
+      const set = (element, attrs) => {
+        for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+      };
+      let plane = ['XYZ', 'YZX', 'ZXY'].includes(window.openai?.widgetState?.modelContent?.plane)
+        ? window.openai.widgetState.modelContent.plane : 'ZXY';
+
+      function draw() {
+        const width = svg.getBoundingClientRect().width || 320;
+        const size = Math.min(112, (width - 120) / 2);
+        const center = [width / 2, 162];
+        const end = (axis, scale = 1) => points[axis].map((value, i) => center[i] + size * value * scale);
+        svg.setAttribute('viewBox', `0 0 ${width} 245`);
+        svg.setAttribute('aria-label', `${plane} 工作平面，U 对应 ${plane[0]}，V 对应 ${plane[1]}，W 对应 ${plane[2]}`);
+        const u = end(plane[0], .65);
+        const v = end(plane[1], .65);
+        const far = u.map((value, i) => value + v[i] - center[i]);
+        root.querySelector('.plane').setAttribute('points', [center, u, far, v].map(p => p.join(',')).join(' '));
+        set(root.querySelector('.origin'), { cx: center[0], cy: center[1] });
+        set(root.querySelector('.origin-label'), { x: center[0], y: center[1] + 24 });
+        for (const axis of 'XYZ') {
+          const which = local[plane.indexOf(axis)];
+          const [x, y] = end(axis);
+          const line = root.querySelector(`[data-axis="${axis}"]`);
+          set(line, {
+            x1: center[0], y1: center[1], x2: x, y2: y,
+            stroke: colors[which], 'marker-end': `url(#esprit-${which.toLowerCase()}-head)`
+          });
+          const label = root.querySelector(`[data-label="${axis}"]`);
+          set(label, { x: x + 9 * Math.sign(points[axis][0]), y: y + (axis === 'Z' ? -10 : 4) });
+          label.textContent = `+${axis} · ${which}`;
+        }
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.plane === plane));
+        root.querySelector('.selection').textContent = `绘图面 ${plane.slice(0, 2)}　·　旋转轴 +${plane[2]}`;
+      }
+
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          plane = button.dataset.plane;
+          draw();
+          window.openai?.setWidgetState?.({ modelContent: { plane } })?.catch(() => {});
+        });
+      }
+      window.addEventListener('openai:set_globals', event => {
+        const saved = event.detail?.globals?.widgetState?.modelContent?.plane;
+        if (['XYZ', 'YZX', 'ZXY'].includes(saved)) {
+          plane = saved;
+          draw();
+        }
+      });
+      new ResizeObserver(draw).observe(svg);
+      draw();
+    })();
+  </script>
+</div>
