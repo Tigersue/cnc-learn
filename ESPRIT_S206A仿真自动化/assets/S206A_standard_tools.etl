@@ -567,3 +567,165 @@ BEGIN_OPERATION; 137; T3535-55/外圆刀; 0;
 	BEGIN_ATTRIBUTES
 	END_ATTRIBUTES
 END_OPERATION;
+BEGIN_OPERATION; 137; T0202-60度外螺纹刀; 0;
+   SideReliefAngle; 816; 0;  CAPTION; 刀片间隙角; SOURCE; 0; TECHCODETYPE; 384;
+   CustomSetting1; 1751; 0;  CAPTION; 自定义 1; SOURCE; 0; TECHCODETYPE; 2;
+   ToolUnit; 813; 71;  CAPTION; 单位; SOURCE; 0; TECHCODETYPE; 12;
+   HolderDimensionD; 830; 0;  LOCKED; CAPTION; D ; SOURCE; 0; TECHCODETYPE; 2;
+   ShankAxB; 6709; 6;  CAPTION; 刀杆AxB; SOURCE; 3; TECHCODETYPE; 527;
+   LatheToolOrientation; 402; 12;  CAPTION; 方向; SOURCE; 0; TECHCODETYPE; 72;
+   HolderDimensionA; 827; 12;  CAPTION; A; SOURCE; 0; TECHCODETYPE; 2;
+   ToolStyle; 110; 16;  CAPTION; 刀具类型; SOURCE; 0; TECHCODETYPE; 376;
+   ToolShiftZ; 127; 0;  CAPTION; 刀具偏移 Z|刀具偏移 X, Y, Z; SOURCE; 0; TECHCODETYPE; 2;
+   SpindleDirection; 195; -1;  CAPTION; 主轴转向; SOURCE; 0; TECHCODETYPE; 6;
+   HolderClampStyle; 824; 0;  CAPTION; 夹具类型; SOURCE; 0; TECHCODETYPE; 378;
+   CustomSetting9; 1759; 0;  CAPTION; 自定义 9; SOURCE; 0; TECHCODETYPE; 2;
+   XTCLocation; 158; 0;  LOCKED; CAPTION; 换刀位置 X|位置 X; SOURCE; 3; TECHCODETYPE; 2;
+   TouchOffAngle; 2504; 0;  CAPTION; 刀具测量角度(B轴); SOURCE; 0; TECHCODETYPE; 2;
+   ToolID; 498; ;  CAPTION; 刀具 ID; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 498;;
+		:T0202-60度外螺纹刀
+	END_STRING
+   ToolDiameter; 413; 2;  CAPTION; 内接圆直径; SOURCE; 0; TECHCODETYPE; 2;
+   InsertComment; 872; ;  CAPTION; 刀片注释; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 872;;
+		:
+	END_STRING
+   CustomSetting6; 1756; 0;  CAPTION; 自定义 6; SOURCE; 0; TECHCODETYPE; 2;
+   XTCMovement; 1770; 1;  CAPTION; 换刀移动 X|位置 X; SOURCE; 0; TECHCODETYPE; 298;
+   LengthCompRegister; 121; 2;  CAPTION; 长度补偿号; SOURCE; 0; TECHCODETYPE; 1;
+   LatheToolOrientationAngle; 2501; 0;  HIDDEN; CAPTION; 方位角度; SOURCE; 0; TECHCODETYPE; 2;
+   InsertCrossSectionType; 818; 0;  CAPTION; 类型; SOURCE; 0; TECHCODETYPE; 382;
+   HolderBoringBarType; 835; 0;  CAPTION; 圆棒料类型; SOURCE; 0; TECHCODETYPE; 377;
+   CustomSetting3; 1753; 0;  CAPTION; 自定义 3; SOURCE; 0; TECHCODETYPE; 2;
+   ToolShiftX; 526; 0;  CAPTION; 刀具偏移 X|刀具偏移 X, Y, Z; SOURCE; 0; TECHCODETYPE; 2;
+   ToolNumber; 101; 2;  CAPTION; 刀具号码; SOURCE; 0; TECHCODETYPE; 1;
+   InsertThickness; 815; 3.5;  CAPTION; 刀片厚度; SOURCE; 0; TECHCODETYPE; 2;
+   HolderDimensionF; 832; 12;  CAPTION; F; SOURCE; 0; TECHCODETYPE; 2;
+   SimulationColor; 1356; 65280;  CAPTION; 模拟切削颜色; SOURCE; 0; TECHCODETYPE; 1;
+   ReliefAngle; 115; 15;  CAPTION; 副偏角(RA); SOURCE; 0; TECHCODETYPE; 2;
+   HolderDimensionC; 829; 64;  CAPTION; C; SOURCE; 0; TECHCODETYPE; 2;
+   ToolShiftY; 860; 0;  CAPTION; 刀具偏移 Y|刀具偏移 X, Y, Z; SOURCE; 0; TECHCODETYPE; 2;
+   HolderHand; 826; 1;  CAPTION; 刀柄手式; SOURCE; 0; TECHCODETYPE; 380;
+   Coolant; 214; 1;  CAPTION; 切削液; SOURCE; 0; TECHCODETYPE; 50;
+   StationID; 857; 2;  CAPTION; 刀位名称; SOURCE; 0; TECHCODETYPE; 1;
+   InsertEdgeLength; 840; 13;  CAPTION; 边长度; SOURCE; 0; TECHCODETYPE; 2;
+   HolderStyle; 823; 1;  CAPTION; 样式; SOURCE; 0; TECHCODETYPE; 381;
+   CustomSetting8; 1758; 0;  CAPTION; 自定义 8; SOURCE; 0; TECHCODETYPE; 2;
+   Comment; 7; ;  CAPTION; 注释; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 7;;
+		:
+	END_STRING
+   ZTCMovement; 1772; 2;  CAPTION; 换刀移动 Z|位置 Z; SOURCE; 0; TECHCODETYPE; 298;
+   ZTCLocation; 157; 2;  CAPTION; 换刀位置 Z|位置 Z; SOURCE; 0; TECHCODETYPE; 2;
+   ToolNoseCompensation; 412; 0;  CAPTION; 补偿; SOURCE; 0; TECHCODETYPE; 160;
+   HolderID; 820; ;  CAPTION; 刀杆 ID; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 820;;
+		:
+	END_STRING
+   HolderComment; 871; ;  CAPTION; 刀柄注释; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 871;;
+		:
+	END_STRING
+   CustomSetting5; 1755; 0;  CAPTION; 自定义 5; SOURCE; 0; TECHCODETYPE; 2;
+   InsertTolerance; 817; 0;  CAPTION; 加工公差; SOURCE; 0; TECHCODETYPE; 383;
+   HolderShankDiameter; 834; 9.5;  CAPTION; 刀具直径; SOURCE; 0; TECHCODETYPE; 2;
+   CustomSetting2; 1752; 0;  CAPTION; 自定义 2; SOURCE; 0; TECHCODETYPE; 2;
+   InsertShape; 814; 13;  CAPTION; 形状; SOURCE; 0; TECHCODETYPE; 320;
+   HolderDimensionE; 831; 20;  CAPTION;  E; SOURCE; 0; TECHCODETYPE; 2;
+   LatheToolDiameter; 6710; 1;  HIDDEN; CAPTION; 刀具直径; SOURCE; 0; TECHCODETYPE; 528;
+   ToolNoseRadius; 437; 0.10000000000000001;  CAPTION; 刀尖圆角(NR); SOURCE; 0; TECHCODETYPE; 2;
+   ToolMaterial; 420; ;  CAPTION; 刀片材料; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 420;;
+		:
+	END_STRING
+   InsertID; 811; ;  CAPTION; 刀片ID; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 811;;
+		:
+	END_STRING
+   HolderDimensionB; 828; 12;  CAPTION; B; SOURCE; 0; TECHCODETYPE; 2;
+   InsertType; 383; 1;  CAPTION; 刀片类型; SOURCE; 0; TECHCODETYPE; 317;
+   HolderClearanceAngle; 825; 0;  CAPTION; 安全角度; SOURCE; 0; TECHCODETYPE; 379;
+   CustomSetting10; 1760; 0;  CAPTION; 自定义 10; SOURCE; 0; TECHCODETYPE; 2;
+   YTCLocation; 159; 0;  CAPTION; 换刀位置 Y|位置 Y; SOURCE; 0; TECHCODETYPE; 2;
+   TurretID; 856; 1;  CAPTION; 刀塔名称; SOURCE; 0; TECHCODETYPE; 1;
+   ToolAngle; 414; 60;  CAPTION; 刀尖夹角(NA); SOURCE; 0; TECHCODETYPE; 2;
+   HolderType; 822; 1;  CAPTION; 刀杆类型; SOURCE; 0; TECHCODETYPE; 318;
+   CustomSetting7; 1757; 0;  CAPTION; 自定义 7; SOURCE; 0; TECHCODETYPE; 2;
+   YTCMovement; 1771; 2;  CAPTION; 换刀移动 Y|位置 Y; SOURCE; 0; TECHCODETYPE; 298;
+   HolderLeadAngle; 819; 0;  CAPTION; 余偏角(LA); SOURCE; 0; TECHCODETYPE; 2;
+   CustomSetting4; 1754; 0;  CAPTION; 自定义 4; SOURCE; 0; TECHCODETYPE; 2;
+   BEGIN_EXPRESSION
+   END_EXPRESSION
+	BEGIN_ATTRIBUTES
+	END_ATTRIBUTES
+END_OPERATION;
+BEGIN_OPERATION; 159; Ø4-90度定心钻; 0;
+   CustomSetting1; 1751; 0;  CAPTION; 自定义 1; SOURCE; 0; TECHCODETYPE; 2;
+   HolderDiameter; 850; 12;  CAPTION; 刀柄直径 ; SOURCE; 0; TECHCODETYPE; 2;
+   ToolUnit; 813; 71;  CAPTION; 单位; SOURCE; 0; TECHCODETYPE; 12;
+   ToolTip; 113; 6;  CAPTION; 刀尖; SOURCE; 0; TECHCODETYPE; 2;
+   ToolStyle; 110; 3;  CAPTION; 刀具类型; SOURCE; 0; TECHCODETYPE; 376;
+   SpindleDirection; 195; -1;  CAPTION; 主轴转向; SOURCE; 0; TECHCODETYPE; 6;
+   TipDepth; 399; 0.29999999999999999;  CAPTION; 刀尖深度 ; SOURCE; 0; TECHCODETYPE; 2;
+   CustomSetting9; 1759; 0;  CAPTION; 自定义 9; SOURCE; 0; TECHCODETYPE; 2;
+   ShankAngle; 2524; 13;  CAPTION; 刀杆角度; SOURCE; 0; TECHCODETYPE; 2;
+   ToolShiftZ; 127; 0;  CAPTION; 刀具偏移 Z|刀具偏移 X,Y,Z; SOURCE; 0; TECHCODETYPE; 2;
+   CustomSetting6; 1756; 0;  CAPTION; 自定义 6; SOURCE; 0; TECHCODETYPE; 2;
+   ShankTopDiameter; 2521; 13;  CAPTION; 顶部直径; SOURCE; 0; TECHCODETYPE; 2;
+   YTCLocation; 158; 0;  CAPTION; 换刀位置 Y|位置 X,Y,Z; SOURCE; 0; TECHCODETYPE; 2;
+   ToolID; 498; ;  CAPTION; 刀具 ID; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 498;;
+		:Ø4-90度定心钻
+	END_STRING
+   CustomSetting3; 1753; 0;  CAPTION; 自定义 3; SOURCE; 0; TECHCODETYPE; 2;
+   OverallLength; 852; 45;  CAPTION; 刀具总长; SOURCE; 0; TECHCODETYPE; 2;
+   ToolVectorY; 1090; 0;  CAPTION; 矢量 Y|矢量 X, Y, Z; SOURCE; 0; TECHCODETYPE; 2;
+   XTCMovement; 1770; 0;  CAPTION; 换刀移动 X|位置 X; SOURCE; 0; TECHCODETYPE; 298;
+   LengthCompRegister; 121; 0;  CAPTION; 刀长补偿号; SOURCE; 0; TECHCODETYPE; 1;
+   ToolShiftX; 526; 0;  CAPTION; 刀具偏移 X|刀具偏移 X,Y,Z; SOURCE; 0; TECHCODETYPE; 2;
+   ToolNumber; 101; 0;  CAPTION; 刀具号码; SOURCE; 0; TECHCODETYPE; 1;
+   ShankGeometry; 2546; 0;  CAPTION; 载入刀具几何; SOURCE; 0; TECHCODETYPE; 234;
+	BEGIN_CUSTOM_GEO; 2546;;
+	END_CUSTOM_GEO
+   SimulationColor; 1356; 65280;  CAPTION; 模拟切削颜色; SOURCE; 0; TECHCODETYPE; 1;
+   ChamferAngle; 370; 90;  CAPTION; 倒角角度 ; SOURCE; 0; TECHCODETYPE; 2;
+   ToolShiftY; 860; 0;  CAPTION; 刀具偏移 Y|刀具偏移 X,Y,Z; SOURCE; 0; TECHCODETYPE; 2;
+   Coolant; 214; 0;  CAPTION; 切削液; SOURCE; 0; TECHCODETYPE; 50;
+   StationID; 857; 0;  CAPTION; 刀位名称; SOURCE; 0; TECHCODETYPE; 1;
+   CustomSetting8; 1758; 0;  CAPTION; 自定义 8; SOURCE; 0; TECHCODETYPE; 2;
+   Comment; 7; ;  CAPTION; 注释; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 7;;
+		:Ø4 90° 定心兼倒角备用刀。按工程装夹并核对刀补和换刀位置。
+	END_STRING
+   CustomSetting5; 1755; 0;  CAPTION; 自定义 5; SOURCE; 0; TECHCODETYPE; 2;
+   ShankType; 2520; 0;  CAPTION; 类型; SOURCE; 0; TECHCODETYPE; 425;
+   ZTCMovement; 1772; 0;  CAPTION; 换刀移动 Z|位置 Z; SOURCE; 0; TECHCODETYPE; 298;
+   XTCLocation; 157; 0;  CAPTION; 换刀位置 X|位置 X,Y,Z; SOURCE; 0; TECHCODETYPE; 2;
+   ToolDiameter; 103; 4;  CAPTION; 直径; SOURCE; 0; TECHCODETYPE; 2;
+   CustomSetting2; 1752; 0;  CAPTION; 自定义 2; SOURCE; 0; TECHCODETYPE; 2;
+   ShankDiameter; 851; 4;  CAPTION; 刀杆直径; SOURCE; 0; TECHCODETYPE; 2;
+   ToolVectorX; 1089; 1;  CAPTION; 矢量 X|矢量 X, Y, Z; SOURCE; 0; TECHCODETYPE; 2;
+   InitialClearance; 171; 2;  CAPTION; 初始安全高度; SOURCE; 0; TECHCODETYPE; 2;
+   ToolMaterial; 420; ;  CAPTION; 刀具材料; SOURCE; 0; TECHCODETYPE; 3;
+	BEGIN_STRING; 420;;
+		:
+	END_STRING
+   Orientation; 842; 1;  CAPTION; 初始轴向; SOURCE; 0; TECHCODETYPE; 316;
+   NumberOfFlutes; 111; 2;  CAPTION; 刀具刃数; SOURCE; 0; TECHCODETYPE; 1;
+   CustomSetting10; 1760; 0;  CAPTION; 自定义 10; SOURCE; 0; TECHCODETYPE; 2;
+   TurretID; 856; 0;  CAPTION; 刀塔名称; SOURCE; 0; TECHCODETYPE; 1;
+   TipAngle; 108; 90;  CAPTION; 刀尖角度; SOURCE; 0; TECHCODETYPE; 2;
+   CustomSetting7; 1757; 0;  CAPTION; 自定义 7; SOURCE; 0; TECHCODETYPE; 2;
+   ShankBottomLength; 2522; 13;  CAPTION; 底部长度; SOURCE; 0; TECHCODETYPE; 2;
+   ZTCLocation; 159; 0;  CAPTION; 换刀位置 Z|位置 X,Y,Z; SOURCE; 0; TECHCODETYPE; 2;
+   CuttingLength; 853; 12;  CAPTION; 刀具刃长; SOURCE; 0; TECHCODETYPE; 2;
+   CustomSetting4; 1754; 0;  CAPTION; 自定义 4; SOURCE; 0; TECHCODETYPE; 2;
+   ToolLength; 105; 30;  CAPTION; 刀具长度; SOURCE; 0; TECHCODETYPE; 2;
+   ToolVectorZ; 1091; 0;  CAPTION; 矢量 Z|矢量 X, Y, Z; SOURCE; 0; TECHCODETYPE; 2;
+   YTCMovement; 1771; 0;  CAPTION; 换刀移动 Y|位置 Y; SOURCE; 0; TECHCODETYPE; 298;
+   BEGIN_EXPRESSION
+   END_EXPRESSION
+	BEGIN_ATTRIBUTES
+	END_ATTRIBUTES
+END_OPERATION;

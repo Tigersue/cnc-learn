@@ -8,6 +8,81 @@
     "rough_z_stock_mm": 0.05,
     "end_extension_mm": 2.2
   },
+  "simulation_cases": {
+    "drill_features_2026_12_03": {
+      "project": "钻孔特征(1).esp",
+      "machine_template": "S206A新款.EMS",
+      "verified_on": "2026-12-03",
+      "scope": "仅用于复核此 ESPRIT 工程、机床模板和装夹条件下的仿真",
+      "stock": {"material_assumption": "POM", "diameter_mm": 20, "length_mm": 50, "coolant": "off"},
+      "drilling_technology": 310,
+      "drill_tip_angle_deg": 118,
+      "cylindrical_depth_mm": 5,
+      "tool_change_modes": {"x": "position", "y": "none", "z": "none"},
+      "operation_order": [
+        {"kind": "radial", "station": "T01", "diameter_mm": 2.5, "holes": 3, "center_from_face_mm": 9.70048, "rpm": 5000, "feed_mm_min": 250, "xtc_mm": -45},
+        {"kind": "radial", "station": "T02", "diameter_mm": 3, "holes": 2, "center_from_face_mm": 24.02008, "rpm": 4500, "feed_mm_min": 270, "xtc_mm": -45},
+        {"kind": "radial", "station": "T03", "diameter_mm": 4, "holes": 5, "center_from_face_mm": 34.16228, "rpm": 4000, "feed_mm_min": 320, "xtc_mm": -45},
+        {"kind": "axial", "station": "T23", "diameter_mm": 1, "holes": 4, "rpm": 6000, "feed_mm_min": 120, "xtc_mm": 12, "axial_full_clearance_mm": 2.5},
+        {"kind": "axial", "station": "T24", "diameter_mm": 2, "holes": 4, "rpm": 6000, "feed_mm_min": 240, "xtc_mm": 12, "axial_full_clearance_mm": 2.5}
+      ],
+      "verification": {
+        "collision_detection": "full",
+        "operations_completed": 5,
+        "blind_holes_depth_checked": 18,
+        "retract_completed": true
+      },
+      "pending_center_through_hole": {"diameter_mm": 3, "depth_mm": 50, "shop_single_pass_limit_mm": 40},
+      "axial_spot_chamfer_followup": {
+        "sequence": ["T01", "T02", "T03", "T25 Ø1 定心兼倒角", "T25 Ø2 定心兼倒角", "T23", "T24"],
+        "tool": {
+          "station": "T25", "station_id": 17, "length_comp_register": 25, "technology": 159,
+          "diameter_mm": 4, "tip_angle_deg": 90, "chamfer_angle_deg": 90,
+          "xtc_mm": 12, "axial_full_clearance_mm": 2.5
+        },
+        "length_comp_register_by_station": {"T01": 1, "T02": 2, "T03": 3, "T23": 23, "T24": 24, "T25": 25},
+        "rpm": 4000,
+        "feed_mm_min": 80,
+        "chamfer_width_mm": 0.1,
+        "operations": [
+          {"hole_diameter_mm": 1, "holes": 4, "cone_mouth_diameter_mm": 1.2, "tip_depth_mm": 0.6},
+          {"hole_diameter_mm": 2, "holes": 4, "cone_mouth_diameter_mm": 2.2, "tip_depth_mm": 1.1}
+        ],
+        "verification": {"operations_completed": 7, "pre_drill_cones_checked": 8, "blind_holes_depth_checked": 18, "chamfer_profiles_checked": 8, "collision_detection": "full", "retract_completed": true}
+      },
+      "mount_orientation_correction": {
+        "verified_on": "2026-12-04",
+        "turret_id": 1,
+        "mounts": [
+          {"station": 19, "station_id": 30, "orientation": 1, "length_comp_register": 19, "tool": "Ø4 90° 端面定心钻"},
+          {"station": 21, "station_id": 31, "orientation": 1, "length_comp_register": 21, "tool": "Ø1 端面钻"},
+          {"station": 22, "station_id": 32, "orientation": 1, "length_comp_register": 22, "tool": "Ø2 端面钻"},
+          {"station": 24, "station_id": 16, "orientation": 4, "length_comp_register": 24, "tool": "Ø4 横向钻"},
+          {"station": 25, "station_id": 17, "orientation": 4, "length_comp_register": 25, "tool": "Ø2.5 横向钻"},
+          {"station": 26, "station_id": 18, "orientation": 4, "length_comp_register": 26, "tool": "Ø3 横向钻"}
+        ],
+        "sequence": ["T19 Ø1 定心兼倒角", "T19 Ø2 定心兼倒角", "T21", "T22", "T25", "T26", "T24"],
+        "axial_head_alignment": {
+          "active_fixture": "T19-T22",
+          "suppressed_alternative_fixture": "T16-T18",
+          "alternative_fixture_y_offset_mm": 50,
+          "fixture_collision_detection_enabled": true,
+          "mount_xy_mm": {"T19": [45, 157], "T21": [9, 157], "T22": [-27, 157]},
+          "bore_center_fit_sections_z_mm": [37.8, 132.3]
+        },
+        "tool_change": {"x_mode": "position", "xtc_mm": 12, "y_mode": "none", "z_mode": "none"},
+        "verification": {
+          "collision_detection": "full",
+          "solid_collision_reported": false,
+          "operations_completed": 7,
+          "blind_holes_depth_checked": 18,
+          "chamfer_profiles_checked": 8,
+          "axis_limit_check_passed": false,
+          "axis_limit_warning": {"axis": "Z1", "target_mm": -416.5, "lower_limit_mm": -374}
+        }
+      }
+    }
+  },
   "materials": {
     "POM": {
       "label": "工程塑料 POM (练习件默认)",
@@ -36,6 +111,26 @@
         "css": 150,
         "rpm_fallback": 2650,
         "fpr": 0.07
+      },
+      "groove_od": {
+        "tool_id": "T0404-1.0caodao",
+        "css": 110,
+        "finish_css": 120,
+        "rpm_fallback": 1950,
+        "max_rpm": 3000,
+        "fpr": 0.04,
+        "finish_fpr": 0.03,
+        "x_stock": 0.10,
+        "z_stock": 0.05
+      },
+      "thread_od": {
+        "tool_id": "T0202-60度外螺纹刀",
+        "speed_mode": "RPM",
+        "rpm": 1200,
+        "max_rpm": 3000,
+        "stock_for_finish": 0.04,
+        "rough_passes": 5,
+        "finish_passes": 2
       },
       "cutoff": {
         "tool_id": "T0707-2.0qieduan",
@@ -74,6 +169,26 @@
         "rpm_fallback": 1600,
         "fpr": 0.04
       },
+      "groove_od": {
+        "tool_id": "T0404-1.0caodao",
+        "css": 70,
+        "finish_css": 80,
+        "rpm_fallback": 1250,
+        "max_rpm": 3000,
+        "fpr": 0.03,
+        "finish_fpr": 0.025,
+        "x_stock": 0.10,
+        "z_stock": 0.05
+      },
+      "thread_od": {
+        "tool_id": "T0202-60度外螺纹刀",
+        "speed_mode": "RPM",
+        "rpm": 1000,
+        "max_rpm": 2500,
+        "stock_for_finish": 0.03,
+        "rough_passes": 6,
+        "finish_passes": 2
+      },
       "cutoff": {
         "tool_id": "T0707-2.0qieduan",
         "speed_mode": "CSS",
@@ -110,6 +225,26 @@
         "css": 120,
         "rpm_fallback": 2100,
         "fpr": 0.05
+      },
+      "groove_od": {
+        "tool_id": "T0404-1.0caodao",
+        "css": 90,
+        "finish_css": 100,
+        "rpm_fallback": 1600,
+        "max_rpm": 3500,
+        "fpr": 0.035,
+        "finish_fpr": 0.03,
+        "x_stock": 0.10,
+        "z_stock": 0.05
+      },
+      "thread_od": {
+        "tool_id": "T0202-60度外螺纹刀",
+        "speed_mode": "RPM",
+        "rpm": 1200,
+        "max_rpm": 3000,
+        "stock_for_finish": 0.03,
+        "rough_passes": 6,
+        "finish_passes": 2
       },
       "cutoff": {
         "tool_id": "T0707-2.0qieduan",
@@ -148,6 +283,26 @@
         "rpm_fallback": 2800,
         "fpr": 0.06
       },
+      "groove_od": {
+        "tool_id": "T0404-1.0caodao",
+        "css": 115,
+        "finish_css": 125,
+        "rpm_fallback": 2050,
+        "max_rpm": 3500,
+        "fpr": 0.045,
+        "finish_fpr": 0.035,
+        "x_stock": 0.10,
+        "z_stock": 0.05
+      },
+      "thread_od": {
+        "tool_id": "T0202-60度外螺纹刀",
+        "speed_mode": "RPM",
+        "rpm": 1500,
+        "max_rpm": 3500,
+        "stock_for_finish": 0.03,
+        "rough_passes": 5,
+        "finish_passes": 2
+      },
       "cutoff": {
         "tool_id": "T0707-2.0qieduan",
         "speed_mode": "CSS",
@@ -185,6 +340,26 @@
         "rpm_fallback": 2500,
         "fpr": 0.06
       },
+      "groove_od": {
+        "tool_id": "T0404-1.0caodao",
+        "css": 105,
+        "finish_css": 115,
+        "rpm_fallback": 1850,
+        "max_rpm": 3500,
+        "fpr": 0.04,
+        "finish_fpr": 0.03,
+        "x_stock": 0.10,
+        "z_stock": 0.05
+      },
+      "thread_od": {
+        "tool_id": "T0202-60度外螺纹刀",
+        "speed_mode": "RPM",
+        "rpm": 1400,
+        "max_rpm": 3500,
+        "stock_for_finish": 0.03,
+        "rough_passes": 5,
+        "finish_passes": 2
+      },
       "cutoff": {
         "tool_id": "T0707-2.0qieduan",
         "speed_mode": "CSS",
@@ -221,6 +396,26 @@
         "css": 70,
         "rpm_fallback": 1250,
         "fpr": 0.035
+      },
+      "groove_od": {
+        "tool_id": "T0404-1.0caodao",
+        "css": 55,
+        "finish_css": 60,
+        "rpm_fallback": 980,
+        "max_rpm": 2000,
+        "fpr": 0.025,
+        "finish_fpr": 0.02,
+        "x_stock": 0.10,
+        "z_stock": 0.05
+      },
+      "thread_od": {
+        "tool_id": "T0202-60度外螺纹刀",
+        "speed_mode": "RPM",
+        "rpm": 700,
+        "max_rpm": 2000,
+        "stock_for_finish": 0.025,
+        "rough_passes": 8,
+        "finish_passes": 2
       },
       "cutoff": {
         "tool_id": "T0707-2.0qieduan",

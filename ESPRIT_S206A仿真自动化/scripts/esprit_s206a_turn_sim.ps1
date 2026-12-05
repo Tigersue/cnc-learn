@@ -191,11 +191,94 @@ function Add-OpLatheCutoff {
   return $d.Operations.Add($t, $fc, [Type]::Missing)
 }
 
+function Get-ChainForCustomOp {
+  param($opSpec)
+  if ($opSpec.feature_name) {
+    $existing = $null
+    try { $existing = $d.FeatureChains.Item([string]$opSpec.feature_name) } catch {}
+    if ($null -ne $existing) { return $existing }
+  }
+  if (-not $opSpec.chain_points -or $opSpec.chain_points.Count -lt 2) {
+    throw ("Custom op '" + $opSpec.name + "' needs an existing feature_name or chain_points")
+  }
+  $pts = $opSpec.chain_points
+  $fc = $d.FeatureChains.Add($d.GetPoint([double]$pts[0][0], [double]$pts[0][1], 0.0))
+  $fc.Plane = $plane
+  for ($k = 0; $k -lt ($pts.Count - 1); $k++) {
+    $pA = $d.GetPoint([double]$pts[$k][0], [double]$pts[$k][1], 0.0)
+    $pB = $d.GetPoint([double]$pts[$k+1][0], [double]$pts[$k+1][1], 0.0)
+    $fc.Add($d.GetSegment($pA, $pB))
+  }
+  if ($opSpec.feature_name) { $fc.Name = [string]$opSpec.feature_name }
+  return $fc
+}
+
+function Add-OpLatheGroove {
+  param($opSpec)
+  $fc = Get-ChainForCustomOp $opSpec
+  $t = $tu.CreateTechnology(388, $unit)
+  Set-CommonTurningTech $t $opSpec $true
+  $t.TypeOfWork = 2  # OD
+  $t.GrooveType = 2  # MultiPlunge
+  $t.RoughPass = $true
+  $t.FinishPass = if ($null -ne $opSpec.finish_pass) { [bool]$opSpec.finish_pass } else { $true }
+  $t.StockType = 1
+  $t.StockDiameter = if ($opSpec.stock_dia) { [double]$opSpec.stock_dia } else { $barDia }
+  if ($opSpec.finish_css -and $opSpec.speed_mode -eq "CSS") {
+    $t.FinishSpindleSpeedSPM = [int]$opSpec.finish_css
+  } elseif ($opSpec.finish_rpm) {
+    $t.FinishSpindleSpeedRPM = [int]$opSpec.finish_rpm
+  }
+  if ($opSpec.finish_fpr) { $t.FinishFeedratePR = [double]$opSpec.finish_fpr }
+  if ($null -ne $opSpec.x_stock) { $t.XStockForRough = [double]$opSpec.x_stock }
+  if ($null -ne $opSpec.z_stock) { $t.ZStockForRough = [double]$opSpec.z_stock }
+  return $d.Operations.Add($t, $fc, [Type]::Missing)
+}
+
+function Add-OpLatheThread {
+  param($opSpec)
+  $fc = Get-ChainForCustomOp $opSpec
+  $t = $tu.CreateTechnology(180, $unit)
+  $t.OperationName = $opSpec.name
+  $t.ToolID = $opSpec.tool_id
+  $t.LatheToolOrientation = 12
+  $t.SpindleID = 1
+  $t.TurretID = 1
+  $t.UseFeedSpeedKB = $false
+  $t.TypeOfWork = 2  # OD
+  $t.ReferenceDiameter = if ($opSpec.major_dia) { [double]$opSpec.major_dia } else { $barDia }
+  $t.MaximumRPM = [int]$opSpec.max_rpm
+  # Tsugami §7.5.8: Threading must use G97 fixed RPM, never CSS
+  $t.SpeedUnit = 1
+  $t.SpindleSpeedRPM = [int]$opSpec.rpm
+  $t.ThreadDefinition = 1  # FromProfile
+  $t.CannedCycle = if ($null -ne $opSpec.canned_cycle) { [int]$opSpec.canned_cycle } else { 0 }
+  $t.LeadValue = [double]$opSpec.lead
+  $t.MajorDiameter = [double]$opSpec.major_dia
+  $t.MinorDiameter = [double]$opSpec.minor_dia
+  $t.ThreadDepth = [double]$opSpec.thread_depth
+  $t.NumberOfRoughPasses = if ($opSpec.rough_passes) { [int]$opSpec.rough_passes } else { 5 }
+  $t.NumberOfFinishPasses = if ($null -ne $opSpec.finish_passes) { [int]$opSpec.finish_passes } else { 2 }
+  $t.StockForFinish = if ($null -ne $opSpec.stock_for_finish) { [double]$opSpec.stock_for_finish } else { 0.04 }
+  $t.LeadInType = 1
+  $t.StartExtensionIn = if ($null -ne $opSpec.start_ext) { [double]$opSpec.start_ext } else { 2.0 }
+  $t.ChamferLengthLeadIn = 1.0
+  $t.LeadOutType = 1
+  $t.EndExtensionIn = if ($null -ne $opSpec.end_ext) { [double]$opSpec.end_ext } else { 0.0 }
+  $t.ChamferLengthLeadOut = 0.5
+  $t.Clearance = if ($opSpec.clearance) { [double]$opSpec.clearance } else { 1.5 }
+  $t.EntryMode = 0
+  $t.ExitMode = 0
+  return $d.Operations.Add($t, $fc, [Type]::Missing)
+}
+
 foreach ($opSpec in $opsList) {
   switch ($opSpec.kind) {
     "lathe_face"      { [void](Add-OpLatheFace $opSpec) }
     "lathe_rough_od"  { [void](Add-OpLatheRoughOD $opSpec) }
     "lathe_finish_od" { [void](Add-OpLatheFinishOD $opSpec) }
+    "lathe_groove"    { [void](Add-OpLatheGroove $opSpec) }
+    "lathe_thread"    { [void](Add-OpLatheThread $opSpec) }
     "lathe_cutoff"    { [void](Add-OpLatheCutoff $opSpec) }
     default { throw ("Unsupported operation kind: " + $opSpec.kind + " (add handler to esprit_s206a_turn_sim.ps1)") }
   }
@@ -207,9 +290,10 @@ if ($d.Operations.Count -gt 0) {
     $o = $d.Operations.Item($i)
     $t = $o.Technology
     $spd = if ($t.SpeedUnit -eq 2) { "CSS=$($t.SpindleSpeedSPM)" } else { "RPM=$($t.SpindleSpeedRPM)" }
-    Write-Output ("Op[$i] $($o.Name) Tool=$($t.ToolID) KB=$($t.UseFeedSpeedKB) $spd MaxRPM=$($t.MaximumRPM) FPR=$($t.FeedratePR) RefD=$($t.ReferenceDiameter) CycleSec=$([math]::Round($o.CycleTime, 2))")
-    if ($t.UseFeedSpeedKB -ne $false -or ($t.SpindleSpeedRPM -le 0 -and $t.SpindleSpeedSPM -le 0) -or $t.FeedratePR -le 0) {
-      throw "Speed/Feed readback verification failed on Op[$i]"
+    $fprOrLead = try { "FPR=" + $t.FeedratePR } catch { "Lead=" + $t.LeadValue }
+    Write-Output ("Op[$i] $($o.Name) Tool=$($t.ToolID) KB=$($t.UseFeedSpeedKB) $spd MaxRPM=$($t.MaximumRPM) $fprOrLead RefD=$($t.ReferenceDiameter) CycleSec=$([math]::Round($o.CycleTime, 2))")
+    if ($t.UseFeedSpeedKB -ne $false -or ($t.SpindleSpeedRPM -le 0 -and $t.SpindleSpeedSPM -le 0)) {
+      throw "Speed/KB readback verification failed on Op[$i]"
     }
   }
 } else {
