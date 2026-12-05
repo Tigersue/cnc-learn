@@ -1,0 +1,103 @@
+<div id="esprit-turning-profile">
+  <style>
+    #esprit-turning-profile { display: grid; gap: calc(var(--font-size-base) * .5); }
+    #esprit-turning-profile svg { display: block; width: 100%; height: 225px; color: var(--foreground); }
+    #esprit-turning-profile .stock { fill: color-mix(in srgb, var(--foreground) 6%, var(--background)); stroke: var(--border); }
+    #esprit-turning-profile .part { fill: color-mix(in srgb, var(--foreground) 17%, var(--background)); stroke: var(--muted-foreground); stroke-width: 1.3; }
+    #esprit-turning-profile .center { stroke: var(--muted-foreground); stroke-dasharray: 7 5; }
+    #esprit-turning-profile .profile { stroke: var(--viz-series-1); stroke-width: 4; stroke-linecap: round; }
+    #esprit-turning-profile .feed { stroke: var(--viz-series-2); stroke-width: 2.5; stroke-linecap: round; }
+    #esprit-turning-profile .swatch { display: inline-block; width: 1rem; height: 3px; margin-inline-end: .45rem; vertical-align: middle; }
+    #esprit-turning-profile .profile-swatch { background: var(--viz-series-1); }
+    #esprit-turning-profile .feed-swatch { background: var(--viz-series-2); }
+  </style>
+  <div class="viz-controls" role="group" aria-label="选择工序">
+    <button type="button" class="btn" data-work="face" aria-pressed="true">车端面</button>
+    <button type="button" class="btn" data-work="outside" aria-pressed="false">外圆粗车</button>
+  </div>
+  <svg role="img" aria-label="芯轴自由端，蓝线为端面轮廓，箭头为从棒料外径指向中心线的进给方向">
+    <defs>
+      <marker id="esprit-turning-feed-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--viz-series-2)" stroke-width="1.7"/>
+      </marker>
+    </defs>
+    <rect class="stock"></rect>
+    <path class="part"></path>
+    <line class="center"></line>
+    <line class="profile"></line>
+    <line class="feed" marker-end="url(#esprit-turning-feed-head)"></line>
+    <text class="stock-label" fill="currentColor">Ø17 棒料</text>
+    <text class="origin-label" fill="currentColor" text-anchor="end">自由端　全局 X = 0</text>
+    <text class="part-label" fill="currentColor" text-anchor="end">Ø5.95</text>
+  </svg>
+  <div class="viz-row text-small">
+    <span><span class="swatch profile-swatch" aria-hidden="true"></span>选中的成品轮廓</span>
+    <span><span class="swatch feed-swatch" aria-hidden="true"></span>主要进给方向示意</span>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('esprit-turning-profile');
+      const svg = root.querySelector('svg');
+      const buttons = Array.from(root.querySelectorAll('[data-work]'));
+      const set = (selector, attrs) => {
+        const element = svg.querySelector(selector);
+        for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+      };
+      const fillet = Array.from({ length: 24 }, (_, i) => {
+        const d = 2.5 * (i + 1) / 24;
+        return [12.6 + d, 5.475 - Math.sqrt(6.25 - d * d)];
+      });
+      const top = [
+        [0, 2.475], [.5, 2.975], [12.6, 2.975], ...fillet,
+        [15.1, 7.925 - Math.sqrt(3)], [18.1, 7.925], [18.1, 5.925],
+        [20.45, 5.925], [20.45, 8.225], [21, 8.225], [21, 4.475], [23.5, 4.475]
+      ];
+      const section = top.concat([...top].reverse().map(([axial, radius]) => [axial, -radius]));
+      let work = window.openai?.widgetState?.modelContent?.work === 'outside' ? 'outside' : 'face';
+
+      function draw() {
+        const width = svg.getBoundingClientRect().width || 320;
+        const size = Math.min((width - 64) / 23.5, 8.4);
+        const x0 = (width + 23.5 * size) / 2 - 11;
+        const y0 = 110;
+        const x = axial => x0 - axial * size;
+        const y = radius => y0 - radius * size;
+        const line = (selector, points) => {
+          const [x1, y1, x2, y2] = points;
+          set(selector, { x1, y1, x2, y2 });
+        };
+        const facing = work === 'face';
+        svg.setAttribute('viewBox', `0 0 ${width} 225`);
+        svg.setAttribute('aria-label', facing
+          ? '车端面，选择自由端竖边，进给从棒料外径朝中心线'
+          : '外圆粗车，选择短轴上侧直段，刀具沿轴向朝棒料内进给');
+        set('.stock', { x: x(23.5), y: y(8.5), width: 23.6 * size, height: 17 * size });
+        set('.part', { d: 'M' + section.map(([a, r]) => `${x(a)},${y(r)}`).join('L') + 'Z' });
+        line('.center', [x(23.5) - 12, y0, x0 + 24, y0]);
+        line('.profile', facing ? [x0, y(0), x0, y(2.475)] : [x(.5), y(2.975), x(12.6), y(2.975)]);
+        line('.feed', facing ? [x0 + 14, y(8.5), x0 + 14, y(.25)] : [x(1), y(5.35), x(10), y(5.35)]);
+        set('.stock-label', { x: x(23.5), y: y(8.5) - 11 });
+        set('.origin-label', { x: x0 + 14, y: y(-8.5) + 23 });
+        set('.part-label', { x: x(.85), y: y(-5.7) });
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.work === work));
+      }
+
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          work = button.dataset.work;
+          draw();
+          window.openai?.setWidgetState?.({ modelContent: { work } })?.catch(() => {});
+        });
+      }
+      window.addEventListener('openai:set_globals', event => {
+        const saved = event.detail?.globals?.widgetState?.modelContent?.work;
+        if (saved === 'face' || saved === 'outside') {
+          work = saved;
+          draw();
+        }
+      });
+      new ResizeObserver(draw).observe(svg);
+      draw();
+    })();
+  </script>
+</div>
