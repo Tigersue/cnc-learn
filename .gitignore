@@ -1,8 +1,37 @@
+# Local OS metadata
 .DS_Store
-/tmp/book/
-__pycache__/
+._*
 
-# ESPRIT 自动备份及含本机配置的导出文件（仅放行不含许可字段的 .reg 工具栏备份）
+# Dependency installs and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and coverage output
+dist/
+build/
+.coverage
+htmlcov/
+
+# Local credentials and environment overrides; keep documented templates
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# ESPRIT auto-backups & local machine-specific config exports
 *.esp_bak[0-9]*
 /ESPRIT 设置备份/*
 !/ESPRIT 设置备份/*.reg
+/04_ESPRIT建模与仿真/设置备份/*
+!/04_ESPRIT建模与仿真/设置备份/*.reg
+
+# Local scratch / temporary build artifacts
+/tmp/
+/output/*.esp_bak[0-9]*
