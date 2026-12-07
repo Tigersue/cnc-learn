@@ -11,7 +11,7 @@ cnc-learn/
 ├── README.md                    # 本页：全仓库总目录与快速检索索引
 ├── AGENTS.md                    # 统一协作规范、默认工艺参数与校验命令
 ├── HANDOFF.md                   # 学习进度交接与待核查事项
-├── .agents/skills/              # AI 技能自动发现目录（cnc-coach / cnc-explainer + 18 个津上原厂手册模块）
+├── .agents/skills/              # AI 技能自动发现目录（cnc-coach / cnc-explainer / tsugami-s20a-production-programming + 18 个津上原厂手册模块）
 ├── 01_学习总览与速查/           # 综合手册、G代码速查、工作流、讲义 PDF、交互 HTML 与 GIF 动图
 ├── 02_G代码与工艺专题/          # 按加工方式分类：车削与切槽 / 螺纹加工 / 攻丝加工 / 刀补与铣削 / 走心机模板
 ├── 03_零件编程案例/             # 按零件一站式归档（正式程序 + 图纸说明 + 历史草案/审查稿）
@@ -89,6 +89,6 @@ cnc-learn/
 
 ## 5. AI 技能、脚本与调研笔记（[05_AI技能与工具/](05_AI技能与工具/)）
 
-- **项目技能**：[cnc-coach](05_AI技能与工具/cnc-coach/SKILL.md)（走心机工艺教学与资料路由）· [cnc-explainer](05_AI技能与工具/cnc-explainer/SKILL.md)（五步法工序精讲）· `.agents/skills/tsugami-s20a-*`（18 个津上 S20A 原厂手册专题模块）
+- **项目技能**：[tsugami-s20a-production-programming](.agents/skills/tsugami-s20a-production-programming/SKILL.md)（津上 S205A/S206A 端到端生产工艺编排、双通道程序生成与自动审计）· [cnc-coach](05_AI技能与工具/cnc-coach/SKILL.md)（走心机工艺教学与资料路由）· [cnc-explainer](05_AI技能与工具/cnc-explainer/SKILL.md)（五步法工序精讲）· `.agents/skills/tsugami-s20a-*`（18 个津上 S20A 原厂手册专题模块）
 - **调研与汇总笔记**：[调研与汇总笔记目录](05_AI技能与工具/调研与汇总笔记/)（6 份综合分析笔记）
 - **文档生成脚本**：[文档生成脚本目录](05_AI技能与工具/文档生成脚本/)（Word 综合手册构建器 `book/`、G74/对接 PDF 构建脚本）
