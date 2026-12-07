@@ -1,12 +1,12 @@
 # ESPRIT 2019 × 津上 S206A 仿真自动化流程归档
 
-本目录归档了本机打通 **STEP → ESPRIT 2019 COM 自动建工序 → 实体切削仿真** 的全部脚本、预设、刀库、示例工程及规范文档。
+本目录维护 **STEP → ESPRIT 2019 COM 自动建工序 → 实体切削仿真** 的项目脚本、预设、示例工程及规范文档。
 
 ## 目录结构与运行位置说明
 
-| 目录内文件 | 原始运行位置 | 说明 |
+| 目录内文件 | 来源或相关位置 | 说明 |
 | --- | --- | --- |
-| `AGENTS.md` | 仓库根目录 `AGENTS.md` | 津上 S205A/S206A NC 编程及 ESPRIT 仿真工艺沉淀规范 |
+| [AGENTS.md](./AGENTS.md) | [仓库根规范](../../AGENTS.md) | 本目录的 ESPRIT 仿真要求 |
 | `SKILL.md` | `~/.gemini/config/skills/esprit-parallels-com/SKILL.md` | Antigravity 技能主文档（含 COM 避坑准则与扩展约定） |
 | `scripts/esprit_ps.py` | `~/.gemini/config/skills/esprit-parallels-com/scripts/esprit_ps.py` | Parallels Windows 11 32 位 PowerShell COM 执行器（已修复 UTF-8 BOM） |
 | `scripts/prep_lathe_step.py` | `~/.gemini/config/skills/esprit-parallels-com/scripts/prep_lathe_step.py` | STEP 轴向自动识别、B-Rep 复杂特征侦测、标准棒料与工艺 JSON 生成器 |
@@ -15,23 +15,27 @@
 | `scripts/esprit_sim_state.ps1` | `~/.gemini/config/skills/esprit-parallels-com/scripts/esprit_sim_state.ps1` | 只读查看当前工程、工序、刀位、换刀坐标和仿真干涉状态 |
 | `references/tsugami_s206a_cutting_presets.json` | `~/.gemini/config/skills/esprit-parallels-com/references/tsugami_s206a_cutting_presets.json` | 依据津上 `3281-LTQ0C-05` §7.5.8 / §7.10 与行业标准整理的材料切削预设 |
 | `assets/S206A_standard_tools.etl` | `ESPRIT 设置备份/S206A_standard_tools.etl` | 7 把原有车刀及 1 把未装夹的 Ø4、90° 定心钻 |
-| `examples/锥形台阶倒角.step` | `output/锥形台阶倒角.step` | 本次验证用简单单调外圆零件 STEP |
-| `examples/锥形台阶倒角_S206A仿真.esp` | `output/锥形台阶倒角_S206A仿真.esp` | 本次自动化生成的完整 S206A ESPRIT 仿真工程 |
+| [锥形台阶倒角.step](./examples/锥形台阶倒角.step) | [锥形台阶倒角零件归档](../零件工程/锥形台阶倒角/) | 验证用简单单调外圆 STEP |
+| [锥形台阶倒角_S206A仿真.esp](./examples/锥形台阶倒角_S206A仿真.esp) | `examples/` | 自动化生成的完整 S206A 仿真工程 |
 
 ## 快速复用命令
 
 仿真先做装刀核验。加载机床、刀库后，逐把确认三维机床里的刀座、位置、朝向、装夹中心和伸出，再建刀路或运行碰撞检测。新装夹可先用 `--ops setup_only` 搭底座，再按[装刀核验步骤](./SKILL.md#仿真第一步是核验装刀)检查。
 
+从本目录运行。需要配置好的 CAD Python、Parallels 中的 ESPRIT 2019，以及脚本预设路径下的本机机床模板和刀库。命令里的材料用于演示，换件时按实际材料选择。
+
 ```bash
 # 1. 已核验装刀的纯单调外圆设置（自动 4 工序 + 仿真截图）
-python3 ~/.gemini/config/skills/esprit-parallels-com/scripts/run_s206a_sim.py \
-  --step "/Users/wanghu/Documents/ChatGPT/加工工序学习/output/锥形台阶倒角.step" \
+python3 scripts/run_s206a_sim.py \
+  --step "examples/锥形台阶倒角.step" \
+  --out-esp "$HOME/Documents/esprit_agent_tmp/锥形台阶倒角_示例.esp" \
   --material S45C --simulate
 
-# 2. 含槽、孔、六方/腰槽、副轴等复杂件（自动侦测预警，仅搭 S206A 底座与全量刀库）
-python3 ~/.gemini/config/skills/esprit-parallels-com/scripts/run_s206a_sim.py \
-  --step "/Users/wanghu/Documents/ChatGPT/加工工序学习/output/复杂件.step" \
-  --material POM --ops setup_only --front-end keep
+# 2. 四环槽轴（自动识别特征，仅搭 S206A 底座与全量刀库）
+python3 scripts/run_s206a_sim.py \
+  --step "../零件工程/M6外螺纹M10内螺纹四环槽轴/M6外螺纹M10内螺纹四环槽轴.step" \
+  --out-esp "$HOME/Documents/esprit_agent_tmp/四环槽轴_底座.esp" \
+  --material S45C --ops setup_only --front-end keep
 ```
 
 ## 2026-12-03 钻孔仿真复核

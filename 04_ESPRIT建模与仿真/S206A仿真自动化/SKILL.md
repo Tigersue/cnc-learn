@@ -22,7 +22,7 @@ Use this workflow instead of GUI clicking, `SendKeys`, Win32 `EnumWindows`, or `
 ## 快速准确建模流程（Inspect → Specify → Build → Validate → Deliver）
 
 1. **Inspect & Specify**：对照原图确认基准（回转轴沿 `+Z`，端面 `Z0` 及换算关系写在注释里），在脚本顶部列出 `SPEC` 字典与 `CHECKS` 列表；图纸缺失尺寸标注 `待确认`。
-2. **Build**：导入 [cadkit.py](./scripts/cadkit.py)（参考 [stepped_shaft_example.py](./examples/stepped_shaft_example.py)）：
+2. **Build**：导入 [cadkit.py](./scripts/cadkit.py)（参考[锥形台阶倒角建模脚本](../零件工程/锥形台阶倒角/build_model.py)）：
    - 回转主体：`turned_profile([(z, r), ...])`（可选第 3 项 `("chamfer", c)` 或 `("arc", r)`）。
    - 六方体：`hex_prism(af, z0, length, angle_deg=0)`（外接圆半径 `AF/√3`，`angle_deg=0` 时平边垂直于 `+Y`）。
    - 键槽/腰槽：`obround_slot(center, length_total, width, depth, plane=..., axis=...)`（两端圆心距 `L - B`）。
@@ -51,7 +51,7 @@ Use this workflow instead of GUI clicking, `SendKeys`, Win32 `EnumWindows`, or `
 ### 1. Open STEP, Verify Solid, Set Shaded Isometric View, and Save `.esp`
 
 ```powershell
-$p = "\\Mac\Home\Documents\ChatGPT\加工工序学习\output\零件名"
+$p = "\\Mac\Home\Documents\ChatGPT\加工工序学习\04_ESPRIT建模与仿真\零件工程\零件名\零件名"
 $app = New-Object -ComObject Esprit.Application
 $app.Visible = $true
 $d = $app.Open("$p.step", [Type]::Missing)
@@ -101,9 +101,10 @@ $d.Save()
 
 ### 4. Query ESPRIT 2019 API Reference (Local JSON First)
 
-Prefer querying the pre-dumped [esprit2019_api.json](./references/esprit2019_api.json) via [esprit_api.py](./scripts/esprit_api.py):
+The installed ESPRIT skill provides `scripts/esprit_api.py` and the API export at `references/esprit2019_api.json`. Run the lookup from the installed skill directory.
 
 ```bash
+cd "$HOME/.agents/skills/esprit-parallels-com"
 python3 scripts/esprit_api.py "MergeFile|SetMask|AddCylinder"
 python3 scripts/esprit_api.py "^espView" --kind enum
 ```
@@ -168,17 +169,7 @@ Then inspect `/private/tmp/esprit-check.png` with `read_file`.
   - 复杂件可传 `--ops setup_only`（及 `--front-end keep`），仅搭好机床+全量刀库+毛坯+目标体底座，不强塞默认车削工序。
 
 - **Layer 2｜可插拔工序分发器（`operations[]`）**：
-  ```bash
-  # 已核验装刀的纯单调外圆设置：4 工序 + 仿真截图
-  python3 ~/.gemini/config/skills/esprit-parallels-com/scripts/run_s206a_sim.py \
-    --step "/Users/wanghu/Documents/ChatGPT/加工工序学习/output/零件.step" \
-    --material S45C --simulate
-
-  # 含槽/孔/扁方/副轴等复杂件：先自动侦测并仅搭底座，再按需扩展工序模块
-  python3 ~/.gemini/config/skills/esprit-parallels-com/scripts/run_s206a_sim.py \
-    --step "/Users/wanghu/Documents/ChatGPT/加工工序学习/output/复杂件.step" \
-    --material POM --ops setup_only --front-end keep
-  ```
+  - 简单外圆和复杂件底座的命令集中维护在 [README 快速复用命令](./README.md#快速复用命令)。
   - 资产位置：`S206A新款.EMS`、`S206A_standard_tools.etl`（可随时在 ESPRIT 中增补新刀后覆盖保存，脚本原样全量加载）、[tsugami_s206a_cutting_presets.json](./references/tsugami_s206a_cutting_presets.json)。
   - **严禁误导规则**：若 `prep_lathe_step.py` 提示 `is_pure_monotonic_od = False`（存在槽、孔、六方/腰槽或倒扣），**不要把简单 4 工序模板强套上去**，应先搭底座或按新 `"kind"` 扩展处理。
 
@@ -225,12 +216,12 @@ Then inspect `/private/tmp/esprit-check.png` with `read_file`.
    - 新工艺参数 / 验证案例 → [tsugami_s206a_cutting_presets.json](./references/tsugami_s206a_cutting_presets.json)；
    - 新可复用工序模块 / 诊断脚本 → [esprit_s206a_turn_sim.ps1](./scripts/esprit_s206a_turn_sim.ps1)（新增 `Add-Op*` 并在 `switch ($opSpec.kind)` 注册）或 `scripts/` 下独立脚本；
    - 新 COM 技术码、枚举、避坑准则与验收经验 → 本 `SKILL.md` 对应小节。
-4. **双端同步与交付汇报**：
-   - 更新 `~/.gemini/config/skills/esprit-parallels-com/`（`~/.agents/skills/esprit-parallels-com` 软链接共用同一源文件）后，若工作区存在 `/Users/wanghu/Documents/ChatGPT/加工工序学习/ESPRIT_S206A仿真自动化/`，须同步对应文件（含 `README.md` 索引/复核摘要，以及涉及刀库时的 `assets/S206A_standard_tools.etl` 与 `ESPRIT 设置备份/S206A_standard_tools.etl`）并用 `diff -q` 确认一致。
+4. **仓库维护与交付汇报**：
+   - 在本目录维护项目共享的仿真规范、脚本、预设和标准资产，关联改动放在同一提交中。使用本机已安装的技能副本时，按仓库版本同步需要的文件。实机模板和个人刀库按本机配置管理。
    - 在回复用户末尾用 1～3 行简明列出本次沉淀的文件与要点。
 
 ## References & Provenance
 
-- ESPRIT 2019 API 导出表：[references/esprit2019_api.json](./references/esprit2019_api.json)
-- ESPRIT 2019 人工建模与核对规范：[ESPRIT 2019 建模规范.md](file:///Users/wanghu/Documents/ChatGPT/加工工序学习/ESPRIT%202019%20建模规范.md)
+- ESPRIT 2019 API 导出表见[已安装技能的查询方法](#4-query-esprit-2019-api-reference-local-json-first)。
+- ESPRIT 2019 人工建模与核对规范见 [ESPRIT 2019 建模规范](../规范与学习文档/ESPRIT%202019%20建模规范.md)。
 - 工作流设计借鉴：`jdilla1277/agentcad`（Inspect → Specify → Build → Validate → Deliver）、`jmwright/cadquery-llm-skill`（B-Rep 建模约定）、`lastlightgoods/swissforge`（API probe 导出思路）、`keokio7/espritcam_macro`（ESPRIT COM 宏用法）。
