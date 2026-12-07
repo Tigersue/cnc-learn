@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>走心机四大核心技能速学与实战指南（手机阅读版）</title>
+<style>
+  @page {
+    size: 135mm 240mm;
+    margin: 9.5mm 8mm 10.5mm 8mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.6px;
+    line-height: 1.6;
+    color: #1E293B;
+    background: #FFFFFF;
+  }
+
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.4px;
+    background: #F1F5F9;
+    color: #0F172A;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 0.5px solid #E2E8F0;
+    word-break: break-word;
+  }
+
+  /* Cover / Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, #0F2942 0%, #1B4965 100%);
+    color: #FFFFFF;
+    padding: 14px 14px 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    color: #E0F2FE;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    margin: 0 0 5px 0;
+    font-size: 17.5px;
+    line-height: 1.3;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 11.6px;
+    line-height: 1.5;
+    color: #E2E8F0;
+  }
+
+  /* Headings */
+  h2.module-title {
+    margin: 0 0 8px 0;
+    padding: 8px 10px;
+    background: #0F2942;
+    color: #FFFFFF;
+    font-size: 15px;
+    line-height: 1.35;
+    border-radius: 6px;
+    border-left: 5px solid #0EA5E9;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .module-start {
+    page-break-before: always;
+    break-before: page;
+  }
+  .module-goal {
+    background: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 11.8px;
+    color: #0C4A6E;
+    margin-bottom: 9px;
+    break-inside: avoid;
+  }
+
+  h3 {
+    margin: 12px 0 6px 0;
+    font-size: 13.5px;
+    color: #0F2942;
+    border-bottom: 1.5px solid #CBD5E1;
+    padding-bottom: 3px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    margin: 9px 0 4px 0;
+    font-size: 12.6px;
+    color: #1E40AF;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 6px 0;
+  }
+
+  ul, ol {
+    margin: 3px 0 7px 0;
+    padding-left: 17px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 7px 0 9px 0;
+    font-size: 11.6px;
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 3px;
+    font-size: 12px;
+  }
+  .callout-note {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-left: 4px solid #475569;
+  }
+  .callout-tip {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-left: 4px solid #059669;
+    color: #064E3B;
+  }
+  .callout-warn {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    color: #78350F;
+  }
+  .callout-danger {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-left: 4px solid #DC2626;
+    color: #7F1D1D;
+  }
+
+  /* Formula Box with CSS Fractions */
+  .formula-box {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 6px 0 8px 0;
+    break-inside: avoid;
+  }
+  .formula-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 4px 0;
+    font-size: 12.6px;
+    font-weight: 600;
+    color: #0F172A;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 11.6px;
+  }
+  .frac-num {
+    border-bottom: 1.2px solid #0F172A;
+    padding: 0 4px 1px 4px;
+    text-align: center;
+  }
+  .frac-den {
+    padding: 1px 4px 0 4px;
+    text-align: center;
+  }
+  .formula-note {
+    font-size: 11.2px;
+    color: #475569;
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+
+  /* Compact Tables (2-3 cols) */
+  table.compact {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 9px 0;
+    font-size: 11.4px;
+  }
+  table.compact th {
+    background: #1E3A5F;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 5px 6px;
+    font-weight: 600;
+    border: 0.5px solid #1E3A5F;
+  }
+  table.compact td {
+    padding: 5px 6px;
+    border: 0.5px solid #CBD5E1;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  table.compact tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+  table.compact tr {
+    break-inside: avoid;
+  }
+
+  /* Mobile Stacked Cards (replaces wide 4-7 col tables) */
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 6px 0 9px 0;
+  }
+  .m-card {
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #FFFFFF;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .m-card-head {
+    background: #F1F5F9;
+    padding: 5px 9px;
+    font-weight: 700;
+    font-size: 12.2px;
+    color: #0F2942;
+    border-bottom: 1px solid #CBD5E1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .m-card-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    background: #E0F2FE;
+    color: #0369A1;
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .m-card-tag.warn {
+    background: #FEF3C7;
+    color: #92400E;
+  }
+  .m-card-tag.ok {
+    background: #D1FAE5;
+    color: #065F46;
+  }
+  .m-card-body {
+    padding: 6px 9px;
+    font-size: 11.6px;
+    line-height: 1.52;
+  }
+  .m-kv {
+    margin-bottom: 3px;
+  }
+  .m-kv:last-child {
+    margin-bottom: 0;
+  }
+  .m-k {
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* Worked Example Box */
+  .example-box {
+    border: 1.2px solid #93C5FD;
+    background: #EFF6FF;
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin: 7px 0 10px 0;
+    break-inside: avoid;
+  }
+  .example-head {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #1E3A8A;
+    margin-bottom: 4px;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed #93C5FD;
+  }
+  .example-box ol, .example-box ul {
+    margin-bottom: 2px;
+  }
+
+  /* SVG Diagram Container */
+  .svg-wrap {
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FAFCFF;
+    padding: 6px;
+    margin: 6px 0 9px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .svg-caption {
+    font-size: 10.8px;
+    color: #475569;
+    margin-top: 3px;
+  }
+
+  /* Iron Rules Grid */
+  .rules-box {
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    border-left: 4px solid #EA580C;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin: 6px 0 9px 0;
+    break-inside: avoid;
+  }
+  .rules-box strong {
+    color: #9A3412;
+  }
+
+  /* Quiz Items */
+  .quiz-item {
+    border: 1px solid #E2E8F0;
+    border-left: 3.5px solid #0EA5E9;
+    border-radius: 5px;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    background: #FFFFFF;
+    font-size: 11.8px;
+    break-inside: avoid;
+  }
+  .ans-item {
+    border: 1px solid #D1FAE5;
+    border-left: 3.5px solid #10B981;
+    border-radius: 5px;
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    background: #F0FDF4;
+    font-size: 11.6px;
+    break-inside: avoid;
+  }
+
+  /* Gauge Card with Thumbnail Layout */
+  .gauge-body {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding: 7px 9px;
+  }
+  .gauge-thumb {
+    width: 92px;
+    height: 74px;
+    flex-shrink: 0;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 3px;
+  }
+  .gauge-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .gauge-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 11.4px;
+    line-height: 1.5;
+  }
+  table.compact.tiny {
+    font-size: 9.8px;
+    margin: 5px 0 7px 0;
+  }
+  table.compact.tiny th,
+  table.compact.tiny td {
+    padding: 3.5px 3.5px;
+    line-height: 1.38;
+  }
+  .nc-pre {
+    background: #0F172A;
+    color: #E2E8F0;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 10.4px;
+    line-height: 1.46;
+    white-space: pre-wrap;
+    margin: 5px 0 7px 0;
+    break-inside: avoid;
+  }
+  .photo-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+    padding: 6px;
+    margin: 6px 0 9px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .photo-box img {
+    max-width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 封面与总览 ==================== -->
+<div class="hero">
+  <div class="hero-badge">走心机实操学习 · 手机竖屏速读版</div>
+  <h1>走心机四大核心技能速学与实战指南</h1>
+  <p>按车间老前辈带徒弟的讲法：先讲“是什么、为什么”，再带具体数字算一遍，最后落到怎么检、怎么调机。</p>
+</div>
+
+<div class="callout callout-note">
+  <div class="callout-title">资料依据与使用边界</div>
+  <div>• <strong>通用公式与工程经验</strong>：中值换算、形位公差检测原理、材料切削特性、典型余量及防变形策略，适用于常规精密车削与走心机加工。</div>
+  <div>• <strong>本机与实操参考</strong>：转速/线速公式引自《津上 S205A/S206A 说明书》（<code>3281-LTQ0C-05</code>）§7.10（纸面 7-93 / 原PDF第361页）。手册 §7.10.1 切削速度表与 §6.2–6.6 夹头/导套调整步骤为原厂参考，<strong>上机前必须核对现场机型、选配（有/无导套、导套类型）、刀具样本与实装夹持状态</strong>；算例与代码示意均不可直接替代首件试切与程序审查。</div>
+</div>
+
+<h3>明天高效学习路线（建议 2.5～3 小时）</h3>
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:16%;">模块</th>
+      <th style="width:62%;">核心抓手（学完必须能讲清的事）</th>
+      <th style="width:22%;">建议用时</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>模块一</strong><br>识图检具</td>
+      <td>偏差算中值；分清同轴度与圆跳动；公式算螺纹；检具校零控测力</td>
+      <td>40 分钟</td>
+    </tr>
+    <tr>
+      <td><strong>模块二</strong><br>钻孔攻牙</td>
+      <td>4 种丝锥不选混；算转速进给；118° 钻尖补偿；刚性攻丝防断 3 原则</td>
+      <td>45 分钟</td>
+    </tr>
+    <tr>
+      <td><strong>模块三</strong><br>材质变形</td>
+      <td>304 怕蹭刀硬化、铝怕积屑瘤、铜防毛刺夹伤；薄壁防椭圆、细长轴分段车</td>
+      <td>40 分钟</td>
+    </tr>
+    <tr>
+      <td><strong>模块四</strong><br>工艺余量</td>
+      <td>4 大工艺铁律；挑背轴夹持光圆段；切断留 <code>0.1–0.2 mm</code> 与电镀 <code>4t</code></td>
+      <td>45 分钟</td>
+    </tr>
+    <tr>
+      <td><strong>收尾</strong><br>文末自测</td>
+      <td>不看答案做 6 道高频易错题，错哪题立刻回看对应模块</td>
+      <td>15 分钟</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>1 分钟核心公式与铁律速查卡</h3>
+
+<div class="formula-box">
+  <div class="formula-row">
+    <span>加工中值 =</span>
+    <span class="frac">
+      <span class="frac-num">最大极限尺寸 + 最小极限尺寸</span>
+      <span class="frac-den">2</span>
+    </span>
+  </div>
+  <div class="formula-note">
+    <strong>调机口诀</strong>：车刀刀尖越磨越短 → 外圆越做越大（首件贴中值<strong>偏下</strong>干）；内孔越做越小（首件贴中值<strong>偏上</strong>干）。
+  </div>
+</div>
+
+<div class="formula-box">
+  <div class="formula-row">
+    <span>n =</span>
+    <span class="frac">
+      <span class="frac-num">1000 × V<sub>c</sub></span>
+      <span class="frac-den">π × D</span>
+    </span>
+    <span style="margin-left:8px;">v<sub>f</sub> = n × f<sub>n</sub></span>
+  </div>
+  <div class="formula-note">
+    引自 S205A/S206A §7.10（纸面 7-93 / 原PDF第361页）。<code>n</code> 转速(r/min)，<code>V<sub>c</sub></code> 切削速度(m/min)，<code>D</code> 直径(mm)，<code>f<sub>n</sub></code> 每转进给(mm/r，G99)，<code>v<sub>f</sub></code> 每分钟进给(mm/min，G98)。
+  </div>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-title">为什么要乘 1000？（纯单位换算！）</div>
+  <div><code>V<sub>c</sub></code> 的单位是 <strong>米/分钟（m/min）</strong>，而直径 <code>D</code> 的单位是 <strong>毫米（mm）</strong>。工件转 1 圈表面走过周长 <code>π × D</code>（mm）；1 分钟要走 <code>V<sub>c</sub></code> 米 = <code>1000 × V<sub>c</sub></code> 毫米（因为 <code>1 m = 1000 mm</code>）。</div>
+  <div><strong>秒懂例子</strong>：<code>D = 10 mm</code> 棒料一圈周长约 <code>31.4 mm</code>。要求线速 <code>V<sub>c</sub> = 100 m/min</code>（即每分钟走 <code>100,000 mm</code>），要转 <code>100,000 ÷ 31.4 ≈ 3183</code> 圈；不乘 1000 会算小 1000 倍（只转 3 圈）！</div>
+</div>
+
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:24%;">60° 螺纹类型</th>
+      <th style="width:30%;">计算项目</th>
+      <th style="width:46%;">公式与说明（D=公称径，P=螺距，mm）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>外螺纹</strong></td>
+      <td>实际螺纹大径</td>
+      <td><code>D − 0.1P</code>（车牙前光圆目标）</td>
+    </tr>
+    <tr>
+      <td><strong>外螺纹</strong></td>
+      <td>螺纹小径</td>
+      <td><code>D − 1.3P</code>（牙底直径）</td>
+    </tr>
+    <tr>
+      <td><strong>外螺纹</strong></td>
+      <td>牙高（公称起算）</td>
+      <td><code>0.65P</code>（由 D 到 D−1.3P 的单边牙高）</td>
+    </tr>
+    <tr>
+      <td><strong>内螺纹</strong></td>
+      <td>实际螺纹大径</td>
+      <td><code>D + 0.1P</code>（牙顶/退刀参考）</td>
+    </tr>
+    <tr>
+      <td><strong>内螺纹</strong></td>
+      <td>切削底孔/小径</td>
+      <td><code>D − P</code>（备选 <code>D − 0.9P</code>）仅限切削丝锥/内车</td>
+    </tr>
+    <tr>
+      <td><strong>挤压丝锥</strong></td>
+      <td>无屑挤压底孔</td>
+      <td>约 <code>D − 0.45P ~ 0.5P</code>（<strong>严禁套切削底孔</strong>，核厂家样本）</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="rules-box">
+  <strong>工艺四大铁律</strong>：① 先基准后特征 → ② 先粗后精 → ③ 先刚性段后细颈/切槽 → ④ 主背轴工序平衡提节拍
+</div>
+
+<!-- ==================== 模块一 ==================== -->
+<div class="module-start"></div>
+<h2 class="module-title">模块一：图纸识读与各类精密检具实操</h2>
+<div class="module-goal">
+  <strong>模块目标</strong>：看懂尺寸偏差与形位公差到底卡什么，直接算成<strong>加工中值</strong>与<strong>调补依据</strong>；熟练用对 5 大精密检具，校零、控测力、杜绝误判与强塞伤规。
+</div>
+
+<h3>1.1 尺寸上下偏差 → 加工中值与调补逻辑</h3>
+<p>图纸上下偏差就是“合格墙”。车间绝不贴着边界干，因为<strong>刀片刀尖在切削中会越磨越短（磨损）</strong>：</p>
+<ul>
+  <li><strong>外圆场景（刀尖磨短 → 外圆越做越大）</strong>：新刀对好时刀尖离轴心 <code>6.000 mm</code>，车出 <code>Ø12.000</code>。车了 200 件后刀尖磨短 <code>0.010 mm</code>，机床仍按原坐标走，刀尖实际退到离轴心 <code>6.010 mm</code>（少切单边 0.01），零件外径变成 <code>Ø12.020</code>！所以首件贴中值或微偏下（<code>0.002–0.005 mm</code>）留成长空间。</li>
+  <li><strong>内孔场景（刀尖磨短 → 内孔越做越小）</strong>：镗刀向外扩切，刀尖磨短 <code>0.010 mm</code> 会向中心缩回（少挖单边 0.01），孔径变成 <code>Ø11.980</code>！所以首件落中值或微偏上更稳妥。</li>
+</ul>
+
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 128" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <!-- 左侧：外圆 -->
+    <rect x="6" y="6" width="208" height="116" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="110" y="23" text-anchor="middle" fill="#0F2942" font-size="11" font-weight="700">外圆车削：刀尖磨短 → 变粗</text>
+    <line x1="16" y1="104" x2="204" y2="104" stroke="#94A3B8" stroke-dasharray="4,3"/>
+    <text x="20" y="116" fill="#64748B" font-size="9">旋转中心线</text>
+    <rect x="24" y="68" width="105" height="36" fill="#BAE6FD" stroke="#0284C7"/>
+    <rect x="24" y="56" width="105" height="12" fill="#FECACA" stroke="#DC2626" stroke-dasharray="2,2"/>
+    <text x="76" y="65" text-anchor="middle" fill="#991B1B" font-size="8.8" font-weight="700">少切了这层(变粗)</text>
+    <!-- 刀尖 -->
+    <polygon points="135,56 168,34 185,34 170,56" fill="#F59E0B" stroke="#92400E"/>
+    <polygon points="135,68 145,56 135,56" fill="#EF4444" fill-opacity="0.45" stroke="#DC2626" stroke-dasharray="2,2"/>
+    <text x="166" y="83" text-anchor="middle" fill="#B45309" font-size="9.2" font-weight="700">刀尖磨短退后</text>
+
+    <!-- 右侧：内孔 -->
+    <rect x="226" y="6" width="208" height="116" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="330" y="23" text-anchor="middle" fill="#0F2942" font-size="11" font-weight="700">内孔镗削：刀尖磨短 → 变小</text>
+    <line x1="236" y1="104" x2="424" y2="104" stroke="#94A3B8" stroke-dasharray="4,3"/>
+    <text x="240" y="116" fill="#64748B" font-size="9">旋转中心线</text>
+    <rect x="244" y="34" width="105" height="22" fill="#CBD5E1" stroke="#475569"/>
+    <rect x="244" y="56" width="105" height="12" fill="#FECACA" stroke="#DC2626" stroke-dasharray="2,2"/>
+    <text x="296" y="65" text-anchor="middle" fill="#991B1B" font-size="8.8" font-weight="700">少挖了这层(孔变小)</text>
+    <!-- 镗刀 -->
+    <polygon points="355,68 388,92 405,92 390,68" fill="#F59E0B" stroke="#92400E"/>
+    <polygon points="355,56 365,68 355,68" fill="#EF4444" fill-opacity="0.45" stroke="#DC2626" stroke-dasharray="2,2"/>
+    <text x="386" y="50" text-anchor="middle" fill="#B45309" font-size="9.2" font-weight="700">刀尖缩回中心</text>
+  </svg>
+  <div class="svg-caption">图 1-1 为什么外圆会越做越大、内孔会越做越小（交互动图见 gauge_animations_demo.html）</div>
+</div>
+
+<div class="example-box">
+  <div class="example-head">实例 1A：中值换算与首件刀补计算</div>
+  <p><strong>图纸要求</strong>：① 外圆 <code>Ø12.00 (+0.02 / -0.01)</code>；② 配合轴 <code>Ø8.00 (0 / -0.025)</code>。若 ① 号外圆首件实测 <code>12.018 mm</code>，如何调刀补？</p>
+  <ol>
+    <li><strong>算 ① 号外圆</strong>：最大 <code>12.020</code>，最小 <code>11.990</code>，公差带 <code>0.030</code> → 中值 = <code>(12.020 + 11.990) ÷ 2 = <strong>12.005 mm</strong></code>。</li>
+    <li><strong>调补动作（是的！就是让下一件直径回到中值，且不用改 NC 程序！）</strong>：
+      <ul>
+        <li>机台面板 <code>OFFSET（补正）→ 磨耗（WEAR）</code> 就是微调旋钮，程序里写的理论坐标（如 <code>X12.005</code>）不用动。</li>
+        <li>实测 <code>12.018</code> 比中值 <code>12.005</code> 粗了 <code>0.013 mm</code>。先确认 X 轴为<strong>直径补正</strong>且负号代表往中心多切 → 在该刀号 <strong>X 磨耗</strong> 输入 <code><strong>-0.013</strong></code>（意为“下次跑到 X12.005 时，再往中心多切掉 0.013 mm 直径”）。</li>
+        <li>试切复测：<code>12.018 − 0.013 = 12.005 mm</code> 回到靶心！（保守起见常先补 <code>-0.010</code> 复测防过切）。</li>
+      </ul>
+    </li>
+    <li><strong>算 ② 号配合轴</strong>：最大 <code>8.000</code>，最小 <code>7.975</code> → 中值 = <code><strong>7.9875 mm</strong></code>（车间取 <code>7.988</code> 或 <code>7.985–7.988</code> 作靶心）。</li>
+  </ol>
+</div>
+
+<h3>1.2 四大形位公差速查卡片</h3>
+<div class="card-list">
+  <div class="m-card">
+    <div class="m-card-head">
+      <span>◎ 同轴度</span>
+      <span class="m-card-tag warn">高频坑：它是直径值 2e</span>
+    </div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">大白话含义：</span>被测圆柱中心轴线，不能偏离基准轴线太远（须落在直径为公差值的圆柱区内）。</div>
+      <div class="m-kv"><span class="m-k">走心机常见失准：</span>① 背轴接料夹偏或夹头夹入铁屑；② 主副轴同轴度未校好；③ 导套松导致车削摆动。</div>
+      <div class="m-kv"><span class="m-k">怎么检 &amp; 避坑：</span>V 型块/三爪配表粗判，精密件用同轴仪/三坐标。<strong>切勿把单边偏心距当同轴度！</strong>偏心 <code>0.01</code> = 同轴度 <code>Ø0.02</code>。</div>
+    </div>
+  </div>
+
+  <div class="m-card">
+    <div class="m-card-head">
+      <span>↗ 圆跳动</span>
+      <span class="m-card-tag warn">高频坑：千万别除以 2！</span>
+    </div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">大白话含义：</span>绕基准轴转满一圈，表面测头指针晃动的<strong>最大差值</strong>（包含了偏心 + 自己不圆/椭圆）。</div>
+      <div class="m-kv"><span class="m-k">走心机常见失准：</span>① 夹头夹扁薄壁（椭圆）；② 棒料本身弯曲；③ 接料基准面有毛刺。</div>
+      <div class="m-kv"><span class="m-k">怎么检 &amp; 避坑：</span>基准架 V 型块/偏摆仪，表头垂直抵表面转一圈，<strong>读数 = 最大值 − 最小值</strong>。直接比对公差，<strong>不能除以 2</strong>（理想圆时 <code>圆跳动 ≈ 2 × 偏心距</code>）。</div>
+    </div>
+  </div>
+
+  <div class="m-card">
+    <div class="m-card-head">
+      <span>⊥ 垂直度</span>
+      <span class="m-card-tag">端面端正度</span>
+    </div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">大白话含义：</span>端面和基准轴线严格成 90°，不能切斜或中心凹/凸成盘子。</div>
+      <div class="m-kv"><span class="m-k">走心机常见失准：</span>① 车端面未过中心让刀留凸台；② 切断后未修端面；③ 刀尖磨钝把端面挤斜。</div>
+      <div class="m-kv"><span class="m-k">怎么检：</span>基准端面贴紧大理石平台，用表沿柱面上下扫；或偏摆仪打端面轴向跳动。</div>
+    </div>
+  </div>
+
+  <div class="m-card">
+    <div class="m-card-head">
+      <span>// 平行度</span>
+      <span class="m-card-tag">平面/轴线等距</span>
+    </div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">大白话含义：</span>两个平面或两条中心线始终等距，不能一头宽一头窄。</div>
+      <div class="m-kv"><span class="m-k">走心机常见失准：</span>① 铣扁/铣槽时动力头与主轴微偏或 C 轴分度偏差；② 工件悬伸太长被推弯。</div>
+      <div class="m-kv"><span class="m-k">怎么检：</span>基准面贴紧平台，高度规/杠杆表在另一面多点扫，读最大值减最小值。</div>
+    </div>
+  </div>
+</div>
+
+<h3>1.3 表面粗糙度 Ra 与内外螺纹标注</h3>
+<ul>
+  <li><strong><code>Ra</code> 手感对比</strong>：<code>Ra 3.2</code>（有细腻刀纹，普通台肩）→ <code>Ra 1.6</code>（基本光滑，常规配合轴）→ <code>Ra 0.8</code>（光亮近镜面，需锋利精车刀+小进给）。</li>
+  <li><strong>理论粗糙度公式</strong>：<code>Ra ≈ f² / (32 · r<sub>ε</sub>)</code> → <strong>每转进给减半，粗糙度理论变 1/4！</strong>降粗糙度优先调小精车进给和用好刀尖 R。</li>
+  <li><strong>公制螺纹标注（4 块积木一看就懂）</strong>：
+    <div class="svg-wrap" style="margin:6px 0;">
+      <svg viewBox="0 0 440 124" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+        <rect x="64" y="8" width="54" height="32" rx="5" fill="#1E40AF"/>
+        <text x="91" y="29" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">M8</text>
+        <text x="129" y="29" text-anchor="middle" fill="#475569" font-size="16" font-weight="700">×</text>
+        <rect x="142" y="8" width="56" height="32" rx="5" fill="#0369A1"/>
+        <text x="170" y="29" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">1.0</text>
+        <text x="210" y="29" text-anchor="middle" fill="#475569" font-size="16" font-weight="700">−</text>
+        <rect x="224" y="8" width="42" height="32" rx="5" fill="#059669"/>
+        <text x="245" y="29" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">6</text>
+        <rect x="274" y="8" width="44" height="32" rx="5" fill="#D97706"/>
+        <text x="296" y="29" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">g</text>
+
+        <line x1="91" y1="40" x2="54" y2="56" stroke="#1E40AF" stroke-width="1.3"/>
+        <line x1="170" y1="40" x2="165" y2="56" stroke="#0369A1" stroke-width="1.3"/>
+        <line x1="245" y1="40" x2="275" y2="56" stroke="#059669" stroke-width="1.3"/>
+        <line x1="296" y1="40" x2="380" y2="56" stroke="#D97706" stroke-width="1.3"/>
+
+        <rect x="6" y="58" width="98" height="58" rx="5" fill="#EFF6FF" stroke="#93C5FD"/>
+        <text x="55" y="75" text-anchor="middle" fill="#1E3A8A" font-size="10.2" font-weight="700">1. 种类+直径</text>
+        <text x="55" y="92" text-anchor="middle" fill="#334155" font-size="9.4">M=60°公制螺纹</text>
+        <text x="55" y="106" text-anchor="middle" fill="#334155" font-size="9.4">直径 D=8 mm</text>
+
+        <rect x="110" y="58" width="110" height="58" rx="5" fill="#F0F9FF" stroke="#7DD3FC"/>
+        <text x="165" y="75" text-anchor="middle" fill="#0369A1" font-size="10.2" font-weight="700">2. 螺距(省略=粗牙)</text>
+        <text x="165" y="92" text-anchor="middle" fill="#334155" font-size="9.4">写出1.0=细牙</text>
+        <text x="165" y="106" text-anchor="middle" fill="#334155" font-size="9.4">不写M8默认粗牙1.25</text>
+
+        <rect x="226" y="58" width="94" height="58" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+        <text x="273" y="75" text-anchor="middle" fill="#065F46" font-size="10.2" font-weight="700">3. 精度等级</text>
+        <text x="273" y="92" text-anchor="middle" fill="#334155" font-size="9.4">数字越小越精密</text>
+        <text x="273" y="106" text-anchor="middle" fill="#334155" font-size="9.4">车间最常用 6 级</text>
+
+        <rect x="326" y="58" width="108" height="58" rx="5" fill="#FFFBEB" stroke="#FCD34D"/>
+        <text x="380" y="75" text-anchor="middle" fill="#92400E" font-size="10.2" font-weight="700">4. 口诀: 孔大轴小</text>
+        <text x="380" y="92" text-anchor="middle" fill="#92400E" font-size="9.4" font-weight="700">小写 g/h = 外螺纹</text>
+        <text x="380" y="106" text-anchor="middle" fill="#065F46" font-size="9.4" font-weight="700">大写 H = 内螺纹</text>
+      </svg>
+      <div class="svg-caption">图 1-2 公制螺纹标注四块积木拆解（常用粗牙默认螺距：M4→0.7、M5→0.8、M6→1.0、M8→1.25、M10→1.5）</div>
+    </div>
+    <ul>
+      <li><code>M8×1.0 - 6g</code> ＝ 直径 8 mm、细牙螺距 1.0 mm、6 级精度、<strong>外螺纹</strong>（小写 g，用环规检）。</li>
+      <li><code>M6 - 6H</code> ＝ 直径 6 mm、粗牙默认螺距 1.0 mm（省略没写）、6 级精度、<strong>内螺纹</strong>（大写 H，用塞规检）。</li>
+    </ul>
+  </li>
+  <li><strong>美制螺纹标注</strong>：<code>1/4-20 UNC</code> → 公称径 <code>0.25 × 25.4 = 6.35 mm</code>，每英寸 20 牙 → 螺距 <code>P = 25.4 ÷ 20 = 1.27 mm</code>。</li>
+</ul>
+
+<div class="example-box">
+  <div class="example-head">实例 1B：按确认公式算 60° 螺纹尺寸</div>
+  <ol>
+    <li><strong>外螺纹 <code>M10×1.25 - 6g</code></strong>（D=10, P=1.25）：
+      <ul>
+        <li>实际螺纹大径 = <code>10 − 0.1×1.25 = <strong>9.875 mm</strong></code></li>
+        <li>螺纹小径 = <code>10 − 1.3×1.25 = <strong>8.375 mm</strong></code></li>
+        <li>牙高（从公称 D=10 起算）= <code>0.65×1.25 = <strong>0.8125 mm</strong></code></li>
+        <li><strong>易错提醒</strong>：若从实际大径 <code>9.875</code> 车到小径 <code>8.375</code>，单边径向切深是 <code>(9.875 − 8.375) ÷ 2 = <strong>0.750 mm</strong></code>（不是 0.8125）！</li>
+      </ul>
+    </li>
+    <li><strong>内螺纹 <code>M8×1.0 - 6H</code></strong>（D=8, P=1.0）：
+      <ul>
+        <li>实际螺纹大径 = <code>8 + 0.1×1.0 = <strong>8.1 mm</strong></code></li>
+        <li>切削底孔小径 = <code>8 − 1.0 = <strong>7.0 mm</strong></code>（备选 <code>D − 0.9P = <strong>7.1 mm</strong></code>）。</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<h3>1.4 五大精密检具实操要点卡片</h3>
+<div class="callout callout-tip">
+  <div class="callout-title">提示：PDF 为静态图文，动态测量过程请看配套动画页</div>
+  <div>下方展示仪器实物图与操作步骤；打开交互演示页 <code>gauge_animations_demo.html</code> 可直接播放千分尺旋转 90°、卡尺摆动找最大弦长、通止规旋合、百分表打跳动等 6 个实时动图。</div>
+</div>
+<div class="card-list">
+  <div class="m-card">
+    <div class="m-card-head"><span>1. 外径千分尺</span><span class="m-card-tag">±0.02 mm 以内精密外径</span></div>
+    <div class="gauge-body">
+      <div class="gauge-thumb"><img src="./assets/gauge_micrometer.png" alt="外径千分尺"/></div>
+      <div class="gauge-text">
+        <div class="m-kv"><span class="m-k">标准动作：</span>擦净测砧 → 拧棘轮听 2–3 声“咔咔”校零 → 垂直卡入，<strong>只用棘轮控力</strong> → 同截面 <strong>90° 测两次</strong>（查椭圆）+ 前中后测（查锥度）。</div>
+        <div class="m-kv"><span class="m-k">严禁：</span>直接拧微分筒硬压、工件转动时强卡！</div>
+      </div>
+    </div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>2. 游标/数显卡尺</span><span class="m-card-tag">一般公差/槽宽/粗判孔</span></div>
+    <div class="gauge-body">
+      <div class="gauge-thumb"><img src="./assets/gauge_caliper.png" alt="数显卡尺"/></div>
+      <div class="gauge-text">
+        <div class="m-kv"><span class="m-k">标准动作：</span>闭合对零看透光 → 贴紧端面勿歪斜 → <strong>测内孔时量爪轻摆找“最大读数”</strong>才是真直径。</div>
+        <div class="m-kv"><span class="m-k">严禁：</span>拿卡尺判 <code>±0.01</code> 精密轴；测深杆顶到孔底铁屑。</div>
+      </div>
+    </div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>3. 螺纹通止规</span><span class="m-card-tag warn">严禁强塞！</span></div>
+    <div class="gauge-body">
+      <div class="gauge-thumb"><img src="./assets/gauge_thread_gage.png" alt="螺纹通止规"/></div>
+      <div class="gauge-text">
+        <div class="m-kv"><span class="m-k">标准动作：</span>吹净铁屑（不锈钢涂薄油）→ <strong>通规（绿/长端）两指轻旋全通</strong> → <strong>止规（红/短端）通常 2 牙内卡止</strong>。</div>
+        <div class="m-kv"><span class="m-k">严禁：</span>拿钳子硬拧通规强塞！啃坏量规导致整批误判。</div>
+      </div>
+    </div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>4. 高度规（配大理石平台）</span><span class="m-card-tag">总长/台阶高</span></div>
+    <div class="gauge-body">
+      <div class="gauge-thumb">
+        <svg viewBox="0 0 110 88" width="88" height="70" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="70" width="98" height="12" rx="2" fill="#334155"/>
+          <rect x="20" y="55" width="32" height="15" rx="2" fill="#475569"/>
+          <rect x="33" y="8" width="7" height="48" fill="#CBD5E1" stroke="#334155" stroke-width="0.8"/>
+          <rect x="26" y="24" width="22" height="16" rx="2" fill="#0F172A"/>
+          <rect x="29" y="27" width="16" height="9" rx="1" fill="#A7F3D0"/>
+          <path d="M 48 33 L 82 33 L 82 37 L 74 37 L 68 35 L 48 35 Z" fill="#64748B" stroke="#1E293B" stroke-width="0.7"/>
+          <rect x="72" y="37" width="20" height="33" rx="1" fill="#BAE6FD" stroke="#0284C7" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="gauge-text">
+        <div class="m-kv"><span class="m-k">标准动作：</span>大理石平台与工件底面擦净 → 测头轻触平台归零 → 平行轻落测台阶，防顶翻轻小件。</div>
+      </div>
+    </div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>5. 百分表/杠杆表</span><span class="m-card-tag">跳动/同轴/平行</span></div>
+    <div class="gauge-body">
+      <div class="gauge-thumb">
+        <svg viewBox="0 0 110 88" width="88" height="70" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="58" width="28" height="22" rx="2" fill="#DC2626" stroke="#7F1D1D" stroke-width="1"/>
+          <rect x="15" y="63" width="18" height="10" rx="1" fill="#1E293B"/>
+          <line x1="24" y1="58" x2="24" y2="16" stroke="#475569" stroke-width="3.5"/>
+          <line x1="24" y1="22" x2="62" y2="22" stroke="#64748B" stroke-width="3"/>
+          <circle cx="72" cy="28" r="18" fill="#FEF9C3" stroke="#1E293B" stroke-width="2"/>
+          <line x1="72" y1="28" x2="82" y2="17" stroke="#DC2626" stroke-width="1.8"/>
+          <circle cx="72" cy="28" r="2.2" fill="#0F172A"/>
+          <line x1="72" y1="46" x2="88" y2="70" stroke="#475569" stroke-width="2"/>
+          <circle cx="89" cy="72" r="3" fill="#EF4444"/>
+        </svg>
+      </div>
+      <div class="gauge-text">
+        <div class="m-kv"><span class="m-k">标准动作：</span>表座吸牢、<strong>缩短表杆悬伸</strong> → 测头<strong>垂直被测面</strong>（防余弦误差）→ 给 <code>0.2–0.5 mm</code> 预压，清零后<strong>转满一圈</strong>读差值。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>1.5 实例 1C：首件三检记录示范</h3>
+<div class="card-list">
+  <div class="m-card">
+    <div class="m-card-head"><span>① 配合外圆 Ø10.00 (0/-0.02)</span><span class="m-card-tag ok">需微调回中值</span></div>
+    <div class="m-card-body">靶心 <code>9.990</code> ｜ 外径千分尺 90° 两向测得 <code>9.998 / 9.999</code> → 合格偏上限，X 磨耗补 <code>-0.008</code> 后复测确认。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>② 零件总长 38.00 ± 0.05</span><span class="m-card-tag ok">合格</span></div>
+    <div class="m-card-body">靶心 <code>38.00</code> ｜ 高度规测得 <code>37.98</code> → 靠近中值，背轴平端面不动。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>③ 外螺纹 M8×1.0 - 6g</span><span class="m-card-tag warn">发紧预警</span></div>
+    <div class="m-card-body">光圆目标 <code>7.90</code> ｜ 环规通规略紧、止规止 → 核查牙顶大径及毛刺，略加深螺纹 X 终刀 <code>-0.02</code>。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>④ 阶梯圆跳动 ↗ 0.02 A</span><span class="m-card-tag ok">裕量足</span></div>
+    <div class="m-card-body">上限 <code>0.020</code> ｜ 偏摆仪+杠杆表测得 <code>0.011</code> → 合格裕量充足，保持当前背轴夹持。</div>
+  </div>
+</div>
+
+<!-- ==================== 模块二 ==================== -->
+<div class="module-start"></div>
+<h2 class="module-title">模块二：常见加工材质的钻孔与攻牙</h2>
+<div class="module-goal">
+  <strong>模块目标</strong>：看孔型与材质选对钻头/丝锥；10 秒算清转速、进给与 118° 钻尖补偿；精准算公/英制底孔，搞定刚性攻丝烂牙、塞屑、断丝锥。
+</div>
+
+<h3>2.1 钻头与丝锥选型决策流程图</h3>
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 315" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <!-- 钻头部分 -->
+    <rect x="135" y="6" width="170" height="28" rx="6" fill="#0F2942"/>
+    <text x="220" y="24" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">1. 看孔深 L / 孔径 D 选钻头</text>
+
+    <line x1="170" y1="34" x2="72" y2="56" stroke="#475569" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <line x1="220" y1="34" x2="220" y2="56" stroke="#475569" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <line x1="270" y1="34" x2="368" y2="56" stroke="#475569" stroke-width="1.3" marker-end="url(#arr1)"/>
+
+    <rect x="6" y="58" width="132" height="44" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="72" y="75" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="700">常规孔 L ≤ 3D</text>
+    <text x="72" y="92" text-anchor="middle" fill="#334155" font-size="9.8">定点钻 + 含钴/合金钻</text>
+
+    <rect x="150" y="58" width="140" height="44" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="220" y="75" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="700">较深孔 3D &lt; L ≤ 5D</text>
+    <text x="220" y="92" text-anchor="middle" fill="#334155" font-size="9.8">定点 + 短刃钻配 G83 啄钻</text>
+
+    <rect x="302" y="58" width="132" height="44" rx="5" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="368" y="75" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="700">深孔 L &gt; 5D</text>
+    <text x="368" y="92" text-anchor="middle" fill="#334155" font-size="9.8">引导孔 + 内冷深孔钻</text>
+
+    <!-- 攻牙判断 -->
+    <line x1="72" y1="102" x2="185" y2="128" stroke="#475569" stroke-width="1.2"/>
+    <line x1="220" y1="102" x2="220" y2="128" stroke="#475569" stroke-width="1.2" marker-end="url(#arr1)"/>
+    <line x1="368" y1="102" x2="255" y2="128" stroke="#475569" stroke-width="1.2"/>
+
+    <rect x="130" y="130" width="180" height="28" rx="6" fill="#0369A1"/>
+    <text x="220" y="148" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">2. 攻牙：看盲孔还是通孔？</text>
+
+    <line x1="165" y1="158" x2="110" y2="180" stroke="#475569" stroke-width="1.3" marker-end="url(#arr1)"/>
+    <line x1="275" y1="158" x2="330" y2="180" stroke="#475569" stroke-width="1.3" marker-end="url(#arr1)"/>
+
+    <rect x="18" y="182" width="184" height="24" rx="4" fill="#FEF3C7" stroke="#D97706"/>
+    <text x="110" y="198" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700">盲孔（底部封死）</text>
+
+    <rect x="238" y="182" width="184" height="24" rx="4" fill="#D1FAE5" stroke="#059669"/>
+    <text x="330" y="198" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">通孔（前后打通）</text>
+
+    <line x1="65" y1="206" x2="55" y2="230" stroke="#475569" stroke-width="1.2" marker-end="url(#arr1)"/>
+    <line x1="155" y1="206" x2="165" y2="230" stroke="#475569" stroke-width="1.2" marker-end="url(#arr1)"/>
+    <line x1="285" y1="206" x2="275" y2="230" stroke="#475569" stroke-width="1.2" marker-end="url(#arr1)"/>
+    <line x1="375" y1="206" x2="385" y2="230" stroke="#475569" stroke-width="1.2" marker-end="url(#arr1)"/>
+
+    <rect x="6" y="232" width="98" height="70" rx="5" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="55" y="249" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700">直槽丝锥</text>
+    <text x="55" y="266" text-anchor="middle" fill="#475569" font-size="9.5">仅脆性碎屑材</text>
+    <text x="55" y="281" text-anchor="middle" fill="#475569" font-size="9.5">（黄铜 / 铸铁）</text>
+
+    <rect x="112" y="232" width="102" height="70" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <text x="163" y="249" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700">螺旋槽丝锥</text>
+    <text x="163" y="266" text-anchor="middle" fill="#78350F" font-size="9.5">不锈钢/铝/钢盲孔</text>
+    <text x="163" y="281" text-anchor="middle" fill="#78350F" font-size="9.5">（向上螺旋排屑）</text>
+
+    <rect x="224" y="232" width="102" height="70" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+    <text x="275" y="249" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">先端/螺尖丝锥</text>
+    <text x="275" y="266" text-anchor="middle" fill="#064E3B" font-size="9.5">常规钢/不锈钢通孔</text>
+    <text x="275" y="281" text-anchor="middle" fill="#064E3B" font-size="9.5">（向下推屑/禁盲孔）</text>
+
+    <rect x="334" y="232" width="100" height="70" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="384" y="249" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="700">挤压丝锥</text>
+    <text x="384" y="266" text-anchor="middle" fill="#1E3A8A" font-size="9.5">塑性铝/铜/低碳钢</text>
+    <text x="384" y="281" text-anchor="middle" fill="#1E3A8A" font-size="9.5">（无屑·底孔大很多）</text>
+  </svg>
+  <div class="svg-caption">图 2-1 钻头与丝锥选型快速决策图</div>
+</div>
+
+<!-- 图 2-1b：四大丝锥结构图解（重点解答什么是先端丝锥） -->
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 218" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#059669"/></marker>
+      <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#D97706"/></marker>
+    </defs>
+    <!-- Panel 1: 直槽丝锥 -->
+    <rect x="6" y="6" width="208" height="98" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="16" y="24" fill="#0F172A" font-size="11" font-weight="700">① 直槽丝锥（碎屑脆材）</text>
+    <rect x="22" y="42" width="70" height="14" rx="2" fill="#94A3B8"/>
+    <rect x="92" y="38" width="68" height="22" rx="2" fill="#CBD5E1" stroke="#475569"/>
+    <polygon points="160,38 176,43 176,55 160,60" fill="#CBD5E1" stroke="#475569"/>
+    <line x1="94" y1="49" x2="174" y2="49" stroke="#334155" stroke-width="3.5"/>
+    <circle cx="130" cy="49" r="2.2" fill="#0F172A"/><circle cx="145" cy="49" r="2.2" fill="#0F172A"/>
+    <text x="16" y="80" fill="#475569" font-size="10">槽笔直·碎屑原位存槽；长屑易缠堵</text>
+    <text x="16" y="95" fill="#64748B" font-size="10">适用：黄铜 / 铸铁</text>
+
+    <!-- Panel 2: 螺旋槽丝锥 -->
+    <rect x="226" y="6" width="208" height="98" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="236" y="24" fill="#92400E" font-size="11" font-weight="700">② 螺旋槽丝锥（盲孔首选）</text>
+    <rect x="242" y="42" width="66" height="14" rx="2" fill="#94A3B8"/>
+    <rect x="308" y="38" width="68" height="22" rx="2" fill="#CBD5E1" stroke="#475569"/>
+    <polygon points="376,38 392,43 392,55 376,60" fill="#CBD5E1" stroke="#475569"/>
+    <path d="M312 58 Q326 45 340 38 M334 60 Q348 45 362 38 M356 60 Q368 47 380 40" stroke="#78350F" stroke-width="2.5" fill="none"/>
+    <line x1="362" y1="34" x2="318" y2="34" stroke="#D97706" stroke-width="2" marker-end="url(#arrA)"/>
+    <text x="236" y="80" fill="#78350F" font-size="10">切屑顺螺旋槽向刀柄退（排屑不顶底）</text>
+    <text x="236" y="95" fill="#92400E" font-size="10">适用：不锈钢 / 铝 / 碳钢盲孔</text>
+
+    <!-- Panel 3: 先端/螺尖丝锥（重点加框） -->
+    <rect x="6" y="112" width="218" height="100" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <text x="16" y="130" fill="#065F46" font-size="11" font-weight="700">③ 先端/螺尖丝锥（重点：专攻通孔）</text>
+    <rect x="18" y="148" width="62" height="14" rx="2" fill="#94A3B8"/>
+    <rect x="80" y="144" width="66" height="22" rx="2" fill="#CBD5E1" stroke="#475569"/>
+    <polygon points="146,144 166,149 166,161 146,166" fill="#A7F3D0" stroke="#059669" stroke-width="1.3"/>
+    <!-- 浅直槽 -->
+    <line x1="82" y1="155" x2="144" y2="155" stroke="#475569" stroke-width="2"/>
+    <!-- 前端斜剪切角 -->
+    <line x1="138" y1="164" x2="164" y2="147" stroke="#047857" stroke-width="3.2"/>
+    <line x1="170" y1="155" x2="208" y2="155" stroke="#059669" stroke-width="2.6" marker-end="url(#arrG)"/>
+    <text x="172" y="145" fill="#065F46" font-size="10" font-weight="700">前推排屑</text>
+    <text x="16" y="185" fill="#064E3B" font-size="10">身后是浅直槽(芯粗不断)，前2–3牙磨斜刃</text>
+    <text x="16" y="201" fill="#DC2626" font-size="10" font-weight="700">严禁攻盲孔！切屑堵死孔底必拧断</text>
+
+    <!-- Panel 4: 挤压丝锥 -->
+    <rect x="232" y="112" width="202" height="100" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="242" y="130" fill="#1E40AF" font-size="11" font-weight="700">④ 挤压丝锥（无屑塑性成型）</text>
+    <rect x="246" y="148" width="62" height="14" rx="2" fill="#94A3B8"/>
+    <rect x="308" y="144" width="68" height="22" rx="2" fill="#BFDBFE" stroke="#1D4ED8"/>
+    <polygon points="376,144 392,149 392,161 376,166" fill="#93C5FD" stroke="#1D4ED8"/>
+    <line x1="312" y1="155" x2="386" y2="155" stroke="#1E40AF" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="242" y="185" fill="#1E3A8A" font-size="10">无切削刃(仅润油槽)，把肉挤高成牙</text>
+    <text x="242" y="201" fill="#1E40AF" font-size="10" font-weight="700">完全无铁屑 · 必须用挤压大底孔</text>
+  </svg>
+  <div class="svg-caption">图 2-1b 四大丝锥结构一眼辨：先端丝锥背后是浅直槽，靠前端斜角“把屑往前推出通孔”</div>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-title">什么是“先端丝锥”（螺尖丝锥 / Gun Tap）？</div>
+  别被“螺尖”二字误导——它主体<strong>并不是螺旋槽，而是浅而短的直槽</strong>；只在最前端 2–3 牙磨出了一道<strong>倾斜剪切角</strong>，像“铲雪车斜铲”一样把切屑<strong>往前下方推出通孔</strong>。因为槽浅、芯部比螺旋槽粗得多，钢件/不锈钢通孔可开高转速不易断；<strong>但严禁用来攻盲孔！</strong>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title">定点钻的“顶角坑”（新手高频折钻原因）</div>
+  用 <strong>90° 定点钻</strong>点太深后，换 <strong>118°/140° 麻花钻</strong>进孔时，麻花钻<strong>外刃尖</strong>会先撞上 90° 锥壁瞬间崩刃别断！<strong>铁律：定点钻角度 ≥ 麻花钻角度</strong>（优选 120°/142°）；若只有 90° 定点钻，必须点浅，倒角直径控制在小于钻径 <code>0.7–0.8</code> 倍。
+</div>
+
+<h3>2.2 常见材料转速与进给速查、换算及钻尖补偿</h3>
+
+<h4>表 ①：TSUGAMI S205A/S206A 原厂手册切削速度标定参考（上限基准）</h4>
+<p style="font-size:10.6px;color:#475569;margin-bottom:4px;">来源：《S205A/S206A》§7.10.1，纸面 7-93（原PDF第361页）。条件：<strong>硬质合金刀具</strong>、单位 <code>m/min</code>、假定刀具寿命约 6~8 小时时的切削速度<strong>上限</strong>。</p>
+<table class="compact tiny">
+  <thead>
+    <tr>
+      <th>工件材料</th>
+      <th>车削</th>
+      <th>钻φ2–5</th>
+      <th>钻φ6–8</th>
+      <th>钻φ9–12</th>
+      <th>攻丝</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>黄铜</td><td>120–200</td><td>40–50</td><td>50–60</td><td>70–80</td><td>25</td></tr>
+    <tr><td>铜，磷青铜</td><td>80–120</td><td>60–80</td><td>80–90</td><td>80–90</td><td>15</td></tr>
+    <tr><td>铝</td><td>100–180</td><td>60–70</td><td>70–80</td><td>80–90</td><td>20</td></tr>
+    <tr><td>快削钢 SUM11–24</td><td>160–</td><td>30–40</td><td>30–40</td><td>40–50</td><td>12</td></tr>
+    <tr><td>快削钢 SUM31–43</td><td>90–150</td><td>20–30</td><td>20–30</td><td>30–40</td><td>10</td></tr>
+    <tr><td>炭钢 (S45C)</td><td>80–100</td><td>20</td><td>20–25</td><td>20–25</td><td>7</td></tr>
+    <tr><td>工具钢 (SKS2)</td><td>60–80</td><td>15</td><td>15–20</td><td>15–20</td><td>6</td></tr>
+    <tr><td>铬镍钢 / 铬钼钢</td><td>55–70</td><td>20</td><td>20–30</td><td>30–40</td><td>5</td></tr>
+    <tr><td>不锈钢 (13Cr)</td><td>50–65</td><td>10–20</td><td>10–20</td><td>10–20</td><td>4</td></tr>
+    <tr><td><strong>不锈钢 (18-8 / 304)</strong></td><td>35–40</td><td><strong>9</strong></td><td>9–12</td><td>9–12</td><td><strong>4</strong></td></tr>
+  </tbody>
+</table>
+
+<h4>表 ②：走心机车间经验起步参数表（非手册保证值）</h4>
+<p style="font-size:10.6px;color:#475569;margin-bottom:4px;">前提：<strong>走心机 + 导套支撑 + 涂层刀具 + 纯切削油</strong>保守起步值（试切稳态后再核表 ① 与刀具样本微调）。</p>
+<table class="compact tiny">
+  <thead>
+    <tr>
+      <th>常见材料</th>
+      <th>外圆车 V<sub>c</sub> (f<sub>n</sub>)</th>
+      <th>切断/槽 V<sub>c</sub> (f<sub>n</sub>)</th>
+      <th>钻孔 V<sub>c</sub> &amp; f<sub>n</sub></th>
+      <th>攻丝 V<sub>c</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>6061 / 7075 铝</strong></td><td>120–180 (0.06–0.15)</td><td>80–120 (0.03–0.06)</td><td>50–70 (0.05–0.12)</td><td>10–18</td></tr>
+    <tr><td><strong>C3604 黄铜</strong></td><td>120–180 (0.06–0.14)</td><td>80–120 (0.03–0.06)</td><td>40–60 (0.05–0.12)</td><td>12–20</td></tr>
+    <tr><td><strong>1215 / SUM24L</strong></td><td>110–150 (0.05–0.12)</td><td>70–100 (0.025–0.05)</td><td>30–40 (0.04–0.10)</td><td>8–12</td></tr>
+    <tr><td><strong>45# 中碳钢</strong></td><td>75–100 (0.05–0.12)</td><td>55–80 (0.025–0.045)</td><td>18–25 (0.04–0.09)</td><td>5–7</td></tr>
+    <tr><td><strong>303 不锈钢</strong></td><td>60–85 (0.04–0.10)</td><td>45–65 (0.02–0.04)</td><td>12–20 (0.03–0.07)</td><td>4–6</td></tr>
+    <tr><td><strong>304 / 316 不锈钢</strong></td><td>35–55 (0.04–0.09)</td><td>30–45 (0.015–0.035)</td><td>9–12(含钴)<br>30–45*(合金样本)<br>f<sub>n</sub> 0.025–0.06</td><td><strong>3–4</strong></td></tr>
+  </tbody>
+</table>
+<p style="font-size:10.4px;color:#334155;margin-bottom:5px;">• <strong>钻孔进给规律</strong>：按 <code>0.01D~0.025D</code> 缩放（Ø1–2 mm 取 <code>0.015–0.04</code>；Ø3–6 mm 取 <code>0.04–0.12 mm/r</code>）。<br>• <strong>切断降速</strong>：切至残径 <code>&lt; 2 mm</code> 近心区，进给降为常态 <strong><code>1/2</code></strong>，防顶断刀片或留大尾刺。</p>
+
+<h4>表 ③：常用直径-线速直查转速表（n = 318.3 × V<sub>c</sub> / D）</h4>
+<table class="compact tiny">
+  <thead>
+    <tr><th>直径 D \ V<sub>c</sub></th><th>5</th><th>10</th><th>20</th><th>40</th><th>80</th><th>120</th><th>160</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Ø2 mm</strong></td><td>796</td><td>1592</td><td>3183</td><td>6366</td><td><strong>10000*</strong></td><td><strong>10000*</strong></td><td><strong>10000*</strong></td></tr>
+    <tr><td><strong>Ø4 mm</strong></td><td>398</td><td>796</td><td>1592</td><td>3183</td><td>6366</td><td>9549</td><td><strong>10000*</strong></td></tr>
+    <tr><td><strong>Ø6 mm</strong></td><td>265</td><td>531</td><td>1061</td><td>2122</td><td>4244</td><td>6366</td><td>8488</td></tr>
+    <tr><td><strong>Ø8 mm</strong></td><td>199</td><td>398</td><td>796</td><td>1592</td><td>3183</td><td>4775</td><td>6366</td></tr>
+    <tr><td><strong>Ø12 mm</strong></td><td>133</td><td>265</td><td>531</td><td>1061</td><td>2122</td><td>3183</td><td>4244</td></tr>
+    <tr><td><strong>Ø16 mm</strong></td><td>99</td><td>199</td><td>398</td><td>796</td><td>1592</td><td>2387</td><td>3183</td></tr>
+  </tbody>
+</table>
+
+<div class="callout callout-note">
+  <div class="callout-title">怎么用这三张表？（含主轴转速上限提醒）</div>
+  ① 先在<strong>表 ②</strong> 找材料安全起步 V<sub>c</sub> 和 f<sub>n</sub> → ② 用<strong>表 ③</strong> 或 <code>n=1000V<sub>c</sub>/(πD)</code> 换算转速（《S205A/S206A》§2 正面主轴最高 <strong><code>10,000 min<sup>-1</sup></code></strong>，副主轴 <code>12,000</code>，标注 <code>10000*</code> 表示超限封顶，小孔/铝件须按实机上限转速重算节拍） → ③ 核对不超<strong>表 ①</strong> 或现代内冷合金钻头原厂样本上限。
+</div>
+
+<div class="example-box">
+  <div class="example-head">实例 2A：钻 Ø4.0 × 有效直孔深 18 mm（6061 铝 vs 304 不锈钢）</div>
+  <ol>
+    <li><strong>6061 铝</strong>（取 V<sub>c</sub>=70 m/min，f<sub>n</sub>=0.08 mm/r）：
+      <code>n = 1000×70 ÷ (3.1416×4.0) ≈ 5570 → 取 <strong>5500 r/min</strong></code>；G98 进给 <code>v<sub>f</sub> = 5500×0.08 = 440 mm/min</code>（G99 直接写 <code>F0.08</code>）。</li>
+    <li><strong>304 不锈钢</strong>（按 §7.10.1 18-8 φ2–5 <code>9–12</code> 基准取 V<sub>c</sub>=10 m/min，f<sub>n</sub>=0.04 mm/r）：
+      <code>n = 1000×10 ÷ (3.1416×4.0) ≈ 796 → 取 <strong>800 r/min</strong></code>；G98 进给 <code>v<sub>f</sub> = 800×0.04 = 32 mm/min</code>（G99 写 <code>F0.04</code>）。<br>
+      <span style="font-size:10.6px;color:#475569;">注：若改用带内冷的现代专用涂层硬质合金钻头，可依原厂样本提速至 <code>Vc=30–45 m/min</code>（高于 §7.10.1 基线，上机须核原厂参数）。</span></li>
+    <li><strong>钻尖深度补偿（极其重要！）</strong>：标准 <strong>118° 钻头</strong>钻尖锥高 <code>≈ 0.3D = 1.2 mm</code>（140° 约 <code>0.18D ≈ 0.72 mm</code>）。要保证 <code>18 mm</code> 有效直孔，118° 钻尖终点须走到 <code>18 + 1.2 = <strong>19.2 mm</strong></code>！忘了加这 1.2 mm，盲孔丝锥必顶死断牙。</li>
+  </ol>
+</div>
+
+<h3>2.3 深孔分步啄钻（G83）排屑、内冷钻与分级降速</h3>
+<div class="callout callout-warn">
+  <div class="callout-title">G 代码纠偏：正面钻孔是 G83，G74 是端面切断</div>
+  据《S205A/S206A》G 代码表（§7.4.1，纸面 7-25～7-26 / 原PDF第293–294页），<strong><code>G83</code> 为本机“正面钻孔循环”</strong>，<code>G74</code> 为“端面切断循环”。<code>G83</code> 中每次啄深 <code>Q</code> 的单位与小数点写法<strong>以本机原文为准</strong>。
+</div>
+<ul>
+  <li><strong>“每次啄 0.5D ~ 1.0D”是什么意思？</strong><code>D</code> 就是钻头直径，意思是<strong>“每次往下多钻半个到一倍孔径的深度就退刀断屑”</strong>。例如用 <strong><code>Ø4.0</code> 钻头</strong>：<code>0.5D = 2.0 mm</code>，<code>1.0D = 4.0 mm</code>。</li>
+  <li><strong>按材选 Q</strong>：铝/碳钢/黄铜取 <code>0.5D~1.0D</code>；<strong>304/316 不锈钢粘屑严重缩至 <code>0.3D~0.5D</code></strong>（Ø4 取 <code>1.2~2.0 mm</code>），且<strong>绝不在孔底停顿空转研磨</strong>（防瞬间硬化崩尖）。钻 <code>&gt;5D</code> 深孔时采用<strong>递减 Q</strong>（越往深处每次啄得越浅）。</li>
+</ul>
+<div class="callout callout-note">
+  <div class="callout-title">追问：这个“0.5D ~ 1.0D”的依据来自哪里？</div>
+  <div>• <strong>手册边界</strong>：并非津上《S205A/S206A》手册硬性规定——原手册仅在 §7.9.2/7.9.4（纸面 7-67/7-76）示范了微退与分段全退、§7.10.5 按深度递减进给，未写死具体倍数。</div>
+  <div>• <strong>3 条公认工程依据</strong>：① <strong>容屑槽满槽极限</strong>：麻花钻槽约占截面半数，连续切入 <code>0.5D~1.0D</code> 后铁屑恰好填满刃后 1~2 个螺距，不退必压实堵死折钻；② <strong>散热极限</strong>：外冷切超 <code>1D</code> 后油极难渗到孔底，退刀让冷油回灌；③ <strong>刀具厂商经验</strong>：OSG/三菱等对常规外冷给 <code>0.5~1D</code>（不锈钢 <code>0.3~0.5D</code>）。<strong>改用高压内冷深孔钻则不受此限！</strong></div>
+</div>
+
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 148" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0284C7"/></marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#DC2626"/></marker>
+    </defs>
+    <!-- Left: Ø4 穴剖面与 0.5~1.0D 步距 -->
+    <rect x="6" y="6" width="194" height="136" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="103" y="22" text-anchor="middle" fill="#0F2942" font-size="11" font-weight="700">Q = 0.5D~1.0D 是什么？（Ø4为例）</text>
+    <rect x="30" y="34" width="146" height="94" fill="#E2E8F0" stroke="#64748B"/>
+    <rect x="78" y="34" width="50" height="82" fill="#FFFFFF" stroke="#475569"/>
+    <line x1="78" y1="60" x2="128" y2="60" stroke="#2563EB" stroke-dasharray="3,2"/>
+    <line x1="78" y1="88" x2="128" y2="88" stroke="#2563EB" stroke-dasharray="3,2"/>
+    <line x1="78" y1="112" x2="128" y2="112" stroke="#DC2626" stroke-dasharray="3,2"/>
+    <text x="103" y="51" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="700">第1啄 Q1</text>
+    <text x="103" y="78" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="700">第2啄 Q2</text>
+    <text x="103" y="104" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700">深段减Q</text>
+    <text x="53" y="52" text-anchor="middle" fill="#334155" font-size="10">铝 2~4</text>
+    <text x="53" y="78" text-anchor="middle" fill="#DC2626" font-size="10">304 取</text>
+    <text x="53" y="91" text-anchor="middle" fill="#DC2626" font-size="10">1.2~2.0</text>
+    <text x="152" y="52" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">D=Ø4</text>
+
+    <!-- Right: G83 动作时序 -->
+    <rect x="208" y="6" width="226" height="136" rx="6" fill="#FAFCFF" stroke="#CBD5E1"/>
+    <text x="321" y="22" text-anchor="middle" fill="#0F2942" font-size="11" font-weight="700">G83 啄钻动作节拍（退刀冲屑）</text>
+    <line x1="220" y1="40" x2="424" y2="40" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <text x="222" y="36" fill="#475569" font-size="10">R 安全退刀面（冲屑）</text>
+    <!-- Step 1 cut & retract -->
+    <path d="M242 40 L242 74" stroke="#0284C7" stroke-width="2.4" marker-end="url(#arrB)"/>
+    <path d="M250 74 L250 42" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrR)"/>
+    <!-- Step 2 rapid down to d clearance, cut Q2, retract -->
+    <path d="M278 40 L278 68" stroke="#64748B" stroke-width="1.5" stroke-dasharray="2,2"/>
+    <path d="M278 68 L278 100" stroke="#0284C7" stroke-width="2.4" marker-end="url(#arrB)"/>
+    <path d="M286 100 L286 42" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrR)"/>
+    <!-- Step 3 -->
+    <path d="M316 40 L316 94" stroke="#64748B" stroke-width="1.5" stroke-dasharray="2,2"/>
+    <path d="M316 94 L316 122" stroke="#0284C7" stroke-width="2.4" marker-end="url(#arrB)"/>
+    <path d="M324 122 L324 42" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrR)"/>
+    <text x="378" y="66" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="700">蓝线：G01切Q</text>
+    <text x="378" y="84" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700">红虚：G00退屑</text>
+    <text x="378" y="102" text-anchor="middle" fill="#475569" font-size="10">灰虚：快进至距底</text>
+    <text x="378" y="117" text-anchor="middle" fill="#475569" font-size="10">微小退让量后继钻</text>
+  </svg>
+  <div class="svg-caption">图 2-2 “每次啄 0.5~1.0D”含义与 G83 进退刀断屑冲屑过程</div>
+</div>
+
+<!-- 图 2-3：内冷深孔钻剖面 + 三级分级钻孔 -->
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 198" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arrOil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#0EA5E9"/></marker>
+    </defs>
+    <!-- Top: 内冷深孔钻剖面 -->
+    <rect x="6" y="6" width="428" height="90" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="16" y="23" fill="#0F2942" font-size="11" font-weight="700">内冷深孔钻是什么？（§9.1 选配高压泵 · 钻尖喷油逆冲排屑）</text>
+    <!-- 孔壁 -->
+    <path d="M228 32 L416 32 L416 86 L228 86" fill="none" stroke="#64748B" stroke-width="2"/>
+    <rect x="228" y="32" width="188" height="54" fill="#F1F5F9" opacity="0.6"/>
+    <!-- 钻头本体 -->
+    <rect x="26" y="46" width="140" height="26" fill="#94A3B8" stroke="#475569"/>
+    <rect x="166" y="48" width="194" height="22" fill="#64748B" stroke="#334155"/>
+    <polygon points="360,48 380,59 360,70" fill="#475569" stroke="#1E293B"/>
+    <!-- 内部两条油道 -->
+    <line x1="22" y1="59" x2="170" y2="59" stroke="#38BDF8" stroke-width="4"/>
+    <path d="M170 59 L365 53 M170 59 L365 65" stroke="#38BDF8" stroke-width="2.5" fill="none"/>
+    <!-- 钻尖两出水口喷油反冲 -->
+    <circle cx="366" cy="53" r="2.5" fill="#0284C7"/><circle cx="366" cy="65" r="2.5" fill="#0284C7"/>
+    <path d="M368 52 Q390 42 350 38 L240 38" stroke="#0EA5E9" stroke-width="2.2" fill="none" marker-end="url(#arrOil)"/>
+    <path d="M368 66 Q390 76 350 80 L240 80" stroke="#0EA5E9" stroke-width="2.2" fill="none" marker-end="url(#arrOil)"/>
+    <text x="68" y="42" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="700">柄尾进油口</text>
+    <text x="292" y="62" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">螺旋内冷油孔</text>
+    <text x="394" y="47" text-anchor="middle" fill="#0369A1" font-size="9.2" font-weight="700">两出水口</text>
+
+    <!-- Bottom: 分级降速 + 高压冲洗 3 步 -->
+    <rect x="6" y="104" width="136" height="88" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="74" y="122" text-anchor="middle" fill="#1E3A8A" font-size="10.8" font-weight="700">① 先打同心引导孔</text>
+    <text x="74" y="140" text-anchor="middle" fill="#334155" font-size="10">短刃刚性引导钻打</text>
+    <text x="74" y="155" text-anchor="middle" fill="#334155" font-size="10">1.5~2.0D 导正孔</text>
+    <text x="74" y="172" text-anchor="middle" fill="#1E40AF" font-size="10">防长钻头切入甩偏</text>
+
+    <rect x="152" y="104" width="136" height="88" rx="6" fill="#ECFDF5" stroke="#059669"/>
+    <text x="220" y="122" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">② 低速入孔再提速</text>
+    <text x="220" y="140" text-anchor="middle" fill="#334155" font-size="10">悬空300~500转进孔</text>
+    <text x="220" y="155" text-anchor="middle" fill="#334155" font-size="10">抱住后再提速+高压油</text>
+    <text x="220" y="172" text-anchor="middle" fill="#065F46" font-size="10">高速悬空必甩弯断</text>
+
+    <rect x="298" y="104" width="136" height="88" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+    <text x="366" y="122" text-anchor="middle" fill="#92400E" font-size="10.8" font-weight="700">③ 深段降进给缩Q</text>
+    <text x="366" y="140" text-anchor="middle" fill="#334155" font-size="10">&gt;4D后降进给15~20%</text>
+    <text x="366" y="155" text-anchor="middle" fill="#334155" font-size="10">分段退刀泄屑降温</text>
+    <text x="366" y="172" text-anchor="middle" fill="#92400E" font-size="10">保末段排屑不憋断</text>
+  </svg>
+  <div class="svg-caption">图 2-3 内冷深孔钻双孔油道剖面（L &gt; 5D 必备利器）与“分级降速+高压油冲洗”三步实操</div>
+</div>
+
+<h3>2.4 公/英制底孔计算与挤压丝锥实操（实例 2B）</h3>
+<div class="example-box">
+  <div class="example-head">实例 2B：M6×1.0（切削 vs 挤压）与美制 1/4-20 UNC</div>
+  <ol>
+    <li><strong>公制 M6×1.0 - 6H（切削丝锥）</strong>：按公式 <code>D − P = 6.0 − 1.0 = <strong>5.0 mm</strong></code>（备选 <code>D − 0.9P = 5.1 mm</code>）。遇 <strong>304 不锈钢</strong>深孔扭矩大时，核国标 6H 小径公差（<code>4.917–5.153 mm</code>）后常在上限安全区用 <code><strong>Ø5.05 ~ Ø5.10</strong></code>，扭矩立降 30%。</li>
+    <li><strong>公制 M6×1.0（挤压丝锥，如 6061 铝）</strong>：无屑挤压底孔约 <code>D − (0.45~0.50)P ≈ <strong>Ø5.50 ~ Ø5.55 mm</strong></code>（核丝锥目录）。拿 Ø5.0 去跑挤压丝锥必爆断！</li>
+    <li><strong>英制 1/4-20 UNC（切削）</strong>：<code>D = 25.4 ÷ 4 = 6.35 mm</code>，<code>P = 25.4 ÷ 20 = 1.27 mm</code> → 底孔 <code>6.35 − 1.27 = 5.08 mm</code> → 常用 <code><strong>Ø5.1 mm</strong></code>。</li>
+  </ol>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-title">挤压丝锥“应该怎么做”——现场 6 步实操清单</div>
+  <ol style="margin-bottom:0;">
+    <li><strong>底孔按中值钻/铰并用针规复测</strong>：M6×1.0 取 Ø5.50–5.55，孔口预倒 90°/120° 角至略大于大径。</li>
+    <li><strong>上高极压纯切削油强喷</strong>：冷挤压摩擦极大，水性乳化液易烧结断锥，油嘴对准孔口直喷。</li>
+    <li><strong>配 ER 方驱防滑攻丝夹头</strong>：挤压扭矩是切削的 <code>2–3 倍</code>，防光圆柄打滑；<code>G99</code> 写 <code>F=P</code>。</li>
+    <li><strong>留足起刀距 <code>≥2P</code>（深倒角取 <code>3–5P</code>）</strong>：等电子同步稳了再往里挤第一牙。</li>
+    <li><strong>看“U 形牙顶双峰接缝小沟”验首件</strong>：挤压正常牙顶有一条浅小月牙沟（图 2-4），<strong>通规顺、止规止即为高强良品</strong>；若牙顶成尖刺或通规紧，说明底孔偏小，放大 <code>+0.02~0.05</code>。</li>
+    <li><strong>盲孔选用带油槽挤压丝锥</strong>：多留 <code>2–3P</code> 孔底深度，防止润滑油在盲孔底憋出液压顶死。</li>
+  </ol>
+</div>
+
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 132" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arrU" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#1D4ED8"/></marker>
+    </defs>
+    <!-- Left: 切削丝锥 -->
+    <rect x="6" y="6" width="200" height="120" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="106" y="23" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">切削丝锥（削掉肉·底孔小）</text>
+    <path d="M22 96 L48 96 L64 50 L80 96 L110 96 L126 50 L142 96 L186 96" fill="none" stroke="#475569" stroke-width="2"/>
+    <text x="106" y="42" text-anchor="middle" fill="#64748B" font-size="10">切断金属纤维·产生铁屑</text>
+    <text x="106" y="114" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">M6×1.0 底孔：Ø5.00 mm</text>
+
+    <!-- Right: 挤压丝锥 -->
+    <rect x="214" y="6" width="220" height="120" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+    <text x="324" y="23" text-anchor="middle" fill="#1E40AF" font-size="11" font-weight="700">挤压丝锥（挤高成牙·U形接缝）</text>
+    <!-- 牙谷挤高成U形双峰牙顶 -->
+    <path d="M230 82 L252 82 L268 44 Q273 50 278 44 L294 82 L318 82 L334 44 Q339 50 344 44 L360 82 L416 82" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>
+    <line x1="250" y1="74" x2="262" y2="54" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrU)"/>
+    <line x1="296" y1="74" x2="284" y2="54" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrU)"/>
+    <!-- 放大标出小月牙沟 -->
+    <circle cx="339" cy="45" r="12" fill="none" stroke="#059669" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <text x="382" y="42" text-anchor="middle" fill="#065F46" font-size="10" font-weight="700">双峰小沟</text>
+    <text x="382" y="55" text-anchor="middle" fill="#065F46" font-size="9.5">(正常高强!)</text>
+    <text x="324" y="100" text-anchor="middle" fill="#DC2626" font-size="10">配高极压纯油 · 刺手尖顶=底孔小</text>
+    <text x="324" y="116" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="700">M6×1.0 底孔：Ø5.50~5.55 mm</text>
+  </svg>
+  <div class="svg-caption">图 2-4 切削丝锥 vs 挤压丝锥牙型成型机理与合格“U 形双峰接缝”识别</div>
+</div>
+
+<h3>2.5 刚性攻丝、走心机 Z1 进给原理与丝锥夹头（实例 2C）</h3>
+<ul>
+  <li><strong>G99 模式下写 <code>F = P</code></strong>（强烈推荐）：改转速 <code>S</code> 不会乱扣；若在 <code>G98</code> 下写 <code>F = n × P</code>，改 S 忘改 F 必烂牙断刀。</li>
+  <li><strong>起刀距离 <code>≥ 2P</code>（手册例 2P；大螺距/深倒角放宽至 <code>3P ~ 5P</code>）</strong>：留出主轴与 Z1 轴加减速电子同步段，贴端面起攻必“吃头牙”。</li>
+  <li><strong>盲孔底孔深度</strong>：<code>有效直孔深 ≥ 有效牙长 + 导入倒锥(2~3P) + 排屑余量(2~3P)</code>。</li>
+</ul>
+
+<div class="callout callout-note">
+  <div class="callout-title">走心机正面攻丝：Z1 是主轴箱在动，如何不吃头牙、不伤倒角？</div>
+  <div>• <strong>认清运动关系（§7.5.13，纸面 7-53～7-55 / 原PDF第321–323页）</strong>：正面丝锥死锁在前刀架上<strong>不转也不进给</strong>；真正旋转并沿 <code>+Z1</code> 推向丝锥的是<strong>正面主轴箱与棒料</strong>（左正转切入/反转退回按实机指令）。</div>
+  <div>• <strong>防吃头牙与护倒角 3 大硬核抓手</strong>：① 起刀点留 <code>≥2P</code>（手册例取 <code>Z-1.0</code>）供 <code>M29</code> 锁死转速-螺距比；② <strong>用磁座吸主轴转一圈打固定丝锥柄</strong>，把丝锥偏心压至 <code>≤0.02 mm</code>（偏心会像刮刀一样在孔口倒角边画圈削出缺口！）；③ 预先把倒角 C 角车/钻到<strong>大径 + 0.2~0.3 mm</strong>。</div>
+</div>
+
+<div class="nc-pre">T0100;             (选正面攻丝刀，取消刀偏)
+G00 Z-1.0;         (Z1 停在端面外侧 2P 起刀点，如 M3×0.5=1.0 mm)
+M29 S1000;         (刚性攻丝模式准备指令，主轴与 Z1 伺服电子同步)
+G84 Z10.0 F0.5;    (a~b: Z1切入Z10; c: 孔底同步停; d~e: 反转退Z-1.0)
+G80;               (取消固定循环 · §7.5.13 纸面 7-54 原文示例)</div>
+
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 162" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arrZ1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#2563EB"/></marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#DC2626"/></marker>
+    </defs>
+    <!-- 主示意图 -->
+    <rect x="6" y="6" width="276" height="150" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="144" y="21" text-anchor="middle" fill="#0F2942" font-size="11" font-weight="700">走心机正面刚性攻丝（Z1 主轴箱动）</text>
+    <!-- 主轴卡盘+棒料 -->
+    <rect x="14" y="48" width="38" height="68" rx="3" fill="#475569"/>
+    <text x="33" y="85" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">主轴箱</text>
+    <rect x="52" y="56" width="76" height="48" fill="#CBD5E1" stroke="#475569"/>
+    <!-- 孔与大径外倒角 -->
+    <rect x="86" y="70" width="42" height="20" fill="#FFFFFF" stroke="#64748B"/>
+    <polygon points="122,70 128,65 128,95 122,90" fill="#FEF3C7" stroke="#D97706"/>
+    <!-- Z1 运动箭头 + M03 旋转箭头 -->
+    <line x1="60" y1="43" x2="112" y2="43" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrZ1)"/>
+    <text x="86" y="34" text-anchor="middle" fill="#1D4ED8" font-size="9.8" font-weight="700">+Z1 推向丝锥</text>
+    <!-- 起刀同步距离 -->
+    <line x1="128" y1="115" x2="162" y2="115" stroke="#059669" stroke-width="1.5"/>
+    <line x1="128" y1="96" x2="128" y2="121" stroke="#059669" stroke-dasharray="2,2"/>
+    <line x1="162" y1="92" x2="162" y2="121" stroke="#059669" stroke-dasharray="2,2"/>
+    <text x="145" y="132" text-anchor="middle" fill="#065F46" font-size="10" font-weight="700">≥2P 同步距</text>
+    <text x="145" y="146" text-anchor="middle" fill="#D97706" font-size="10">C角&gt;螺纹大径</text>
+    <!-- 固定刀座 + 丝锥 -->
+    <rect x="228" y="50" width="44" height="60" rx="3" fill="#64748B"/>
+    <text x="250" y="77" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">固定</text>
+    <text x="250" y="91" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">刀座</text>
+    <rect x="190" y="73" width="38" height="14" fill="#94A3B8" stroke="#334155"/>
+    <polygon points="162,76 190,73 190,87 162,84" fill="#E2E8F0" stroke="#334155"/>
+    <text x="184" y="64" text-anchor="middle" fill="#DC2626" font-size="9.5" font-weight="700">丝锥不转不动!</text>
+
+    <!-- 右侧对比 inset：偏心毁倒角 vs 同心 -->
+    <rect x="290" y="6" width="144" height="72" rx="6" fill="#ECFDF5" stroke="#059669"/>
+    <text x="362" y="23" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">✓ 同心 (≤0.02 mm)</text>
+    <circle cx="322" cy="50" r="14" fill="none" stroke="#059669" stroke-width="2"/>
+    <circle cx="322" cy="50" r="3" fill="#059669"/>
+    <text x="386" y="46" text-anchor="middle" fill="#064E3B" font-size="10">丝锥对正孔心</text>
+    <text x="386" y="62" text-anchor="middle" fill="#064E3B" font-size="10">头牙/倒角完好</text>
+
+    <rect x="290" y="84" width="144" height="72" rx="6" fill="#FEF2F2" stroke="#DC2626"/>
+    <text x="362" y="101" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="700">✗ 丝锥 X/Y 偏心</text>
+    <circle cx="322" cy="128" r="14" fill="none" stroke="#DC2626" stroke-width="2"/>
+    <circle cx="327" cy="126" r="3" fill="#DC2626"/>
+    <text x="386" y="124" text-anchor="middle" fill="#7F1D1D" font-size="10">主轴转一圈=偏刮</text>
+    <text x="386" y="140" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700">啃崩头牙·伤倒角</text>
+  </svg>
+  <div class="svg-caption">图 2-5 走心机正面刚性攻丝运动关系及“丝锥偏心导致啃牙伤倒角”对比</div>
+</div>
+
+<h4>什么是“丝锥夹头”？（防打滑·定中心）</h4>
+<div class="photo-box">
+  <img src="./assets/tool_tap_holder.png" alt="ER方驱丝锥夹头实物图"/>
+  <div class="svg-caption">实物结构：ER 刀柄 + 螺母 + <strong>ER 方孔攻丝筒夹</strong>（后方槽咬死丝锥四方尾，扭矩大不打滑）</div>
+</div>
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 108" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <rect x="6" y="6" width="428" height="96" rx="6" fill="#FAFCFF" stroke="#CBD5E1"/>
+    <!-- 刀柄 -->
+    <rect x="18" y="28" width="68" height="38" rx="3" fill="#94A3B8" stroke="#475569"/>
+    <text x="52" y="51" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">ER刀柄</text>
+    <!-- 螺母 -->
+    <rect x="96" y="24" width="28" height="46" rx="3" fill="#1E293B"/>
+    <text x="110" y="51" text-anchor="middle" fill="#FFFFFF" font-size="10">螺母</text>
+    <!-- 方驱ER筒夹 -->
+    <polygon points="136,26 196,32 196,62 136,68" fill="#CBD5E1" stroke="#334155" stroke-width="1.4"/>
+    <rect x="142" y="39" width="18" height="16" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+    <text x="166" y="19" text-anchor="middle" fill="#92400E" font-size="10" font-weight="700">内部带方形传扭孔!</text>
+    <!-- 丝锥 -->
+    <rect x="210" y="41" width="14" height="12" fill="#F59E0B" stroke="#92400E" stroke-width="1.4"/>
+    <rect x="224" y="39" width="52" height="16" fill="#94A3B8" stroke="#334155"/>
+    <rect x="276" y="37" width="52" height="20" fill="#E2E8F0" stroke="#334155"/>
+    <text x="210" y="76" text-anchor="middle" fill="#B45309" font-size="9.8" font-weight="700">四方尾</text>
+    <text x="268" y="76" text-anchor="middle" fill="#334155" font-size="9.8">圆柄定心</text>
+    <!-- 选型文字 -->
+    <text x="382" y="30" text-anchor="middle" fill="#0F2942" font-size="10.5" font-weight="700">3 类区分</text>
+    <text x="382" y="47" text-anchor="middle" fill="#065F46" font-size="9.8">1.刚性方驱(走心主流)</text>
+    <text x="382" y="63" text-anchor="middle" fill="#1E40AF" font-size="9.8">2.微补偿同步(护首牙)</text>
+    <text x="382" y="79" text-anchor="middle" fill="#64748B" font-size="9.8">3.大浮动(非刚性G84用)</text>
+  </svg>
+  <div class="svg-caption">图 2-6 普通圆孔 ER 筒夹只靠摩擦容易打滑断锥；方驱攻丝夹头机械咬死四方尾，绝对不滑</div>
+</div>
+
+<div class="card-list">
+  <div class="m-card">
+    <div class="m-card-head"><span>异常：前 1–2 牙烂牙 / 倒角被啃伤</span><span class="m-card-tag warn">实例 2C 排障</span></div>
+    <div class="m-card-body"><strong>原因：</strong>起刀距离 <code>&lt; 2P</code> 没同步好；<strong>丝锥偏心</strong>旋转刮塌倒角；孔口未倒角。<strong>对策：</strong>起刀设 <code>≥2P</code>（手册例 2P；大螺距/深倒角 <code>3–5P</code>）；检同轴度；孔口预倒角至略大于大径（M6 倒至 Ø6.2–6.3）。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>异常：刚进几牙突然齐根断</span><span class="m-card-tag warn">实例 2C 排障</span></div>
+    <div class="m-card-body"><strong>原因：</strong>底孔太小/错用挤压底孔；<strong>盲孔错用先端丝锥</strong>；普通筒夹打滑或孔深不够。<strong>对策：</strong>核底孔与直孔深；盲孔换<strong>螺旋槽</strong>并装<strong>ER方驱夹头</strong>；304 降线速至 <code>3–4 m/min</code>（§7.10.1 上限 4）配纯切削油。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>异常：通规过、止规也旋进去了</span><span class="m-card-tag warn">实例 2C 排障</span></div>
+    <div class="m-card-body"><strong>原因：</strong>丝锥偏心/夹头跳动太大扫扩了；铝件粘刀积屑瘤肥大。<strong>对策：</strong><strong>表座吸在主轴侧低速转主轴一圈，打固定丝锥圆柱柄</strong>，读数差控 <code>≤ 0.02 mm</code>；铝件加强纯油润滑或换专用精度丝锥。</div>
+  </div>
+</div>
+
+<h3>2.6 车外/内螺纹：烂牙与“车掉倒角”原因及对策（实例 2D）</h3>
+<div class="callout callout-warn">
+  <div class="callout-title">为什么总把倒角车掉？先查“起刀加速区 δ₁”与“倒角太浅”</div>
+  据《S205A/S206A》§7.5.7.2（纸面 7-43 / 原PDF第311页），伺服加减速会在螺纹起点/终点产生不完全螺牙（<strong>δ₁ / δ₂</strong>）。<strong>① 起刀距 &lt; δ₁</strong> 会导致速度未同步就扎进倒角啃塌头牙；<strong>② 外螺纹倒角小端大于底径（如仅倒 C0.2）</strong>，牙深切下去 0.65 mm 直接把倒角斜边“吃光”。<strong>铁律：外牙 C ≥ 0.8P~1.0P（小端 &lt; 底径），内孔倒角大端 &gt; 螺纹大径，且起刀距 ≥ δ₁ + 0.5 mm（≥2P）！</strong>
+</div>
+
+<p style="font-size:10.4px;color:#475569;margin-bottom:3px;"><strong>TSUGAMI S205A/S206A 原表摘录（原PDF第363页，1 级精度不完全段 δ₁ / δ₂，单位 mm）：</strong></p>
+<table class="compact tiny">
+  <thead>
+    <tr>
+      <th>导程 P</th>
+      <th>600 转 (δ₁ / δ₂)</th>
+      <th>1000 转 (δ₁ / δ₂)</th>
+      <th>1500 转 (δ₁ / δ₂)</th>
+      <th>2000 转 (δ₁ / δ₂)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>0.60</strong></td><td>0.62 / 0.20</td><td>1.03 / 0.33</td><td>1.54 / 0.50</td><td>2.05 / 0.66</td></tr>
+    <tr><td><strong>0.75</strong></td><td>0.78 / 0.25</td><td>1.30 / 0.42</td><td>1.96 / 0.62</td><td>2.61 / 0.83</td></tr>
+    <tr><td><strong>1.00</strong></td><td>1.12 / 0.33</td><td><strong>1.86 / 0.55</strong></td><td>2.79 / 0.83</td><td><strong>3.71 / 1.10</strong></td></tr>
+    <tr><td><strong>1.25</strong></td><td>1.44 / 0.42</td><td>2.39 / 0.69</td><td>3.58 / 1.04</td><td>4.77 / 1.38</td></tr>
+    <tr><td><strong>1.50</strong></td><td>1.79 / 0.50</td><td>2.99 / 0.83</td><td>4.48 / 1.24</td><td>5.97 / 1.65</td></tr>
+  </tbody>
+</table>
+<p style="font-size:10.3px;color:#334155;margin-bottom:5px;">例：§7.9.1（纸面 7-65）<code>M6×1.0</code> <code>S1000</code> 起刀写 <code>Z-2.0</code>（大于 <code>1.86</code>）；若改 <code>S2000</code> 仍留 <code>Z-2.0</code>（&lt; <code>3.71</code>）必啃倒角！</p>
+
+<!-- 图 2-7：车外牙倒角保护 & 内螺纹刀防烂牙 -->
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 166" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arrTh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#059669"/></marker>
+      <marker id="arrThR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9z" fill="#DC2626"/></marker>
+    </defs>
+    <!-- Left panel: 外螺纹倒角保护 vs 车掉倒角 -->
+    <rect x="6" y="6" width="212" height="154" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="112" y="22" text-anchor="middle" fill="#0F2942" font-size="10.8" font-weight="700">外螺纹：为何车掉倒角？</text>
+    <!-- Top: 正确 -->
+    <rect x="14" y="29" width="196" height="58" rx="4" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="19" y="40" fill="#065F46" font-size="9.0" font-weight="700">✓ C角小端&lt;底径 · Z起≥δ₁+0.5</text>
+    <polygon points="36,52 112,52 122,62 122,80 36,80" fill="#CBD5E1" stroke="#475569"/>
+    <line x1="112" y1="62" x2="134" y2="62" stroke="#059669" stroke-dasharray="3,2" stroke-width="1.2"/>
+    <polygon points="164,53 173,45 182,53" fill="#059669"/>
+    <line x1="173" y1="49" x2="132" y2="49" stroke="#059669" stroke-width="1.8" marker-end="url(#arrTh)"/>
+    <text x="166" y="70" text-anchor="middle" fill="#065F46" font-size="9.0">先稳速后进牙</text>
+    <text x="166" y="81" text-anchor="middle" fill="#065F46" font-size="9.0">倒角完整留存</text>
+
+    <!-- Bottom: 错误 -->
+    <rect x="14" y="94" width="196" height="58" rx="4" fill="#FEF2F2" stroke="#FECACA"/>
+    <polygon points="36,114 118,114 122,118 122,144 36,144" fill="#CBD5E1" stroke="#475569"/>
+    <circle cx="119" cy="116" r="8" fill="#EF4444" opacity="0.35" stroke="#DC2626" stroke-width="1.4"/>
+    <line x1="138" y1="114" x2="124" y2="114" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrThR)"/>
+    <text x="20" y="108" fill="#991B1B" font-size="9.5" font-weight="700">✗ C0.2太浅 或 Z起 &lt; δ₁</text>
+    <text x="167" y="129" text-anchor="middle" fill="#DC2626" font-size="9.2" font-weight="700">倒角被牙深吞掉</text>
+    <text x="167" y="142" text-anchor="middle" fill="#991B1B" font-size="9.2">或加速段啃烂头牙</text>
+
+    <!-- Right panel: 内螺纹防烂牙 3 红线 -->
+    <rect x="226" y="6" width="208" height="154" rx="6" fill="#FAFCFF" stroke="#CBD5E1"/>
+    <text x="330" y="21" text-anchor="middle" fill="#0F2942" font-size="10.8" font-weight="700">内螺纹防烂牙 3 红线</text>
+    <!-- 左侧盲孔棒料实体，右侧开口让内螺纹刀进入 -->
+    <rect x="236" y="38" width="120" height="68" fill="#CBD5E1" stroke="#475569" stroke-width="1.3"/>
+    <!-- 内孔腔体 + 左端退刀槽 + 右口大径外倒角 -->
+    <polygon points="254,44 270,44 270,50 348,50 356,43 356,101 348,94 270,94 270,100 254,100" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
+    <rect x="254" y="44" width="16" height="56" fill="#FEF3C7" stroke="#D97706" stroke-dasharray="2,1"/>
+    <polygon points="348,50 356,43 356,50" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+    <polygon points="348,94 356,101 356,94" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+    <!-- 内螺纹刀杆从右侧开口伸入 -->
+    <rect x="282" y="66" width="142" height="12" fill="#64748B" stroke="#1E293B"/>
+    <polygon points="284,66 290,55 296,66" fill="#F59E0B" stroke="#92400E"/>
+    <text x="262" y="34" text-anchor="middle" fill="#B45309" font-size="9" font-weight="700">退刀槽(δ₂)</text>
+    <text x="352" y="34" text-anchor="middle" fill="#0369A1" font-size="9" font-weight="700">①孔口C角&gt;大径</text>
+    <text x="394" y="56" text-anchor="middle" fill="#DC2626" font-size="9.2" font-weight="700">缩悬伸防振!</text>
+    <!-- Red bullets bottom -->
+    <text x="236" y="121" fill="#334155" font-size="9.4">② 孔底退刀槽给足 <tspan font-weight="700" fill="#D97706">δ₂</tspan> (≥1.5~2P)</text>
+    <text x="236" y="136" fill="#334155" font-size="9.4">③ 锁死 <tspan font-weight="700" fill="#DC2626">G97 恒转速</tspan> (禁G96乱扣)</text>
+    <text x="236" y="151" fill="#334155" font-size="9.4">④ 切深按 §7.10.2 <tspan font-weight="700" fill="#1E40AF">逐刀递减+光刀</tspan></text>
+  </svg>
+  <div class="svg-caption">图 2-7 车外牙护倒角（Z<sub>起</sub> ≥ δ<sub>1</sub> + C角深过底径）与车内牙防烂牙退刀/减振要点</div>
+</div>
+
+<div class="card-list">
+  <div class="m-card">
+    <div class="m-card-head"><span>异常：倒角被车掉 / 首牙啃塌</span><span class="m-card-tag warn">实例 2D 排障</span></div>
+    <div class="m-card-body"><strong>原因：</strong>起刀 <code>&lt; δ₁</code>；外牙倒角太浅被底径吞光；Z 对刀偏移或全牙刀片过切。<strong>对策：</strong>照上表设 <code>Z<sub>起</sub> ≥ δ₁+0.5</code>；外牙预倒 <code>C≥0.8~1.0P</code>；<strong>绝招：先留 0.05 粗车螺纹 → 外/镗刀轻刮原倒角去毛刺 → 螺纹刀走最后 1~2 刀精光</strong>。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>异常：整条乱扣 / 重牙</span><span class="m-card-tag warn">实例 2D 排障</span></div>
+    <div class="m-card-body"><strong>原因：</strong>误开了 <code>G96</code> 恒线速控制（变径瞬间转速浮动失步）；车牙中途改 <code>S</code> 或扭转速/进给倍率。<strong>对策：</strong>按 §7.5.8（纸面 7-44）<strong>车螺纹必须用 <code>G97</code> 锁死转速</strong>；全刀次同转速同倍率走完。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>异常：牙面拉毛 / 末刀崩刀尖</span><span class="m-card-tag warn">实例 2D 排障</span></div>
+    <div class="m-card-body"><strong>原因：</strong>未递减切深末刀吃太狠；304/铝直进法起积屑瘤。<strong>对策：</strong>按 §7.10.2（纸面 7-94）递减切深（如 P1.0 铁材 <code>0.22→0.15→0.11→0.09→0.05→0.03</code> + <code>1~2</code> 刀同径光刀）；改 <code>G76</code> 斜进法 29–30° 配纯油。</div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>异常：车内牙震纹 / 孔底撞烂</span><span class="m-card-tag warn">实例 2D 排障</span></div>
+    <div class="m-card-body"><strong>原因：</strong>内牙刀杆悬伸太长弹振；孔底没给足 <code>δ₂</code> 退刀区；走心长外牙离导套太远让刀。<strong>对策：</strong>缩至最短悬伸/换合金防震杆，切深打 <strong>7–8 折</strong>；预留 <code>≥1.5~2P</code> 退刀槽或用反刀背拉；外牙紧贴导套车削。</div>
+  </div>
+</div>
+
+<!-- ==================== 模块三 ==================== -->
+<div class="module-start"></div>
+<h2 class="module-title">模块三：常见金属切削特性、损耗评估与防变形</h2>
+<div class="module-goal">
+  <strong>模块目标</strong>：摸透四大金属“脾气”，听声看屑判寿命；用“粗精分离 + 大主偏角小R + 导套夹头协同 + 分段车”控住薄壁与细长轴变形。
+</div>
+
+<h3>3.1 四大常用金属加工特性对比卡片</h3>
+<div class="card-list">
+  <div class="m-card">
+    <div class="m-card-head"><span>不锈钢：303（易切）/ 304（粘韧）/ 316（更粘硬）</span><span class="m-card-tag warn">忌蹭刀硬化！</span></div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">材料脾气：</span>导热极差（热全憋在刀尖）、粘性强缠屑、受挤压瞬间<strong>加工硬化</strong>。</div>
+      <div class="m-kv"><span class="m-k">用刀策略：</span>耐磨 <strong>PVD 涂层 + 正前角锋利刃口</strong>；控线速、稳进给（宁可用足进给不磨蹭）；强油冷。</div>
+      <div class="m-kv"><span class="m-k">现场最忌：</span>精车余量小于刀尖 R 或进给过小“蹭刀”，表面硬化后下一刀直接崩刃！</div>
+    </div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>易切削钢 / 碳钢：1215 / SUM24L / 45#</span><span class="m-card-tag">抓断屑与寿命</span></div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">材料脾气：</span>1215 极易断屑、光洁度好；45# 韧性中等，长屑易缠“鸟窝”划伤工件。</div>
+      <div class="m-kv"><span class="m-k">用刀策略：</span>重点选好<strong>断屑槽型</strong>防缠刀，跟踪后刀面均匀磨损及时换刀。</div>
+    </div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>铝合金：6061（软韧）/ 7075（硬铝）</span><span class="m-card-tag warn">忌积屑瘤与划伤</span></div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">材料脾气：</span>不费刀，但低速下极易粘在刀尖形成<strong>积屑瘤</strong>，表面拉毛起白斑。</div>
+      <div class="m-kv"><span class="m-k">用刀策略：</span><strong>无涂层抛光刀片（大前角超锋利）+ 高线速</strong>甩开积屑瘤区；高压冲洗，出料防磕碰。</div>
+    </div>
+  </div>
+  <div class="m-card">
+    <div class="m-card-head"><span>黄铜（C3604）/ 紫铜（T2）</span><span class="m-card-tag">防毛刺与夹伤</span></div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">材料脾气：</span>C3604 黄铜出<strong>细碎粉屑</strong>，边角易翻毛刺；T2 紫铜极软极粘、不断屑。</div>
+      <div class="m-kv"><span class="m-k">现场最忌：</span>黄铜飞屑粘进主/副轴夹头缝里，<strong>一夹一个压坑（夹伤）</strong>且跳动立刻超标！</div>
+    </div>
+  </div>
+</div>
+
+<h3>3.2 刀具损耗的现场 4 大预警信号</h3>
+<ol>
+  <li><strong>听声音</strong>：清脆均匀 → 变闷响或高频尖啸（后刀面磨钝或微崩）。</li>
+  <li><strong>看铁屑</strong>：银白/淡黄短卷 → 变<strong>深紫蓝黑色</strong>或拉成长直丝带（高温/积屑堵槽）。</li>
+  <li><strong>看表面</strong>：突然出现亮带挤压纹、端面/孔口翻出明显毛刺（刃口微缺）。</li>
+  <li><strong>看尺寸趋势</strong>：稳步每 20 件涨 <code>0.002</code> 属正常磨损；<strong>突然跳大 <code>0.03–0.05 mm</code> 或头尾出现明显锥度</strong> → 立刻换刀片，切忌硬靠调刀补续命！量产务必用机床<strong>刀具计数寿命管理</strong>提前换刀。</li>
+</ol>
+
+<h3>3.3 薄壁件 &amp; 细长轴防变形“组合拳”</h3>
+<p>5 大控机手段：① <strong>粗精分离</strong>释放冷拔残余应力；② 换 <strong>90°–95° 大主偏角尖刀配小刀尖 <code>r<sub>ε</sub> 0.1–0.2</code></strong> 降径向推力（忌用 <code>r<sub>ε</sub> 0.8</code>）；③ <strong>合理调导套间隙与主/副夹头松紧度</strong>（<em>按《S205A/S206A》§6.2–6.6 区分静止/驱动爪/直驱导套与主副轴步骤执行，不凭手感拧死</em>）；④ 走心机<strong>紧贴导套口分段车削</strong>；⑤ 薄壁件在有台阶/实心段轻夹避空。</p>
+
+<div class="example-box">
+  <div class="example-head">实例 3A：304 薄壁套（Ø16 × Ø14.4，壁厚仅 0.8 mm）防椭圆</div>
+  <ul>
+    <li><strong>痛点</strong>：壁厚 0.8 mm 一夹就成三角形/椭圆，外圆重切又会被刀尖顶扁。</li>
+    <li><strong>打法</strong>：外圆先粗留至 <code>Ø16.4</code> 保持外壁厚实刚性 → <strong>先钻孔+精镗内孔至 Ø14.4</strong> → 最后换 93° 锋利小 R 刀（<code>r<sub>ε</sub> 0.2</code>）轻切精车外圆至 <code>Ø16.0</code>；副轴接料优先抓后段实心区或调低夹力配全圆软爪。</li>
+  </ul>
+</div>
+
+<div class="example-box">
+  <div class="example-head">实例 3B：304 细长轴（Ø6.0 × L85 mm，长径比 14.2）分段车削</div>
+  <ul>
+    <li><strong>痛点</strong>：长径比 &gt; 14，悬伸必震成鼓肚/锥度。</li>
+    <li><strong>打法</strong>：① 用高精度磨光棒配贴合导套；② 利用走心机送料，让切削点始终<strong>贴在导套端面 1–3 mm 刚性区</strong>分段精车；③ 细颈与卡簧槽留到最后接近切断时再加工，防细颈提前扭断。</li>
+  </ul>
+</div>
+
+<!-- ==================== 模块四 ==================== -->
+<div class="module-start"></div>
+<h2 class="module-title">模块四：工艺流程编排、装夹设计与余量把控</h2>
+<div class="module-goal">
+  <strong>模块目标</strong>：从零拆解走心机工艺顺序，规划不夹伤、同轴度高的背轴夹持方案，精准拿捏粗精、切断修面及电镀 <code>4t</code> 余量。
+</div>
+
+<h3>4.1 走心机从零排工艺 5 步法与 4 大铁律</h3>
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 132" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369A1"/>
+      </marker>
+    </defs>
+    <!-- 第一行 1 -> 2 -> 3 -->
+    <rect x="8" y="8" width="128" height="48" rx="6" fill="#0F2942"/>
+    <text x="72" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">1. 审图定基准</text>
+    <text x="72" y="44" text-anchor="middle" fill="#BAE6FD" font-size="9.5">找A/B基准与最严公差</text>
+
+    <line x1="136" y1="32" x2="152" y2="32" stroke="#0369A1" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <rect x="155" y="8" width="130" height="48" rx="6" fill="#1E40AF"/>
+    <text x="220" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">2. 分配正/背轴面</text>
+    <text x="220" y="44" text-anchor="middle" fill="#DBEAFE" font-size="9.5">重切削主轴/背面孔副轴</text>
+
+    <line x1="285" y1="32" x2="301" y2="32" stroke="#0369A1" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <rect x="304" y="8" width="128" height="48" rx="6" fill="#0369A1"/>
+    <text x="368" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">3. 规划装夹方案</text>
+    <text x="368" y="44" text-anchor="middle" fill="#E0F2FE" font-size="9.5">导套匹配与背轴夹持段</text>
+
+    <!-- 转折箭头 -->
+    <path d="M 368 56 L 368 68 L 115 68 L 115 76" fill="none" stroke="#0369A1" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- 第二行 4 -> 5 -->
+    <rect x="18" y="79" width="194" height="46" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+    <text x="115" y="98" text-anchor="middle" fill="#9A3412" font-size="11" font-weight="700">4. 排序：严守四大铁律</text>
+    <text x="115" y="114" text-anchor="middle" fill="#7C2D12" font-size="9.5">先基准 / 先粗后精 / 先刚性后细槽</text>
+
+    <line x1="212" y1="102" x2="232" y2="102" stroke="#0369A1" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <rect x="235" y="79" width="187" height="46" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+    <text x="328" y="98" text-anchor="middle" fill="#065F46" font-size="11" font-weight="700">5. 定余量与双通道平衡</text>
+    <text x="328" y="114" text-anchor="middle" fill="#064E3B" font-size="9.5">主背同时干，拉平单件节拍</text>
+  </svg>
+</div>
+
+<h3>4.2 装夹方案设计 3 大核心</h3>
+<ol>
+  <li><strong>棒料与导套匹配</strong>：带导套务必用高精度磨光棒（<code>h7/h8</code>），公差太大粗了抱死导套、细了晃动超差；短粗件（<code>L/D &lt; 2.5</code>）可评估无导套选配（参考 S205A/S206A §9.7）。</li>
+  <li><strong>棒料伸出量最小化</strong>：始终贴近导套口加工，不让未加工长棒悬伸承受重切或横铣。</li>
+  <li><strong>背轴夹持段 3 原则</strong>：① 优先夹主轴<strong>已精车的光圆外径</strong>保同轴度；② <strong>避开</strong>精密轴承位、外螺纹、薄壁区（实在要夹精密面须用全圆软爪降夹力）；③ 留足 <code>5–8 mm</code> 以上夹持长度防切断时扯松。</li>
+</ol>
+
+<h3>4.3 关键加工余量把控速查表</h3>
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:27%;">加工环节</th>
+      <th style="width:28%;">经验余量（以工艺卡为准）</th>
+      <th style="width:45%;">为什么留这么多？</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>粗→精车外圆</strong></td>
+      <td>直径 <code>0.3 ~ 0.6 mm</code><br>（单边 0.15~0.30）</td>
+      <td>吃穿不锈钢硬化层且大于刀尖 R 防蹭刀；又不至切削力过大振刀。</td>
+    </tr>
+    <tr>
+      <td><strong>粗→精车端面</strong></td>
+      <td>轴向 <code>0.1 ~ 0.2 mm</code></td>
+      <td>消除粗车端面刀纹与让刀。</td>
+    </tr>
+    <tr>
+      <td><strong>钻后→精镗孔</strong></td>
+      <td>直径 <code>0.2 ~ 0.4 mm</code></td>
+      <td>小镗刀杆刚性差，太大让刀出锥度，太小修不掉钻孔偏斜。</td>
+    </tr>
+    <tr>
+      <td><strong>背轴切断后<br>平端面余量</strong></td>
+      <td><strong><code>0.1 ~ 0.2 mm</code></strong></td>
+      <td><strong>极其关键！</strong>切断中心必有小毛刺/让刀斜度，留 0.1–0.2 修一刀，保总长与 ⊥ 垂直度。</td>
+    </tr>
+    <tr>
+      <td><strong>电镀前预留</strong><br>（单边镀厚 t）</td>
+      <td>外圆小 <strong><code>2t</code></strong><br>内孔大 <strong><code>2t</code></strong><br>60°外螺纹中径小 <strong><code>4t</code></strong></td>
+      <td><strong>高频大坑！</strong>60° 牙侧呈 30°，法向增厚在直径投影是 <code>4t</code>！镀 0.005 mm，中径涨 <strong>0.020 mm</strong>。</td>
+    </tr>
+    <tr>
+      <td><strong>热处理磨削</strong></td>
+      <td>直径 <code>0.2 ~ 0.4 mm</code></td>
+      <td>抵消淬火热胀冷缩与弯曲，留足后磨余量。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4.4 综合大实例 4A：304 不锈钢阶梯螺纹轴全流程</h3>
+<div class="callout callout-danger">
+  <div class="callout-title">教学坐标约定声明</div>
+  下方坐标仅为教学示意（主轴端面 <code>Z0</code>，入料 <code>+Z</code>；副轴端面 <code>Z0</code>，入料 <code>-Z</code>），不直接用于实际机台运行。
+</div>
+
+<p><strong>图纸条件</strong>：<code>Ø12.0</code> 304 磨光棒；成品总长 <code>38.0 ± 0.05 mm</code>。主轴侧：<code>Z0→10</code> 为 <code>M8×1.0-6g</code>（端倒 C0.8）+ <code>Ø6.0×2</code> 退刀槽（Z10→12）+ <code>Ø10.00 (0/-0.02)</code> 基准 A（Z12→28, Ra0.8）+ <code>Ø11.5 ± 0.03</code> 台阶（Z28→38，含 Z33→34.2 卡簧槽底径 Ø10.3）。副轴侧：端面 <code>⊥ 0.015 A</code> + 盲孔 <code>M4×0.7-6H</code>（有效牙深 8，<code>◎ Ø0.03 A</code>）。</p>
+
+<p><strong>① 装夹与夹持规划</strong>：配 Ø12 导套。背轴绝不能夹 M8 螺纹或 Ra0.8 的 Ø10 基准 A！<strong>最优解</strong>：主轴暂不切卡簧槽，先精车出光滑完整的 <code>Ø11.5</code>（长 10 mm）给副轴全段稳夹，切断后再由副轴顺手切卡簧槽，一举解决夹持短与划伤问题。</p>
+
+<div class="card-list">
+  <div class="m-card">
+    <div class="m-card-head"><span>通道 1（主轴）全工序流程</span><span class="m-card-tag">做第 N+1 件正面</span></div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">1. 平端面：</span>车去余料建立干净 Z0 基准。</div>
+      <div class="m-kv"><span class="m-k">2. 粗车外圆：</span>留直径余量 <code>0.3–0.4 mm</code>（Ø8.3 / Ø10.4 / Ø11.8），<strong>此时不切 Ø6 退刀槽</strong>保刚性。</div>
+      <div class="m-kv"><span class="m-k">3. 精车外圆：</span>螺纹光圆车至 <code>7.90</code>（C0.8）；基准 A 车至中值 <code>9.990</code>；夹持段车至 <code>11.50</code>。</div>
+      <div class="m-kv"><span class="m-k">4. 切退刀槽：</span>外圆精车完毕后，切 Z10→12 的 Ø6.0 退刀槽（先刚性后细槽铁律）。</div>
+      <div class="m-kv"><span class="m-k">5. 车 M8×1.0：</span>由 Ø7.90 起刀车至小径 <code>6.70</code>（单边进深 <code>0.60</code>），环规检中径。</div>
+      <div class="m-kv"><span class="m-k">6. 接料切断：</span>副轴稳夹 Ø11.5 后切断，<strong>背面多留 <code>0.15 mm</code> 修面余量</strong>（切在 +38.15 处）。</div>
+    </div>
+  </div>
+
+  <div class="m-card">
+    <div class="m-card-head"><span>通道 2（副轴）全工序流程</span><span class="m-card-tag ok">并行做第 N 件背面</span></div>
+    <div class="m-card-body">
+      <div class="m-kv"><span class="m-k">1. 修平端面：</span>车去切断留下的 <code><strong>0.15 mm</strong></code>，精准定出总长 <code>38.00 mm</code> 及 <code>⊥ 0.015 A</code>。</div>
+      <div class="m-kv"><span class="m-k">2. 定点+倒角：</span>120°/142° 定点钻引心并倒 C0.5 至 Ø4.2，防钻偏及攻丝吃头牙。</div>
+      <div class="m-kv"><span class="m-k">3. 钻 M4 底孔：</span>核 6H 小径公差（<code>3.242–3.422</code>）选 <strong>Ø3.35 含钴钻</strong>；有效牙深 8 + 余量 3.5 = 直孔深 11.5 + 118° 钻尖 1.0 → <strong>钻尖走到 Z-12.5</strong>，G83 分步啄钻。</div>
+      <div class="m-kv"><span class="m-k">4. 刚性攻 M4×0.7：</span>选<strong>螺旋槽丝锥</strong>；起刀留 3–5P（Z+2.5~3.5）；<strong>G99 模式写 <code>F0.7</code></strong>，攻至 Z-10.0。</div>
+      <div class="m-kv"><span class="m-k">5. 切卡簧槽并出料：</span>切 Ø10.3×1.2 卡簧槽去毛刺，轻推出料防磕伤 Ra0.8 面。</div>
+    </div>
+  </div>
+</div>
+
+<div class="svg-wrap">
+  <svg viewBox="0 0 440 120" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'PingFang SC', sans-serif;">
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <!-- 通道1 -->
+    <text x="8" y="25" fill="#0F2942" font-size="10.5" font-weight="700">CH1 主轴</text>
+    <rect x="65" y="10" width="105" height="28" rx="4" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="117" y="28" text-anchor="middle" fill="#1E3A8A" font-size="9.8">平端面 → 粗精外圆</text>
+    <line x1="170" y1="24" x2="180" y2="24" stroke="#475569" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <rect x="182" y="10" width="110" height="28" rx="4" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="237" y="28" text-anchor="middle" fill="#1E3A8A" font-size="9.8">切退刀槽 → 车M8牙</text>
+    <line x1="292" y1="24" x2="302" y2="24" stroke="#475569" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <rect x="304" y="10" width="128" height="28" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3"/>
+    <text x="368" y="28" text-anchor="middle" fill="#1E3A8A" font-size="9.8" font-weight="700">接料切断（留0.15mm）</text>
+
+    <!-- 同步虚线 -->
+    <line x1="368" y1="38" x2="120" y2="75" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr3)"/>
+    <rect x="188" y="47" width="118" height="18" rx="4" fill="#FEF2F2" stroke="#FCA5A5"/>
+    <text x="247" y="59" text-anchor="middle" fill="#991B1B" font-size="9.2" font-weight="700">等待码对齐同步交接</text>
+
+    <!-- 通道2 -->
+    <text x="8" y="92" fill="#065F46" font-size="10.5" font-weight="700">CH2 副轴</text>
+    <rect x="65" y="77" width="110" height="28" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+    <text x="120" y="95" text-anchor="middle" fill="#065F46" font-size="9.8" font-weight="700">接走N件 → 平0.15mm</text>
+    <line x1="175" y1="91" x2="185" y2="91" stroke="#475569" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <rect x="187" y="77" width="138" height="28" rx="4" fill="#ECFDF5" stroke="#059669"/>
+    <text x="256" y="95" text-anchor="middle" fill="#065F46" font-size="9.8">定点 → 钻Ø3.35 → 螺旋攻M4</text>
+    <line x1="325" y1="91" x2="335" y2="91" stroke="#475569" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <rect x="337" y="77" width="95" height="28" rx="4" fill="#ECFDF5" stroke="#059669"/>
+    <text x="384" y="95" text-anchor="middle" fill="#065F46" font-size="9.8">切卡簧槽 → 出料</text>
+  </svg>
+  <div class="svg-caption">图 4-1 主背轴双通道并行节拍示意图（实际等待代码按本机程序核查）</div>
+</div>
+
+<!-- ==================== 自测题与答案 ==================== -->
+<div class="module-start"></div>
+<h2 class="module-title">附：10 分钟核心自测题（6 题 + 答案）</h2>
+
+<div class="quiz-item">
+  <strong>1.【检具与跳动】</strong>杠杆表测外圆跳动，表针最小 <code>+0.005</code>，最大 <code>+0.027</code>。实测圆跳动是多少？若图纸标 <code>↗ 0.02 A</code>，能除以 2 当成 <code>0.011</code> 判合格吗？
+</div>
+<div class="quiz-item">
+  <strong>2.【钻攻底孔】</strong>给 <strong>304 不锈钢</strong>加工有效牙深 10 mm 的 <code>M6×1.0</code> 盲孔：① 选哪种槽型丝锥？② 切削底孔公式算多少，304 现场如何微调？③ 改用挤压丝锥攻 <strong>6061 铝</strong>能用这个底孔吗？
+</div>
+<div class="quiz-item">
+  <strong>3.【材料防崩】</strong>为什么老前辈说车不锈钢时“精车宁可用足进给，也绝不调 <code>0.01</code> 进给、留 <code>0.03</code> 单边余量去蹭它”？
+</div>
+<div class="quiz-item">
+  <strong>4.【铝件积屑瘤】</strong>车 <strong>6061 铝</strong>表面起毛刺白点，刀尖粘铝疙瘩，问题在哪？怎么改刀片和转速？
+</div>
+<div class="quiz-item">
+  <strong>5.【切断余量】</strong>走心机副轴切断接料后，为什么宁愿多一刀也要留 <code>0.1–0.2 mm</code> 平一下端面？
+</div>
+<div class="quiz-item">
+  <strong>6.【电镀陷阱】</strong>钢件电镀硬镍（单边厚度 <code>t = 0.005 mm</code>），上面有 <code>M8×1.0-6g</code> 外螺纹和 <code>Ø10.00 (0/-0.02)</code> 外圆。镀前机加工各自应做小多少？
+</div>
+
+<h3>参考答案（做完再核对）</h3>
+<div class="ans-item"><strong>1.</strong> 圆跳动 = <code>0.027 − 0.005 = <strong>0.022 mm</strong></code>（<strong>不合格</strong>，超出 0.02）。<strong>绝对不能除以 2</strong>，圆跳动卡的是全摆幅！</div>
+<div class="ans-item"><strong>2.</strong> ① <strong>螺旋槽丝锥</strong>（盲孔向上排屑）。② 公式 <code>6 − 1 = 5.0 mm</code>；304 可查 6H 小径公差（<code>4.917–5.153</code>）后微调至 <code>Ø5.05–5.10</code> 降扭矩。③ <strong>绝不能！</strong>6061 铝挤压 M6 需约 <code>Ø5.50–5.55</code> 底孔，用 Ø5.0 必断。</div>
+<div class="ans-item"><strong>3.</strong> 304 导热差且极易<strong>加工硬化</strong>！进给/余量太小等于在表面打滑“蹭刀”，局部瞬间硬化成硬壳，下一转直接崩碎刀尖。</div>
+<div class="ans-item"><strong>4.</strong> 典型<strong>积屑瘤</strong>！应改用<strong>无涂层抛光大前角锋利铝用刀片</strong>，<strong>提高线速和转速</strong>甩开积屑瘤区，配充分冷却。</div>
+<div class="ans-item"><strong>5.</strong> 切断中心必留小料头/毛刺且端面易斜；留 <code>0.1–0.2 mm</code> 修平端面，既清毛刺又保住总长和垂直度。</div>
+<div class="ans-item"><strong>6.</strong> 单边 <code>t = 0.005 mm</code>：外圆直径提前做小 <code>2t = <strong>0.010 mm</strong></code>；60° 外螺纹中径必须做小 <code>4t = <strong>0.020 mm</strong></code>（否则通规必卡死）。</div>
+
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>精密检具测量动图 & 刀尖磨损补正演示</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-3 sm:p-5">
+  <div class="max-w-3xl mx-auto space-y-4">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-base sm:text-lg font-bold">精密检具测量动图 &amp; 刀尖磨损补正交互演示</h1>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+          8 个实操动图 · 点击播放或拖动滑块
+        </span>
+      </div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+        对应讲义《模块一 / 模块二》的 5 大检具动作、“刀尖磨短 → 磨耗补正”及“G83 深孔啄钻 / 走心机 Z1 刚性攻丝”原理演示。
+      </p>
+    </header>
+
+    <!-- Horizontal Scrollable Tabs -->
+    <nav id="tabs" class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" aria-label="演示模块切换">
+      <button data-tab="micrometer" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">1. 外径千分尺</button>
+      <button data-tab="caliper" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">2. 卡尺测内孔</button>
+      <button data-tab="thread" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">3. 螺纹通止规</button>
+      <button data-tab="height" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">4. 高度规测长</button>
+      <button data-tab="indicator" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">5. 百分表检跳动</button>
+      <button data-tab="wear" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">6. 刀尖磨损与X磨耗</button>
+      <button data-tab="peck" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">7. 深孔啄钻 G83</button>
+      <button data-tab="tap" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">8. 走心机刚性攻丝</button>
+    </nav>
+
+    <!-- Main Stage Card -->
+    <main class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+      <!-- Controls Bar -->
+      <div id="controls" class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2">
+          <button id="btn-play" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            暂停动画
+          </button>
+          <button id="btn-reset" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+            重头播放
+          </button>
+        </div>
+        <div id="extra-controls" class="flex flex-wrap items-center gap-2 text-xs"></div>
+      </div>
+
+      <!-- Stage Caption -->
+      <div id="stage-title" class="text-sm font-bold"></div>
+
+      <!-- SVG Canvas -->
+      <div class="w-full rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 sm:p-3 overflow-hidden">
+        <svg id="scene" viewBox="0 0 640 340" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <!-- Live Readout & Key Takeaway -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-semibold text-[var(--muted-foreground)]">实时状态 / 读数</div>
+          <div id="readout" class="text-sm font-mono font-bold"></div>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-semibold text-[var(--muted-foreground)]">车间口诀与避坑</div>
+          <div id="tip" class="text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const tabs = [
+      { id: 'micrometer', name: '1. 外径千分尺' },
+      { id: 'caliper', name: '2. 卡尺测内孔' },
+      { id: 'thread', name: '3. 螺纹通止规' },
+      { id: 'height', name: '4. 高度规测长' },
+      { id: 'indicator', name: '5. 百分表检跳动' },
+      { id: 'wear', name: '6. 刀尖磨损与X磨耗' },
+      { id: 'peck', name: '7. 深孔啄钻 G83' },
+      { id: 'tap', name: '8. 走心机刚性攻丝' }
+    ];
+
+    let activeTab = 'micrometer';
+    let playing = true;
+    let t = 0; // normalized cycle time in seconds
+    let lastTs = null;
+
+    // Tab-specific interactive state
+    let threadFailMode = false;
+    let wearMode = 'od'; // 'od' | 'id'
+    let wearCount = 200; // 0..300 parts
+    let wearOffsetApplied = false;
+    let peckMode = 'easy'; // 'easy' (1215 Q=3.0) | 'ss' (304 Q=1.6)
+    let tapErrorMode = false; // false = Z-1.0 concentric | true = eccentric & no pre-sync
+
+    const scene = document.getElementById('scene');
+    const readoutEl = document.getElementById('readout');
+    const tipEl = document.getElementById('tip');
+    const titleEl = document.getElementById('stage-title');
+    const extraEl = document.getElementById('extra-controls');
+    const btnPlay = document.getElementById('btn-play');
+    const btnReset = document.getElementById('btn-reset');
+
+    function setTab(id) {
+      activeTab = id;
+      t = 0;
+      playing = true;
+      btnPlay.textContent = '暂停动画';
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === id;
+        b.className = active
+          ? 'tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer'
+          : 'tab-btn px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer';
+      });
+      renderExtraControls();
+      renderScene();
+    }
+
+    function renderExtraControls() {
+      extraEl.innerHTML = '';
+      if (activeTab === 'wear') {
+        btnPlay.style.display = 'none';
+        btnReset.style.display = 'none';
+
+        const modeBtn = document.createElement('button');
+        modeBtn.className = 'px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer';
+        modeBtn.textContent = wearMode === 'od' ? '当前：外圆车削（切外皮）' : '当前：内孔镗削（扩内孔）';
+        modeBtn.onclick = () => {
+          wearMode = wearMode === 'od' ? 'id' : 'od';
+          wearOffsetApplied = false;
+          renderExtraControls();
+          renderScene();
+        };
+
+        const wrap = document.createElement('label');
+        wrap.className = 'flex items-center gap-2 font-semibold';
+        wrap.innerHTML = `<span>已车件数：<span id="wc-val" class="font-mono">${wearCount}</span> 件</span>`;
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = '0';
+        slider.max = '300';
+        slider.step = '10';
+        slider.value = String(wearCount);
+        slider.className = 'accent-[var(--primary)] w-28 sm:w-36';
+        slider.oninput = (e) => {
+          wearCount = Number(e.target.value);
+          wearOffsetApplied = false;
+          document.getElementById('wc-val').textContent = wearCount;
+          renderScene();
+        };
+        wrap.appendChild(slider);
+
+        const compBtn = document.createElement('button');
+        compBtn.className = 'px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+        const valText = wearMode === 'od' ? '-0.013' : '+0.013';
+        compBtn.textContent = wearOffsetApplied ? '已输入磨耗补偿（点击取消）' : `输入 X 磨耗 ${valText} 回中值`;
+        compBtn.onclick = () => {
+          wearOffsetApplied = !wearOffsetApplied;
+          renderExtraControls();
+          renderScene();
+        };
+
+        extraEl.appendChild(modeBtn);
+        extraEl.appendChild(wrap);
+        extraEl.appendChild(compBtn);
+      } else {
+        btnPlay.style.display = '';
+        btnReset.style.display = '';
+        if (activeTab === 'thread') {
+          const toggle = document.createElement('button');
+          toggle.className = 'px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer';
+          toggle.textContent = threadFailMode ? '当前模拟：止规拧进去（报废对比）' : '当前模拟：标准合格件（通入止停）';
+          toggle.onclick = () => {
+            threadFailMode = !threadFailMode;
+            t = 0;
+            renderExtraControls();
+            renderScene();
+          };
+          extraEl.appendChild(toggle);
+        } else if (activeTab === 'peck') {
+          const toggle = document.createElement('button');
+          toggle.className = 'px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer';
+          toggle.textContent = peckMode === 'easy' ? '当前材料：1215 / 铝（Q = 3.0 mm = 0.75D）' : '当前材料：304 不锈钢（Q = 1.6 mm = 0.4D）';
+          toggle.onclick = () => {
+            peckMode = peckMode === 'easy' ? 'ss' : 'easy';
+            t = 0;
+            renderExtraControls();
+            renderScene();
+          };
+          extraEl.appendChild(toggle);
+        } else if (activeTab === 'tap') {
+          const toggle = document.createElement('button');
+          toggle.className = 'px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer';
+          toggle.textContent = tapErrorMode ? '错误示范：X 偏心 / 起点贴端面' : '正常示范：起点 Z-1.0 (2P) + 同心 ≤0.02';
+          toggle.onclick = () => {
+            tapErrorMode = !tapErrorMode;
+            t = 0;
+            renderExtraControls();
+            renderScene();
+          };
+          extraEl.appendChild(toggle);
+        }
+      }
+    }
+
+    btnPlay.onclick = () => {
+      playing = !playing;
+      btnPlay.textContent = playing ? '暂停动画' : '继续播放';
+    };
+    btnReset.onclick = () => {
+      t = 0;
+      playing = true;
+      btnPlay.textContent = '暂停动画';
+      renderScene();
+    };
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.onclick = () => setTab(b.dataset.tab);
+    });
+
+    function svgEl(tag, attrs = {}, text = null) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      if (text !== null) el.textContent = text;
+      return el;
+    }
+
+    function renderMicrometer(time) {
+      const cycle = time % 10; // 10s loop
+      titleEl.textContent = '外径千分尺：校零 → 棘轮控力 → 90° 转测查椭圆';
+
+      // Phases: 0-2 zero check, 2-5 first measure 0 deg, 5-8 rotate 90 deg, 8-10 measure 90 deg
+      let gap = 0;
+      let phaseLabel = '';
+      let showWorkpiece = false;
+      let wpRx = 34, wpRy = 31; // slight oval exaggerated visually
+      let clickCount = 0;
+      let reading = '0.000 mm';
+      let stepNote = '';
+
+      if (cycle < 2.0) {
+        gap = 0;
+        phaseLabel = '步骤 1：擦净测砧合拢，拧棘轮 2~3 声确认 0.000 零位';
+        clickCount = cycle > 0.7 ? Math.min(3, Math.floor((cycle - 0.7) * 3) + 1) : 0;
+        reading = '0.000 mm（零位校准）';
+      } else if (cycle < 5.0) {
+        showWorkpiece = true;
+        const p = Math.min(1, (cycle - 2.0) / 1.5);
+        gap = 92 - p * 24; // closes onto 68px diameter
+        phaseLabel = '步骤 2：第 1 次测量（0° 方向），棘轮“咔咔”控力';
+        clickCount = cycle > 3.5 ? Math.min(3, Math.floor((cycle - 3.5) * 3) + 1) : 0;
+        reading = cycle > 3.5 ? '0° 方向实测：10.002 mm' : '测杆接近工件...';
+      } else if (cycle < 7.0) {
+        showWorkpiece = true;
+        const rot = (cycle - 5.0) / 2.0;
+        gap = 88;
+        // smoothly swap rx/ry to show 90° rotation
+        wpRx = 34 - 3 * Math.sin(rot * Math.PI / 2);
+        wpRy = 31 + 3 * Math.sin(rot * Math.PI / 2);
+        phaseLabel = '步骤 3：松开测杆，将工件旋转 90°（查椭圆度）';
+        reading = '工件旋转 90° 中...';
+      } else {
+        showWorkpiece = true;
+        wpRx = 31; wpRy = 34;
+        const p = Math.min(1, (cycle - 7.0) / 1.2);
+        gap = 88 - p * 26; // closes onto 62px minor axis
+        phaseLabel = '步骤 4：第 2 次测量（90° 方向），对比两次差值';
+        clickCount = cycle > 8.2 ? Math.min(3, Math.floor((cycle - 8.2) * 3) + 1) : 0;
+        reading = cycle > 8.2 ? '90° 实测：9.996 mm（椭圆差 0.006）' : '测杆贴合中...';
+      }
+
+      // Draw U-frame
+      scene.appendChild(svgEl('path', {
+        d: 'M 135 90 L 135 230 Q 135 280 215 280 Q 295 280 295 230 L 295 155 L 265 155 L 265 225 Q 265 250 215 250 Q 165 250 165 225 L 165 90 Z',
+        fill: '#475569', stroke: '#1E293B', 'stroke-width': '2'
+      }));
+      // Anvil (left)
+      scene.appendChild(svgEl('rect', { x: 165, y: 112, width: 22, height: 26, rx: 2, fill: '#CBD5E1', stroke: '#334155' }));
+      // Spindle (right moving)
+      const anvilRight = 187;
+      const spindleLeft = anvilRight + gap;
+      scene.appendChild(svgEl('rect', { x: spindleLeft, y: 114, width: 120, height: 22, fill: '#E2E8F0', stroke: '#334155' }));
+      // Barrel & thimble
+      scene.appendChild(svgEl('rect', { x: 295, y: 105, width: 115, height: 40, rx: 3, fill: '#94A3B8', stroke: '#1E293B' }));
+      scene.appendChild(svgEl('rect', { x: 375 + gap * 0.3, y: 98, width: 110, height: 54, rx: 4, fill: '#CBD5E1', stroke: '#1E293B' }));
+      // Ratchet knob
+      const rX = 485 + gap * 0.3;
+      scene.appendChild(svgEl('rect', { x: rX, y: 110, width: 32, height: 30, rx: 4, fill: '#F59E0B', stroke: '#92400E', 'stroke-width': '1.5' }));
+      if (clickCount > 0) {
+        scene.appendChild(svgEl('text', { x: rX + 16, y: 94, 'text-anchor': 'middle', fill: '#D97706', 'font-size': '13', 'font-weight': '700' }, '咔! '.repeat(clickCount)));
+      }
+
+      if (showWorkpiece) {
+        const cx = anvilRight + wpRx + (gap > wpRx * 2 ? (gap - wpRx * 2) / 2 : 0);
+        scene.appendChild(svgEl('ellipse', { cx: 220, cy: 125, rx: wpRx, ry: wpRy, fill: '#38BDF8', 'fill-opacity': '0.35', stroke: '#0284C7', 'stroke-width': '2.5' }));
+        scene.appendChild(svgEl('circle', { cx: 220, cy: 125, r: 3, fill: '#0284C7' }));
+      }
+
+      scene.appendChild(svgEl('rect', { x: 20, y: 20, width: 600, height: 36, rx: 6, fill: '#0F172A', 'fill-opacity': '0.07' }));
+      scene.appendChild(svgEl('text', { x: 320, y: 43, 'text-anchor': 'middle', fill: 'var(--foreground)', 'font-size': '14', 'font-weight': '700' }, phaseLabel));
+
+      readoutEl.textContent = reading;
+      tipEl.textContent = '测力只能拧末端棘轮（听 2~3 声咔咔），不能死拧微分筒；同一截面必须互成 90° 测两次，防只测一次漏掉椭圆变形。';
+    }
+
+    function renderCaliper(time) {
+      const cycle = time % 8;
+      titleEl.textContent = '数显卡尺测内孔：量爪进孔轻摆，找“最大读数”才是真直径';
+
+      // Workpiece bore centered at (320, 175), radius = 70 (represents Ø14.40)
+      const cx = 320, cy = 175, R = 70;
+      scene.appendChild(svgEl('rect', { x: 210, y: 80, width: 220, height: 190, rx: 8, fill: '#94A3B8', 'fill-opacity': '0.25', stroke: '#64748B', 'stroke-width': '2' }));
+      scene.appendChild(svgEl('circle', { cx, cy, r: R, fill: '#FFFFFF', stroke: '#0284C7', 'stroke-width': '2.5' }));
+      // Centerline
+      scene.appendChild(svgEl('line', { x1: cx - 85, y1: cy, x2: cx + 85, y2: cy, stroke: '#94A3B8', 'stroke-dasharray': '4,4' }));
+
+      // Swing angle / vertical offset dy from center (-42 .. +42 .. 0)
+      let dy = 0;
+      if (cycle < 4.5) {
+        dy = Math.sin(cycle * 2.1) * 42;
+      } else if (cycle < 6.5) {
+        const k = (cycle - 4.5) / 2.0;
+        dy = Math.sin(4.5 * 2.1) * 42 * (1 - k);
+      } else {
+        dy = 0;
+      }
+      const halfChord = Math.sqrt(Math.max(0, R * R - dy * dy));
+      const diaVal = (14.40 * (halfChord / R)).toFixed(2);
+      const isPeak = Math.abs(dy) < 3.5;
+
+      // Two inside jaws touching left & right of chord at y = cy + dy
+      const yJaw = cy + dy;
+      const xL = cx - halfChord;
+      const xR = cx + halfChord;
+
+      scene.appendChild(svgEl('line', { x1: xL, y1: yJaw, x2: xR, y2: yJaw, stroke: isPeak ? '#10B981' : '#F59E0B', 'stroke-width': '3' }));
+      // Jaw triangles
+      scene.appendChild(svgEl('polygon', { points: `${xL},${yJaw} ${xL+14},${yJaw-14} ${xL+14},${yJaw+14}`, fill: '#334155' }));
+      scene.appendChild(svgEl('polygon', { points: `${xR},${yJaw} ${xR-14},${yJaw-14} ${xR-14},${yJaw+14}`, fill: '#334155' }));
+
+      // Digital display box
+      scene.appendChild(svgEl('rect', { x: 245, y: 282, width: 150, height: 42, rx: 6, fill: '#0F172A', stroke: isPeak ? '#10B981' : '#475569', 'stroke-width': '2' }));
+      scene.appendChild(svgEl('text', { x: 320, y: 310, 'text-anchor': 'middle', fill: isPeak ? '#34D399' : '#FBBF24', 'font-size': '20', 'font-family': 'monospace', 'font-weight': '700' }, `${diaVal} mm`));
+
+      scene.appendChild(svgEl('text', { x: 320, y: 42, 'text-anchor': 'middle', fill: 'var(--foreground)', 'font-size': '14', 'font-weight': '700' },
+        isPeak ? '已摆正到圆心！此刻显示“最大弦长” = 真实孔径 Ø14.40' : '量爪不在圆心：弦长偏短，读数偏小（继续轻摆找最大值）'
+      ));
+
+      readoutEl.textContent = isPeak ? `锁定最大读数：${diaVal} mm（真实内径）` : `当前弦长读数：${diaVal} mm（偏小！）`;
+      tipEl.textContent = '圆孔里面任何偏离圆心的弦都比直径短！测内孔一定要让内量爪在孔里左右轻摆，取跳出来的最大数。';
+    }
+
+    function renderThread(time) {
+      const cycle = time % 7;
+      titleEl.textContent = threadFailMode
+        ? '螺纹通止规（异常对比）：中径过大 → 止规也旋进去了（报废！）'
+        : '螺纹通止规（标准合格）：通规轻旋全通，止规 ≤ 2 牙内卡止';
+
+      // Left: GO gauge, Right: NO-GO gauge
+      const drawSide = (cx, label, badgeColor, progress, maxTravel, statusText) => {
+        // Nut block
+        scene.appendChild(svgEl('rect', { x: cx - 75, y: 150, width: 150, height: 115, rx: 6, fill: '#94A3B8', 'fill-opacity': '0.3', stroke: '#64748B', 'stroke-width': '2' }));
+        // Threaded hole walls
+        scene.appendChild(svgEl('rect', { x: cx - 26, y: 150, width: 52, height: 115, fill: '#FFFFFF', stroke: '#334155', 'stroke-width': '1.5' }));
+        for (let y = 160; y < 260; y += 12) {
+          scene.appendChild(svgEl('line', { x1: cx - 26, y1: y, x2: cx - 19, y2: y + 5, stroke: '#475569', 'stroke-width': '1.5' }));
+          scene.appendChild(svgEl('line', { x1: cx + 26, y1: y, x2: cx + 19, y2: y + 5, stroke: '#475569', 'stroke-width': '1.5' }));
+        }
+        // Plug gauge moving down
+        const yTop = 55 + progress * maxTravel;
+        scene.appendChild(svgEl('rect', { x: cx - 16, y: yTop, width: 32, height: 48, rx: 3, fill: badgeColor }));
+        scene.appendChild(svgEl('rect', { x: cx - 20, y: yTop + 48, width: 40, height: 55, rx: 2, fill: '#CBD5E1', stroke: '#334155', 'stroke-width': '1.5' }));
+        scene.appendChild(svgEl('text', { x: cx, y: yTop + 29, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': '13', 'font-weight': '700' }, label));
+        scene.appendChild(svgEl('text', { x: cx, y: 295, 'text-anchor': 'middle', fill: 'var(--foreground)', 'font-size': '13', 'font-weight': '700' }, statusText));
+      };
+
+      const p = Math.min(1, cycle / 4.8);
+      drawSide(170, '通规 GO', '#10B981', p, 110, p > 0.9 ? '✓ 顺畅旋过全长（合格）' : '两指轻旋进入中...');
+
+      if (threadFailMode) {
+        drawSide(470, '止规 NO-GO', '#EF4444', p, 105, p > 0.9 ? '✗ 居然全拧进去了！（报废）' : '中径过大，止规一路直入...');
+        readoutEl.textContent = '通规通、止规也通 → 螺纹肥大超差（报废）';
+      } else {
+        const stopP = Math.min(1, cycle / 2.2);
+        const wobble = cycle > 2.2 ? Math.sin(cycle * 14) * 1.5 : 0;
+        drawSide(470, '止规 NO-GO', '#EF4444', stopP + wobble * 0.02, 24, cycle > 2.2 ? '✓ 约 1.5 牙卡止不动（合格）' : '轻旋试探中...');
+        readoutEl.textContent = cycle > 2.2 ? '通规全通 + 止规 1.5 牙卡住 → 合格' : '检测旋合中...';
+      }
+      tipEl.textContent = '吹净铁屑再检！绝不能拿钳子强拧通规硬塞，强塞一次把量规牙型啃坏，整批零件全部误判。';
+    }
+
+    function renderHeight(time) {
+      const cycle = time % 8;
+      titleEl.textContent = '高度规测总长：擦净大理石平台归零 → 轻落工件顶面读数';
+
+      // Granite surface plate
+      scene.appendChild(svgEl('rect', { x: 40, y: 270, width: 560, height: 32, rx: 4, fill: '#334155' }));
+      scene.appendChild(svgEl('text', { x: 320, y: 291, 'text-anchor': 'middle', fill: '#E2E8F0', 'font-size': '12' }, '大理石基准平台（必须擦净无铁屑！）'));
+
+      // Workpiece standing on plate (height = 130px -> represents 38.00 mm)
+      scene.appendChild(svgEl('rect', { x: 380, y: 140, width: 90, height: 130, rx: 3, fill: '#38BDF8', 'fill-opacity': '0.3', stroke: '#0284C7', 'stroke-width': '2' }));
+      scene.appendChild(svgEl('text', { x: 425, y: 210, 'text-anchor': 'middle', fill: '#0369A1', 'font-size': '13', 'font-weight': '700' }, '零件 38.00'));
+
+      // Height gauge column
+      scene.appendChild(svgEl('rect', { x: 140, y: 215, width: 95, height: 55, rx: 4, fill: '#475569' }));
+      scene.appendChild(svgEl('rect', { x: 175, y: 45, width: 22, height: 175, fill: '#CBD5E1', stroke: '#334155' }));
+
+      // Carriage y position
+      let scriberY = 270;
+      let val = '0.000 mm';
+      let note = '';
+      if (cycle < 2.2) {
+        scriberY = 270;
+        val = '0.000 mm（平台归零）';
+        note = '步骤 1：测头轻碰大理石平台表面，按 ZERO 归零';
+      } else if (cycle < 4.5) {
+        const k = (cycle - 2.2) / 2.3;
+        scriberY = 270 - k * 155; // lift above workpiece (y=115)
+        val = `${(38.0 * (270 - scriberY) / 130).toFixed(2)} mm`;
+        note = '步骤 2：摇升滑座，抬高越过工件顶面';
+      } else {
+        const k = Math.min(1, (cycle - 4.5) / 1.5);
+        scriberY = 115 + k * 25; // gently drops to y=140
+        val = k >= 0.99 ? '38.00 mm（精准读数）' : `${(38.0 * (270 - scriberY) / 130).toFixed(2)} mm`;
+        note = '步骤 3：测头平行轻落接触工件顶面，读出总长';
+      }
+
+      // Carriage + scriber arm reaching x=395
+      scene.appendChild(svgEl('rect', { x: 158, y: scriberY - 36, width: 65, height: 42, rx: 4, fill: '#0F172A' }));
+      scene.appendChild(svgEl('text', { x: 190, y: scriberY - 11, 'text-anchor': 'middle', fill: '#34D399', 'font-size': '12', 'font-family': 'monospace', 'font-weight': '700' }, val.split(' ')[0]));
+      scene.appendChild(svgEl('path', { d: `M 223 ${scriberY - 12} L 395 ${scriberY - 12} L 395 ${scriberY} L 375 ${scriberY} L 355 ${scriberY - 6} L 223 ${scriberY - 6} Z`, fill: '#64748B', stroke: '#1E293B' }));
+
+      scene.appendChild(svgEl('text', { x: 320, y: 30, 'text-anchor': 'middle', fill: 'var(--foreground)', 'font-size': '14', 'font-weight': '700' }, note));
+      readoutEl.textContent = val;
+      tipEl.textContent = '平台哪怕夹一粒 0.03 mm 的铁屑，读数就会偏错 0.03！测量前平台与工件底面必须擦拭干净，轻降测头防压翻小零件。';
+    }
+
+    function renderIndicator(time) {
+      titleEl.textContent = '杠杆百分表检圆跳动：旋转一圈，跳动 = 最大值 − 最小值（别除以 2！）';
+      const theta = (time * 1.1) % (Math.PI * 2);
+
+      // Rotating eccentric shaft at (210, 205), R=62, eccentricity + slight oval
+      const cx = 210, cy = 205, R = 62;
+      const ecc = 9;
+      const offX = Math.cos(theta) * ecc;
+      const offY = Math.sin(theta) * ecc;
+      const surfaceTopY = (cy + offY) - R + Math.cos(2 * theta) * 2.5;
+
+      // V-block / shaft center marker
+      scene.appendChild(svgEl('circle', { cx, cy, r: 4, fill: '#DC2626' }));
+      scene.appendChild(svgEl('circle', { cx: cx + offX, cy: cy + offY, r: R, fill: '#38BDF8', 'fill-opacity': '0.32', stroke: '#0284C7', 'stroke-width': '2.5' }));
+      // Rotation dot on shaft to visualize spin
+      scene.appendChild(svgEl('circle', { cx: cx + offX + Math.cos(theta) * 40, cy: cy + offY + Math.sin(theta) * 40, r: 5, fill: '#0284C7' }));
+      scene.appendChild(svgEl('text', { x: cx, y: 298, 'text-anchor': 'middle', fill: 'var(--foreground)', 'font-size': '13', 'font-weight': '700' }, '基准转动一圈（360°）'));
+
+      // Stylus lever touching surfaceTopY
+      scene.appendChild(svgEl('line', { x1: cx, y1: surfaceTopY, x2: 330, y2: 118, stroke: '#475569', 'stroke-width': '3' }));
+      scene.appendChild(svgEl('circle', { cx, cy: surfaceTopY, r: 5, fill: '#EF4444' }));
+
+      // Dial face at (430, 145)
+      const dCx = 430, dCy = 145, dR = 76;
+      scene.appendChild(svgEl('circle', { cx: dCx, cy: dCy, r: dR, fill: '#FFFFFF', stroke: '#1E293B', 'stroke-width': '4' }));
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2 - Math.PI / 2;
+        scene.appendChild(svgEl('line', {
+          x1: dCx + Math.cos(a) * (dR - 10), y1: dCy + Math.sin(a) * (dR - 10),
+          x2: dCx + Math.cos(a) * (dR - 3), y2: dCy + Math.sin(a) * (dR - 3),
+          stroke: '#64748B', 'stroke-width': i % 5 === 0 ? '2.5' : '1'
+        }));
+      }
+
+      // Mapped reading from +0.005 to +0.027 mm
+      const norm = (1 - Math.sin(theta)) / 2; // 0 .. 1
+      const val = 0.005 + norm * 0.022;
+      const needleAng = -Math.PI / 2 + (val - 0.016) * 85;
+      scene.appendChild(svgEl('line', {
+        x1: dCx, y1: dCy,
+        x2: dCx + Math.cos(needleAng) * (dR - 14), y2: dCy + Math.sin(needleAng) * (dR - 14),
+        stroke: '#DC2626', 'stroke-width': '3'
+      }));
+      scene.appendChild(svgEl('circle', { cx: dCx, cy: dCy, r: 5, fill: '#1E293B' }));
+
+      scene.appendChild(svgEl('rect', { x: 345, y: 240, width: 250, height: 66, rx: 6, fill: '#FEF2F2', stroke: '#FCA5A5' }));
+      scene.appendChild(svgEl('text', { x: 470, y: 263, 'text-anchor': 'middle', fill: '#991B1B', 'font-size': '13', 'font-weight': '700' }, 'Min: +0.005 ｜ Max: +0.027'));
+      scene.appendChild(svgEl('text', { x: 470, y: 288, 'text-anchor': 'middle', fill: '#DC2626', 'font-size': '14', 'font-weight': '700' }, '圆跳动 = 0.027 − 0.005 = 0.022'));
+
+      readoutEl.textContent = `当前指针：+${val.toFixed(3)} mm ｜ 实测圆跳动：0.022 mm`;
+      tipEl.textContent = '圆跳动就是表针总摆幅（Max − Min），绝对不能除以 2！另外测头一定要尽量垂直被测表面，减小杠杆表余弦误差。';
+    }
+
+    function renderWear(time) {
+      const wearAmount = (wearCount / 300) * 0.010; // up to 0.010 mm radial tip wear -> 0.020 mm diameter shift
+      // Let's lock the example numbers cleanly around 200 parts -> +0.013 diameter drift if uncompensated
+      const diaDrift = (wearCount / 200) * 0.013;
+      const uncompDia = wearMode === 'od' ? (12.005 + diaDrift) : (12.005 - diaDrift);
+      const compShift = wearOffsetApplied ? (wearMode === 'od' ? -0.013 : +0.013) : 0;
+      const finalDia = uncompDia + compShift;
+
+      titleEl.textContent = wearMode === 'od'
+        ? '外圆车削：刀尖磨短 → 退离中心 → 工件外圆“越做越大” → X磨耗输负值拉回'
+        : '内孔镗削：刀尖磨短 → 缩回中心 → 工件内孔“越做越小” → X磨耗输正值扩回';
+
+      // Axis centerline at y=220
+      scene.appendChild(svgEl('line', { x1: 40, y1: 220, x2: 430, y2: 220, stroke: '#94A3B8', 'stroke-dasharray': '6,4', 'stroke-width': '1.5' }));
+      scene.appendChild(svgEl('text', { x: 52, y: 238, fill: '#64748B', 'font-size': '12' }, '主轴旋转中心线'));
+
+      // Workpiece top profile near y=130
+      const baseTopY = 130;
+      const visualOffset = (finalDia - 12.005) * 900; // exaggerated pixels
+      const actualCutY = wearMode === 'od' ? (baseTopY - visualOffset) : (baseTopY + visualOffset);
+
+      if (wearMode === 'od') {
+        scene.appendChild(svgEl('rect', { x: 60, y: actualCutY, width: 280, height: 220 - actualCutY, fill: '#38BDF8', 'fill-opacity': '0.28', stroke: '#0284C7', 'stroke-width': '2' }));
+      } else {
+        // Wall above bore
+        scene.appendChild(svgEl('rect', { x: 60, y: 60, width: 280, height: actualCutY - 60, fill: '#94A3B8', 'fill-opacity': '0.35', stroke: '#475569', 'stroke-width': '2' }));
+      }
+
+      // Target nominal line (12.005)
+      scene.appendChild(svgEl('line', { x1: 60, y1: baseTopY, x2: 360, y2: baseTopY, stroke: '#10B981', 'stroke-dasharray': '4,3', 'stroke-width': '1.5' }));
+      scene.appendChild(svgEl('text', { x: 365, y: baseTopY + 4, fill: '#059669', 'font-size': '12', 'font-weight': '700' }, '中值线 12.005'));
+
+      // Tool holder & worn tip
+      const holderShiftY = wearOffsetApplied ? (wearMode === 'od' ? +11.7 : -11.7) : 0;
+      const tipWearPx = (wearCount / 200) * 11.7;
+
+      if (wearMode === 'od') {
+        const tipY = baseTopY - tipWearPx + holderShiftY;
+        scene.appendChild(svgEl('polygon', { points: `230,${tipY} 265,${tipY-48} 290,${tipY-48} 275,${tipY-10}`, fill: '#F59E0B', stroke: '#92400E', 'stroke-width': '2' }));
+        if (tipWearPx > 1) {
+          // Ghost original sharp tip
+          scene.appendChild(svgEl('polygon', { points: `230,${baseTopY + holderShiftY} 240,${baseTopY - 14 + holderShiftY} 230,${tipY}`, fill: '#EF4444', 'fill-opacity': '0.35', stroke: '#DC2626', 'stroke-dasharray': '2,2' }));
+        }
+        scene.appendChild(svgEl('text', { x: 285, y: tipY - 25, fill: '#92400E', 'font-size': '12', 'font-weight': '700' }, wearOffsetApplied ? '刀架已补偿下移 (-0.013)' : `刀尖磨短 ${((wearCount/200)*0.0065).toFixed(4)} mm`));
+      } else {
+        const tipY = baseTopY + tipWearPx + holderShiftY;
+        scene.appendChild(svgEl('polygon', { points: `230,${tipY} 265,${tipY+48} 290,${tipY+48} 275,${tipY+10}`, fill: '#F59E0B', stroke: '#92400E', 'stroke-width': '2' }));
+        scene.appendChild(svgEl('text', { x: 285, y: tipY + 35, fill: '#92400E', 'font-size': '12', 'font-weight': '700' }, wearOffsetApplied ? '刀架已补偿上移 (+0.013)' : `刀尖磨短 ${((wearCount/200)*0.0065).toFixed(4)} mm`));
+      }
+
+      // Live Size Card inside SVG
+      const ok = Math.abs(finalDia - 12.005) <= 0.005;
+      scene.appendChild(svgEl('rect', { x: 445, y: 80, width: 175, height: 140, rx: 8, fill: ok ? '#ECFDF5' : '#FEF2F2', stroke: ok ? '#10B981' : '#EF4444', 'stroke-width': '2' }));
+      scene.appendChild(svgEl('text', { x: 532, y: 110, 'text-anchor': 'middle', fill: '#334155', 'font-size': '12', 'font-weight': '700' }, wearMode === 'od' ? '当前工件外径' : '当前工件内孔'));
+      scene.appendChild(svgEl('text', { x: 532, y: 150, 'text-anchor': 'middle', fill: ok ? '#059669' : '#DC2626', 'font-size': '24', 'font-family': 'monospace', 'font-weight': '700' }, `${finalDia.toFixed(3)}`));
+      scene.appendChild(svgEl('text', { x: 532, y: 175, 'text-anchor': 'middle', fill: '#475569', 'font-size': '12' }, '目标中值：12.005 mm'));
+      scene.appendChild(svgEl('text', { x: 532, y: 202, 'text-anchor': 'middle', fill: ok ? '#065F46' : '#991B1B', 'font-size': '12', 'font-weight': '700' }, ok ? '✓ 精准处于中值安全区' : '⚠ 已偏离中值，需输磨耗'));
+
+      readoutEl.textContent = `加工 ${wearCount} 件 ｜ 实测尺寸：${finalDia.toFixed(3)} mm（目标中值 12.005）`;
+      tipEl.textContent = '不是把零件磨大了，而是刀片尖端被铁屑磨短！程序写死中值不改，只需在 OFFSET → 磨耗里输入差值（如外圆偏大 0.013 就补 -0.013），下一件就回到中值。';
+    }
+
+    function renderPeck(time) {
+      const isSS = peckMode === 'ss';
+      const qMm = isSS ? 1.6 : 3.0;
+      const totalPecks = isSS ? 5 : 4;
+      const totalDepthMm = totalPecks * qMm; // 8.0 or 12.0 mm
+      const entryX = 330;
+      const rPlaneX = 278;
+      const holeBottomX = 550;
+      const pxPerMm = (holeBottomX - entryX) / totalDepthMm;
+
+      // Cycle duration: 2.2s per peck
+      const peckDur = 2.2;
+      const totalCycle = totalPecks * peckDur;
+      const cyc = time % totalCycle;
+      const pIdx = Math.floor(cyc / peckDur);
+      const u = (cyc % peckDur) / peckDur; // 0..1 within current peck
+
+      const prevDepthMm = pIdx * qMm;
+      const targetDepthMm = (pIdx + 1) * qMm;
+      const approachDepthMm = Math.max(0, prevDepthMm - 0.5);
+
+      let tipX = rPlaneX;
+      let phaseName = '';
+      let phaseColor = '#0284C7';
+      let flushing = false;
+      let currentZ = -2.0;
+
+      if (pIdx === 0) {
+        // First peck starts from R plane directly to Q1 then retracts
+        if (u < 0.62) {
+          const p = u / 0.62;
+          currentZ = p * targetDepthMm;
+          tipX = entryX + currentZ * pxPerMm;
+          phaseName = `G01 第 1 啄切入 Q=${qMm.toFixed(1)} mm`;
+          phaseColor = '#0284C7';
+        } else {
+          const p = (u - 0.62) / 0.38;
+          currentZ = targetDepthMm * (1 - p) - 2.0 * p;
+          tipX = (entryX + targetDepthMm * pxPerMm) * (1 - p) + rPlaneX * p;
+          phaseName = 'G00 快速退回 R 面冲屑降温';
+          phaseColor = '#DC2626';
+          flushing = true;
+        }
+      } else {
+        if (u < 0.22) {
+          const p = u / 0.22;
+          const approachX = entryX + approachDepthMm * pxPerMm;
+          tipX = rPlaneX + (approachX - rPlaneX) * p;
+          currentZ = -2.0 * (1 - p) + approachDepthMm * p;
+          phaseName = 'G00 快进到距上一次孔底 0.5 mm';
+          phaseColor = '#475569';
+        } else if (u < 0.65) {
+          const p = (u - 0.22) / 0.43;
+          currentZ = approachDepthMm + (targetDepthMm - approachDepthMm) * p;
+          tipX = entryX + currentZ * pxPerMm;
+          phaseName = `G01 第 ${pIdx + 1} 啄再切入 Q=${qMm.toFixed(1)} mm`;
+          phaseColor = '#0284C7';
+        } else {
+          const p = (u - 0.65) / 0.35;
+          currentZ = targetDepthMm * (1 - p) - 2.0 * p;
+          tipX = (entryX + targetDepthMm * pxPerMm) * (1 - p) + rPlaneX * p;
+          phaseName = 'G00 退回 R 面高压油冲出切屑';
+          phaseColor = '#DC2626';
+          flushing = true;
+        }
+      }
+
+      const maxReachedMm = Math.max(prevDepthMm, currentZ);
+      const maxHolePx = entryX + maxReachedMm * pxPerMm;
+
+      titleEl.textContent = isSS
+        ? '深孔啄钻 G83（304 不锈钢）：每啄 Q=0.4D (1.6 mm)，快退冲屑·绝不在孔底停留研磨！'
+        : '深孔啄钻 G83（1215 钢/铝）：每啄 Q=0.75D (3.0 mm)，切一段退回 R 面排屑降温';
+
+      // Workpiece block
+      scene.appendChild(svgEl('rect', { x: entryX, y: 76, width: 270, height: 174, rx: 4, fill: '#E2E8F0', stroke: '#475569', 'stroke-width': '2' }));
+      scene.appendChild(svgEl('text', { x: 568, y: 98, 'text-anchor': 'end', fill: '#334155', 'font-size': '12', 'font-weight': '700' }, isSS ? '304 棒料 (Ø4 孔)' : '1215 棒料 (Ø4 孔)'));
+
+      // Drilled hole cavity
+      scene.appendChild(svgEl('rect', { x: entryX, y: 144, width: Math.max(2, maxHolePx - entryX), height: 38, fill: '#FFFFFF', stroke: '#64748B', 'stroke-width': '1.5' }));
+
+      // Peck step markers Q1..Qn along the hole
+      for (let i = 1; i <= totalPecks; i++) {
+        const mx = entryX + i * qMm * pxPerMm;
+        scene.appendChild(svgEl('line', { x1: mx, y1: 132, x2: mx, y2: 194, stroke: i <= pIdx + 1 ? '#2563EB' : '#94A3B8', 'stroke-dasharray': '3,2', 'stroke-width': '1.3' }));
+        scene.appendChild(svgEl('text', { x: mx, y: 126, 'text-anchor': 'middle', fill: '#1E40AF', 'font-size': '12', 'font-weight': '700' }, `Q${i}`));
+      }
+
+      // R plane line
+      scene.appendChild(svgEl('line', { x1: rPlaneX, y1: 72, x2: rPlaneX, y2: 245, stroke: '#059669', 'stroke-dasharray': '5,3', 'stroke-width': '1.8' }));
+      scene.appendChild(svgEl('text', { x: rPlaneX - 6, y: 88, 'text-anchor': 'end', fill: '#065F46', 'font-size': '12', 'font-weight': '700' }, 'R 起退安全面'));
+
+      // Drill body + tip at tipX (drill spans left from tipX)
+      const coneLen = 14;
+      const bodyStart = tipX - coneLen - 210;
+      scene.appendChild(svgEl('rect', { x: Math.max(12, bodyStart), y: 147, width: Math.min(210, tipX - coneLen - 12), height: 32, fill: '#64748B', stroke: '#1E293B', 'stroke-width': '1.6' }));
+      scene.appendChild(svgEl('polygon', { points: `${tipX - coneLen},147 ${tipX},163 ${tipX - coneLen},179`, fill: '#94A3B8', stroke: '#1E293B', 'stroke-width': '1.6' }));
+      // Helical flute hint lines
+      for (let fx = Math.max(30, tipX - 180); fx < tipX - 24; fx += 26) {
+        scene.appendChild(svgEl('line', { x1: fx, y1: 148, x2: fx + 14, y2: 178, stroke: '#CBD5E1', 'stroke-width': '2' }));
+      }
+      scene.appendChild(svgEl('text', { x: Math.max(85, tipX - 105), y: 168, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': '12', 'font-weight': '700' }, 'Ø4.0 mm 麻花钻'));
+
+      // Oil flushing chips visual during retract
+      if (flushing) {
+        scene.appendChild(svgEl('path', { d: `M ${tipX + 4} 152 L ${entryX - 28} 135`, stroke: '#0EA5E9', 'stroke-width': '3', 'stroke-dasharray': '6,4' }));
+        scene.appendChild(svgEl('path', { d: `M ${tipX + 4} 174 L ${entryX - 28} 191`, stroke: '#0EA5E9', 'stroke-width': '3', 'stroke-dasharray': '6,4' }));
+        scene.appendChild(svgEl('text', { x: entryX - 12, y: 118, 'text-anchor': 'end', fill: '#0284C7', 'font-size': '12', 'font-weight': '700' }, '切削油冲碎屑退排!'));
+      }
+
+      // Status & Manual Caution Banner
+      scene.appendChild(svgEl('rect', { x: 24, y: 266, width: 592, height: 58, rx: 8, fill: '#F8FAFC', stroke: '#CBD5E1' }));
+      scene.appendChild(svgEl('text', { x: 40, y: 289, fill: phaseColor, 'font-size': '13', 'font-weight': '700' }, `当前动作：${phaseName}`));
+      scene.appendChild(svgEl('text', { x: 40, y: 311, fill: '#334155', 'font-size': '12' }, `记住：0.5D~1.0D 就是孔径的 0.5~1 倍（Ø4 取 2~4 mm）；S205A/S206A 正面钻孔用 G83（G74 为端面切断）`));
+
+      readoutEl.textContent = `当前啄步：第 ${pIdx + 1}/${totalPecks} 啄 ｜ 钻尖深度：${Math.max(0, currentZ).toFixed(1)} mm ｜ Q = ${qMm.toFixed(1)} mm`;
+      tipEl.textContent = '为什么一定要退刀？铁屑塞满螺旋槽就会像拧螺丝一样把钻头别断。304 不锈钢每次只啄 0.3~0.5D，且禁止在孔底空转研磨。';
+    }
+
+    function renderTap(time) {
+      const cyc = time % 8.0; // 8s full rigid tapping cycle
+      let phaseLabel = '';
+      let phaseBadgeColor = '#0284C7';
+      let zPosMm = -1.0;
+      let spinRate = 0;
+
+      // In error mode, start too close (-0.1 mm) and add Y eccentricity (+7px)
+      const startZ = tapErrorMode ? -0.1 : -1.0;
+
+      if (cyc < 1.5) {
+        // Pre-sync window at startZ
+        zPosMm = startZ;
+        spinRate = tapErrorMode ? 0.35 : 1.0;
+        phaseLabel = tapErrorMode ? '错误：起点仅 0.1 mm，同步未稳！' : '起刀同步段：Z1 停在 Z-1.0 (2P)，M29 锁定同步';
+        phaseBadgeColor = tapErrorMode ? '#DC2626' : '#059669';
+      } else if (cyc < 4.5) {
+        const p = (cyc - 1.5) / 3.0;
+        zPosMm = startZ + p * (10.0 - startZ);
+        spinRate = 1.0;
+        phaseLabel = tapErrorMode ? 'a~b 切入：偏心+失步啃坏头牙/倒角！' : 'a~b 正转切入：主轴箱 Z1 按 F=P 等比推向固定丝锥';
+        phaseBadgeColor = tapErrorMode ? '#DC2626' : '#0284C7';
+      } else if (cyc < 5.3) {
+        zPosMm = 10.0;
+        spinRate = 0;
+        phaseLabel = 'c 到达孔底：主轴与 Z1 同步降速瞬间停转';
+        phaseBadgeColor = '#D97706';
+      } else {
+        const p = (cyc - 5.3) / 2.7;
+        zPosMm = 10.0 - p * (10.0 - startZ);
+        spinRate = -1.0;
+        phaseLabel = 'd~e 反转退回：主轴精确反转按 F=P 退回起刀点';
+        phaseBadgeColor = '#7C3AED';
+      }
+
+      titleEl.textContent = tapErrorMode
+        ? '错误示范：起点贴端面 + 丝锥 X/Y 偏心 → 必吃头牙 + 刮伤倒角！'
+        : '走心机正面刚性攻丝（§7.5.13）：丝锥不动，主轴箱带棒料旋转沿 +Z1 推过去';
+
+      // Map zPosMm (-1..10) to headstock slide right offset (0..82 px)
+      const slidePx = ((zPosMm + 1.0) / 11.0) * 82;
+      const baseStockLeft = 52 + slidePx;
+      const stockRight = baseStockLeft + 175;
+      const tapTipX = 335; // Fixed tap tip X coordinate!
+
+      // Headstock + Z1 slide indicator
+      scene.appendChild(svgEl('rect', { x: 24, y: 50, width: 225, height: 18, rx: 4, fill: '#DBEAFE', stroke: '#3B82F6' }));
+      scene.appendChild(svgEl('text', { x: 136, y: 63, 'text-anchor': 'middle', fill: '#1E40AF', 'font-size': '12', 'font-weight': '700' }, '← 左：正面主轴箱沿 Z1 进退 →'));
+
+      // Moving spindle + collet + bar stock
+      scene.appendChild(svgEl('rect', { x: baseStockLeft - 28, y: 92, width: 52, height: 136, rx: 4, fill: '#475569', stroke: '#1E293B', 'stroke-width': '2' }));
+      scene.appendChild(svgEl('text', { x: baseStockLeft - 2, y: 165, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': '12', 'font-weight': '700' }, 'Z1'));
+
+      scene.appendChild(svgEl('rect', { x: baseStockLeft + 24, y: 112, width: stockRight - (baseStockLeft + 24), height: 96, fill: '#CBD5E1', stroke: '#475569', 'stroke-width': '2' }));
+      // Rotating visual stripes on bar stock
+      const rotPhase = (time * spinRate * 40) % 24;
+      for (let sy = 118; sy < 204; sy += 24) {
+        const yy = 116 + ((sy - 116 + rotPhase + 24) % 88);
+        scene.appendChild(svgEl('line', { x1: baseStockLeft + 34, y1: yy, x2: stockRight - 72, y2: yy, stroke: '#94A3B8', 'stroke-width': '1.6' }));
+      }
+
+      // Drilled hole + C chamfer at stockRight
+      scene.appendChild(svgEl('rect', { x: stockRight - 66, y: 144, width: 66, height: 32, fill: '#FFFFFF', stroke: '#64748B', 'stroke-width': '1.5' }));
+      // Chamfer flares
+      scene.appendChild(svgEl('polygon', { points: `${stockRight - 8},144 ${stockRight},136 ${stockRight},144`, fill: '#FEF3C7', stroke: '#D97706' }));
+      scene.appendChild(svgEl('polygon', { points: `${stockRight - 8},176 ${stockRight},184 ${stockRight},176`, fill: '#FEF3C7', stroke: '#D97706' }));
+      scene.appendChild(svgEl('text', { x: stockRight - 34, y: 130, 'text-anchor': 'middle', fill: '#B45309', 'font-size': '12', 'font-weight': '700' }, 'C角>大径'));
+
+      // Fixed Tap + ER Square-Drive Holder on Right
+      const tapYOffset = tapErrorMode ? -7 : 0;
+      const tapCenterY = 160 + tapYOffset;
+
+      // Tap body & taper
+      scene.appendChild(svgEl('polygon', { points: `${tapTipX},${tapCenterY - 8} ${tapTipX + 26},${tapCenterY - 14} ${tapTipX + 26},${tapCenterY + 14} ${tapTipX},${tapCenterY + 8}`, fill: '#E2E8F0', stroke: '#1E293B', 'stroke-width': '1.6' }));
+      scene.appendChild(svgEl('rect', { x: tapTipX + 26, y: tapCenterY - 14, width: 48, height: 28, fill: '#CBD5E1', stroke: '#1E293B', 'stroke-width': '1.6' }));
+      scene.appendChild(svgEl('rect', { x: tapTipX + 74, y: tapCenterY - 10, width: 42, height: 20, fill: '#94A3B8', stroke: '#1E293B', 'stroke-width': '1.6' }));
+      // Fixed toolholder block + ER nut
+      scene.appendChild(svgEl('rect', { x: 450, y: 122, width: 32, height: 76, rx: 3, fill: '#1E293B' }));
+      scene.appendChild(svgEl('rect', { x: 482, y: 100, width: 130, height: 120, rx: 5, fill: '#64748B', stroke: '#1E293B', 'stroke-width': '2' }));
+      scene.appendChild(svgEl('text', { x: 547, y: 156, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': '13', 'font-weight': '700' }, '前刀架固定刀座'));
+      scene.appendChild(svgEl('text', { x: 547, y: 176, 'text-anchor': 'middle', fill: '#FEF3C7', 'font-size': '12', 'font-weight': '700' }, '丝锥不转不动！'));
+      scene.appendChild(svgEl('text', { x: 466, y: 88, 'text-anchor': 'middle', fill: '#0F2942', 'font-size': '12', 'font-weight': '700' }, 'ER 方驱夹头(防滑)'));
+
+      // Error mode visual warning right at chamfer/tip
+      if (tapErrorMode && zPosMm > -0.05 && zPosMm < 3.5) {
+        scene.appendChild(svgEl('circle', { cx: stockRight, cy: tapCenterY, r: 18, fill: '#EF4444', 'fill-opacity': '0.28', stroke: '#DC2626', 'stroke-width': '2' }));
+        scene.appendChild(svgEl('text', { x: stockRight + 16, y: 112, fill: '#DC2626', 'font-size': '13', 'font-weight': '700' }, '⚠ 偏心刮伤倒角 & 啃烂首牙!'));
+      }
+
+      // Live Info Panel at bottom
+      scene.appendChild(svgEl('rect', { x: 24, y: 248, width: 592, height: 76, rx: 8, fill: tapErrorMode ? '#FEF2F2' : '#F8FAFC', stroke: tapErrorMode ? '#FCA5A5' : '#CBD5E1' }));
+      scene.appendChild(svgEl('text', { x: 40, y: 273, fill: phaseBadgeColor, 'font-size': '13', 'font-weight': '700' }, phaseLabel));
+      scene.appendChild(svgEl('text', { x: 40, y: 295, fill: '#334155', 'font-size': '12' }, '对中检法：表座吸在主轴端面低速转一圈，打固定丝锥圆柱柄部，读数差必须 ≤ 0.02 mm'));
+      scene.appendChild(svgEl('text', { x: 40, y: 314, fill: '#475569', 'font-size': '12' }, '示例：G00 Z-1.0;  M29 S1000;  G84 Z10.0 F0.5;  G80;（M3×0.5 正面攻丝）'));
+
+      readoutEl.textContent = `当前 Z1 坐标：${zPosMm >= 0 ? '+' : ''}${zPosMm.toFixed(2)} mm ｜ 模式：${tapErrorMode ? '偏心+无同步距 (异常)' : 'M29+G84 标准刚性同步'}`;
+      tipEl.textContent = '不吃头牙靠“起点 ≥2P 让 M29 先同步 + 倒角大于大径”；不伤倒角靠“丝锥与主轴同心 ≤0.02 mm + 方驱夹头绝不打滑”。';
+    }
+
+    function renderScene() {
+      scene.innerHTML = '';
+      if (activeTab === 'micrometer') renderMicrometer(t);
+      else if (activeTab === 'caliper') renderCaliper(t);
+      else if (activeTab === 'thread') renderThread(t);
+      else if (activeTab === 'height') renderHeight(t);
+      else if (activeTab === 'indicator') renderIndicator(t);
+      else if (activeTab === 'wear') renderWear(t);
+      else if (activeTab === 'peck') renderPeck(t);
+      else if (activeTab === 'tap') renderTap(t);
+    }
+
+    function loop(ts) {
+      if (lastTs !== null && playing && activeTab !== 'wear') {
+        t += (ts - lastTs) / 1000;
+        renderScene();
+      }
+      lastTs = ts;
+      requestAnimationFrame(loop);
+    }
+
+    setTab('micrometer');
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
