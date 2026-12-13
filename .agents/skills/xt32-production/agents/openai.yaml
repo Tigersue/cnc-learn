@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜程序传输试运行与生产"
+  short_description: "XT32程序传输、切主程序、AUX选项、3通道引导与连续循环启停"
+  default_prompt: "请用 $xt32-production 整理XT32程序传输、选择主程序、AUX选项或连续循环核查。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

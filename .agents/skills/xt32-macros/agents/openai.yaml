@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜系统控制宏G800–G939"
+  short_description: "XT32 §6.1宏目录(x/o/p)、G800–G810、G900–G919、G920/921跨通道与G922/923收集"
+  default_prompt: "请用 $xt32-macros 查证XT32 G800–G939系统宏参数、G920/921跨通道调轴或x/o/p可用性。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

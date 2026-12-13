@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜选配附件与外围设备"
+  short_description: "XT32 9轴Z2、S12、Ø32导套、HF/滚铣/多边形、探头、高压泵与前侧收集器"
+  default_prompt: "请用 $xt32-options 查询XT32选配附件的用途、互斥约束与配置条件。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

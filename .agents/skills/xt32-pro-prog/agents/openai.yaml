@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜生产级工艺与编程"
+  short_description: "XT32五步工艺规划、系统C三通道(+A/+B/+C)编程与自动审计"
+  default_prompt: "请用 $xt32-pro-prog 为我的零件编制Tornos Swiss XT32全流程工艺与3通道NC程序。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜G系统C与3通道程序结构"
+  short_description: "XT32 G代码系统C、3通道程序框架、G90/G91、G94/G95与G41/G42"
+  default_prompt: "请用 $xt32-prog 解释XT32的G代码系统C指令、3通道程序结构或逐行程序含义。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

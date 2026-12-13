@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜T-MI标刀对刀与补正"
+  short_description: "XT32 T-MI支架与刀具声明、X/Y测量、MEASURE及WEAR补正"
+  default_prompt: "请用 $xt32-offsets 讲解XT32的T-MI标刀、MEASURE快速对刀或WEAR磨损补正。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

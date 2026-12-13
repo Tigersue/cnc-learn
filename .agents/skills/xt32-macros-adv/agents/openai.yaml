@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜复合加工宏G954–G990"
+  short_description: "XT32高级宏：外旋转/旋风/多边形/TWISTER/ACB/螺旋铣/G978多穿线/追溯"
+  default_prompt: "请用 $xt32-macros-adv 查阅XT32 G954–G990高级复合加工宏的语法与约束。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true
