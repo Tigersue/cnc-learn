@@ -1,0 +1,8 @@
+# Local OS metadata
+.DS_Store
+._*
+
+# Source manuals (do not upload)
+*操作说明*.pdf
+*技术说明*.pdf
+*编程说明*.pdf
