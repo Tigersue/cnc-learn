@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯GT26｜选配附件与外围设备"
+  short_description: "GT26 B II轴、旋风螺纹/多边形/HF主轴、探头、高压泵、拔出器与灭火"
+  default_prompt: "请用 $gt26-options 查询GT26特定选配附件的用途、限制与配置条件。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0F4C81"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

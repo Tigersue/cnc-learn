@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯GT26｜复合加工宏G954–G990"
+  short_description: "GT26高级加工宏：外旋转、旋风、多边形/椭圆/螺旋铣削、ACB、雕刻"
+  default_prompt: "请用 $gt26-macros-adv 查阅GT26 G954–G990高级复合加工宏的语法与约束。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0F4C81"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

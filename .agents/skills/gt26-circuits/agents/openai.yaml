@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯GT26｜气液回路与电气配线"
+  short_description: "GT26气动、切削液高低压、集中润滑、冷却及QS0/急停配线图"
+  default_prompt: "请用 $gt26-circuits 解释GT26的气动、润滑、冷却液回路或QS0/急停配线图。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0F4C81"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯GT26｜加工循环与编程范例"
+  short_description: "GT26 G20/G24车削、G21/G33/G78螺纹、G83/G87/G84/G88钻攻与双通道全例"
+  default_prompt: "请用 $gt26-machining 查看GT26固定循环（G20/G21/G78/G83/G84/G87/G88）或双通道完整范例。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0F4C81"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true
