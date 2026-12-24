@@ -27,7 +27,7 @@ description: "Tornos Swiss XT32（8/9轴、3通道、G代码系统C）全流程�
 | 技能 | 定位 | 分工与调用方式 |
 |---|---|---|
 | **`xt32-pro-prog`**（本技能） | 全流程生产工艺总控：审图 → 五步工艺 → 装夹与余量 → `+A/+B/+C` 3 通道 NC 生成 → 自动审计与首件闭环。 | 整件工艺规划、3 通道生产程序编写与发布前审计留在当前技能。 |
-| 16 个 `xt32-*` 原厂原子模块（`manual`、`safety`、`specs`、`operation`、`workholding`、`tooling`、`offsets`、`production`、`maintenance`、`options`、`circuits`、`prog`、`sync`、`macros`、`macros-adv`、`machining`） | 覆盖三册手册全部 594 页，自带原文文字层、`index.md`、`manual-excerpt.pdf` 与 `manual.py`。 | **不复制整本手册**；遇到边界 G/M 码、宏参数、刀位表或电路立即查询：<br>`python3 /Users/wanghu/.agents/skills/<module>/scripts/manual.py search "<关键词>"`<br>`python3 /Users/wanghu/.agents/skills/<module>/scripts/manual.py show <doc:page>` |
+| 16 个 `xt32-*` 原厂原子模块（`manual`、`safety`、`specs`、`operation`、`workholding`、`tooling`、`offsets`、`production`、`maintenance`、`options`、`circuits`、`prog`、`sync`、`macros`、`macros-adv`、`machining`） | 覆盖三册手册全部 594 页，自带原文文字层、`index.md`、`manual-excerpt.pdf` 与 `manual.py`。 | **不复制整本手册**；遇到边界 G/M 码、宏参数、刀位表或电路立即查询：<br>`python3 .agents/skills/<module>/scripts/manual.py search "<关键词>"`<br>`python3 .agents/skills/<module>/scripts/manual.py show <doc:page>` |
 | `cnc-coach` | 师徒式单步答疑、概念教学与工艺引导。 | 用户仅要求讲解单个概念或逐段辅导、不需完整生产程序与审计时转交。 |
 | `cnc-explainer` | 单个工序/刀路/极坐标/圆柱插补的交互式 HTML/SVG 图解（`<= 420px`）。 | 用户要求“讲解”某单一刀路或循环原理并配动图时转交。 |
 | `esprit-parallels-com` | 3D CAD（`build123d`）与 ESPRIT 2019 CAM/COM 仿真。 | 需要 `.step`/`.esp` 建模或 ESPRIT 刀路仿真时转交。 |
@@ -85,7 +85,7 @@ description: "Tornos Swiss XT32（8/9轴、3通道、G代码系统C）全流程�
 在交付任何 NC 程序前，**必须**运行纯标准库审计脚本确认 **0 个 ERROR**：
 
 ```bash
-python3 /Users/wanghu/.agents/skills/xt32-pro-prog/scripts/audit_xt32_program.py audit --program <program_file>
+python3 .agents/skills/xt32-pro-prog/scripts/audit_xt32_program.py audit --program <program_file>
 ```
 
 同时使用同脚本的 `calc` 子命令（`mid`、`rpm`、`drill`、`thread`）完成全部中值、转速/进给、钻尖补偿、攻丝底孔与电镀预补偿计算，绝不心算。

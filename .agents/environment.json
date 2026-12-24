@@ -1,0 +1,3 @@
+{
+  "install": "python3 -m py_compile .agents/skills/*/scripts/*.py && echo skills-ok"
+}

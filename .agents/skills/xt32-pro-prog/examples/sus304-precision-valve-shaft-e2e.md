@@ -429,8 +429,8 @@ M2
 ## 3. 自动审计与验证命令
 
 ```bash
-python3 /Users/wanghu/.agents/skills/xt32-pro-prog/scripts/audit_xt32_program.py \
-  audit --program /Users/wanghu/.agents/skills/xt32-pro-prog/examples/sus304-precision-valve-shaft-e2e.md
+python3 .agents/skills/xt32-pro-prog/scripts/audit_xt32_program.py \
+  audit --program .agents/skills/xt32-pro-prog/examples/sus304-precision-valve-shaft-e2e.md
 ```
 
 预期输出：`STATUS: PASS (errors=0, warnings=0)`，三通道等待掩码 `M9000–M9009`（`P123` / `P12`）与 `M9200–M9207`（`P12` / `P123` / `P13` / `P23`）100% 精确对齐，无任何系统 A、GT26 混用或循环未取消错误。
