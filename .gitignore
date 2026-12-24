@@ -11,3 +11,4 @@ __pycache__/
 *技术说明*.pdf
 *编程说明*.pdf
 .agents/skills/*/assets/manual-excerpt.pdf
+.manuals/
