@@ -383,8 +383,8 @@ M2
 ## 3. 自动审计与验证命令
 
 ```bash
-python3 /Users/wanghu/.agents/skills/gt26-pro-prog/scripts/audit_gt26_program.py \
-  audit --program /Users/wanghu/.agents/skills/gt26-pro-prog/examples/sus304-precision-shaft-e2e.md
+python3 .agents/skills/gt26-pro-prog/scripts/audit_gt26_program.py \
+  audit --program .agents/skills/gt26-pro-prog/examples/sus304-precision-shaft-e2e.md
 ```
 
 预期输出：`STATUS: PASS (errors=0, warnings=0)`，全部 12 对等待码 `['M9000'..'M9005', 'M9200'..'M9206']` 100% 对齐，无任何系统 A 误用或循环未取消错误。
