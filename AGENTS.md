@@ -14,13 +14,10 @@
 
 ## 云端 / 手机 Remote Agents 模式规则
 
-- **无原始手册 PDF**：原厂手册 PDF 和各技能下的 `assets/manual-excerpt.pdf` 不在 Git 仓库中（公开仓库，受版权保护且被 `.gitignore` 排除）。
-- **查手册方式**：使用标准库脚本检索或读取文字层原文：
-  - `python3 .agents/skills/<skill>/scripts/manual.py search "<关键词>" --limit 8`
-  - `python3 .agents/skills/<skill>/scripts/manual.py show <doc:page>`
-  - 或直接阅读 `.agents/skills/<skill>/references/manual-text.md` 与 `references/index.md`
-- **禁止在云端用 `render`**：`manual.py render` 依赖本地 `manual-excerpt.pdf` 与渲染库，云端不可用。涉及**图、表、正负号、通道并列排版或界面截图**的结论，必须明确注明：**“未核图，请回电脑端用 `render` 核对。”**
-- **严禁提交 PDF**：严禁向仓库提交任何原厂手册 PDF、`manual-excerpt.pdf` 或从手册导出的原页图片/PDF。
+- **手册节选 PDF 存放位置**：原厂手册节选 PDF（`manual-excerpt.pdf`）放在私有仓库 `Tigersue/cnc-manuals-private`，不在本公开仓库中。会话开始时若 `.agents/skills/<skill>/assets/manual-excerpt.pdf` 不存在，先运行 `bash tools/sync-manuals.sh` 自动查找并软链接。
+- **有 PDF 时必须核图**：当 `assets/manual-excerpt.pdf` 存在时，涉及**图、表、正负号、通道并列排版或界面截图**的结论，一律用 `python3 .agents/skills/<skill>/scripts/manual.py render <doc:page> --out /tmp/<name>.png` 核图。
+- **同步失败时的降级方式**：若私有仓库未关联或无权限导致 `manual-excerpt.pdf` 不存在，则退回使用 `python3 .agents/skills/<skill>/scripts/manual.py search|show` 或阅读 `references/manual-text.md` 与 `references/index.md`，并在回答中明确注明：**“未核图，请回电脑端用 `render` 核对。”**
+- **严禁提交 PDF 或 `.manuals/`**：严禁向本公开仓库提交任何原厂手册 PDF、`manual-excerpt.pdf`、从手册导出的原页图片/PDF，或临时克隆目录 `.manuals/`。
 
 ## Git 协作规范
 
