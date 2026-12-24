@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+    </marker>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Solid light background -->
+  <rect width="1360" height="860" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <rect width="1360" height="72" fill="#0F172A"/>
+  <text x="34" y="38" fill="#FFFFFF" font-size="22" font-weight="700" dominant-baseline="central">Tornos XT32 · 3 通道刀位布局与现场冷却 M 码参考（脱敏重绘）</text>
+  <rect x="1142" y="20" width="186" height="32" rx="16" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+  <text x="1235" y="36" fill="#CBD5E1" font-size="13" font-weight="600" text-anchor="middle" dominant-baseline="central">三通道 · 脱敏矢量图</text>
+
+  <!-- Top notice pill -->
+  <rect x="28" y="84" width="1304" height="34" rx="17" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="680" y="101" fill="#92400E" font-size="12.5" font-weight="700" text-anchor="middle" dominant-baseline="central">M616：现场备注“没看出哪喷”（待实机确认）　｜　注意：本机现场实测为 M610–M624（2024/25 版原厂手册标准高压阀为 M531 / M532）</text>
+
+  <!-- ==================== Column 1: Channel 1 Left Gang (+X1) ==================== -->
+  <rect x="28" y="132" width="388" height="650" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="28" y="132" width="388" height="650" rx="12" fill="url(#grid)" opacity="0.45"/>
+  <rect x="28" y="132" width="388" height="40" rx="12" fill="#1E293B"/>
+  <rect x="28" y="154" width="388" height="18" fill="#1E293B"/>
+  <text x="48" y="152" fill="#FFFFFF" font-size="14.5" font-weight="700" dominant-baseline="central">1 通道左刀台（+X1）</text>
+
+  <!-- Upper-left spindle/guide bushing icon -->
+  <rect x="52" y="190" width="96" height="46" rx="10" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>
+  <text x="100" y="213" fill="#0F172A" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">主轴 / 导套</text>
+
+  <!-- Far-left manifold boxes M610 & M612 -->
+  <rect x="46" y="294" width="104" height="106" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="98" y="336" fill="#92400E" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M610</text>
+  <text x="98" y="360" fill="#92400E" font-size="11" text-anchor="middle" dominant-baseline="central">上部车刀槽</text>
+  <text x="98" y="376" fill="#92400E" font-size="10.5" text-anchor="middle" dominant-baseline="central">T160–T163</text>
+
+  <rect x="46" y="514" width="104" height="72" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="98" y="541" fill="#92400E" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M612</text>
+  <text x="98" y="564" fill="#92400E" font-size="11" text-anchor="middle" dominant-baseline="central">下部区域</text>
+
+  <!-- Upper 5 turning slots T164-T160 -->
+  <rect x="206" y="246" width="184" height="226" rx="8" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6"/>
+  <text x="298" y="266" fill="#1E293B" font-size="11.5" font-weight="700" text-anchor="middle">上部 5 槽（固定车刀）</text>
+  <g fill="#334155" stroke="#1E293B" stroke-width="1">
+    <rect x="220" y="278" width="156" height="32" rx="4"/>
+    <rect x="220" y="316" width="156" height="32" rx="4"/>
+    <rect x="220" y="354" width="156" height="32" rx="4"/>
+    <rect x="220" y="392" width="156" height="32" rx="4"/>
+    <rect x="220" y="430" width="156" height="32" rx="4"/>
+  </g>
+  <g fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="298" y="294">T164</text>
+    <text x="298" y="332">T163</text>
+    <text x="298" y="370">T162</text>
+    <text x="298" y="408">T161</text>
+    <text x="298" y="446">T160</text>
+  </g>
+
+  <!-- M610 3 arrows pointing to T163-T160 region -->
+  <g stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)">
+    <line x1="150" y1="322" x2="216" y2="332"/>
+    <line x1="150" y1="348" x2="216" y2="370"/>
+    <line x1="150" y1="376" x2="216" y2="416"/>
+  </g>
+
+  <!-- Lower 3 live/cross positions T130, T120, T110 -->
+  <rect x="206" y="492" width="184" height="162" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="298" y="512" fill="#1E3A8A" font-size="11.5" font-weight="700" text-anchor="middle">下部 3 位（侧动力/交叉位）</text>
+  <g fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5">
+    <rect x="222" y="524" width="144" height="34" rx="5"/>
+    <rect x="222" y="566" width="144" height="34" rx="5"/>
+    <rect x="222" y="608" width="144" height="34" rx="5"/>
+  </g>
+  <g fill="#1E3A8A" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="294" y="541">T130</text>
+    <text x="294" y="583">T120</text>
+    <text x="294" y="625">T110</text>
+  </g>
+  <g stroke="#2563EB" stroke-width="3" stroke-linecap="round">
+    <line x1="366" y1="541" x2="386" y2="541"/>
+    <line x1="366" y1="583" x2="386" y2="583"/>
+    <line x1="366" y1="625" x2="386" y2="625"/>
+  </g>
+
+  <!-- M612 arrow pointing to T110-T130 / below T160 area -->
+  <path d="M 150 550 C 178 550, 178 482, 206 468" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <path d="M 150 562 L 216 576" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-amber)"/>
+
+  <!-- Axis tag -->
+  <rect x="206" y="672" width="184" height="32" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+  <text x="298" y="688" fill="#5B21B6" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">刀台方向：+X1</text>
+
+  <!-- Summary note -->
+  <text x="46" y="742" fill="#475569" font-size="11.2">• M610：指向 T160–T163 区域（3 支箭头）</text>
+  <text x="46" y="762" fill="#475569" font-size="11.2">• M612：指向 T110–T130 / T160 下方</text>
+
+  <!-- ==================== Column 2: Channel 2 Center Gang (+Y2, -Z2+, -X2+) ==================== -->
+  <rect x="434" y="132" width="466" height="650" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="434" y="132" width="466" height="650" rx="12" fill="url(#grid)" opacity="0.45"/>
+  <rect x="434" y="132" width="466" height="40" rx="12" fill="#1E293B"/>
+  <rect x="434" y="154" width="466" height="18" fill="#1E293B"/>
+  <text x="454" y="152" fill="#FFFFFF" font-size="14.5" font-weight="700" dominant-baseline="central">2 通道中刀台（+Y2 / -Z2+ / -X2+）</text>
+
+  <!-- Top station T290 -->
+  <rect x="556" y="192" width="214" height="64" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="663" y="211" fill="#1E3A8A" font-size="11.5" font-weight="700" text-anchor="middle">顶部刀位</text>
+  <rect x="606" y="220" width="114" height="28" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="663" y="234" fill="#1E3A8A" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">T290</text>
+
+  <!-- Mid-upper 2x3 shelf (T272/271/270 back; T275/274/273 front) -->
+  <rect x="546" y="274" width="234" height="114" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="663" y="294" fill="#115E59" font-size="11.5" font-weight="700" text-anchor="middle">中上双排（左 → 右）</text>
+  <text x="580" y="317" fill="#0F766E" font-size="10.5" font-weight="600" text-anchor="middle">后排</text>
+  <g fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3">
+    <rect x="602" y="304" width="52" height="26" rx="4"/>
+    <rect x="660" y="304" width="52" height="26" rx="4"/>
+    <rect x="718" y="304" width="52" height="26" rx="4"/>
+  </g>
+  <g fill="#115E59" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="628" y="317">T272</text><text x="686" y="317">T271</text><text x="744" y="317">T270</text>
+  </g>
+  <text x="580" y="357" fill="#0F766E" font-size="10.5" font-weight="600" text-anchor="middle">前排</text>
+  <g fill="#FFFFFF" stroke="#0D9488" stroke-width="1.3">
+    <rect x="602" y="344" width="52" height="26" rx="4"/>
+    <rect x="660" y="344" width="52" height="26" rx="4"/>
+    <rect x="718" y="344" width="52" height="26" rx="4"/>
+  </g>
+  <g fill="#115E59" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="628" y="357">T275</text><text x="686" y="357">T274</text><text x="744" y="357">T273</text>
+  </g>
+
+  <!-- Guide bushing on left + M614 -->
+  <rect x="448" y="388" width="84" height="54" rx="10" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+  <text x="490" y="410" fill="#0F172A" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="central">主轴</text>
+  <text x="490" y="426" fill="#475569" font-size="10.5" text-anchor="middle" dominant-baseline="central">导套端面</text>
+  <rect x="448" y="318" width="84" height="40" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="490" y="338" fill="#92400E" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">M614</text>
+  <line x1="490" y1="358" x2="490" y2="384" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- Center front-face multi-hole block -->
+  <rect x="546" y="406" width="234" height="202" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="663" y="424" fill="#115E59" font-size="11.5" font-weight="700" text-anchor="middle">中部正面多孔块</text>
+
+  <!-- Left edge T253 / T251 -->
+  <rect x="556" y="442" width="48" height="44" rx="5" fill="#99F6E4" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="580" y="464" fill="#115E59" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="central">T253</text>
+  <rect x="556" y="504" width="48" height="44" rx="5" fill="#99F6E4" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="580" y="526" fill="#115E59" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="central">T251</text>
+
+  <!-- Front left col: T258? / T256? (dashed pending) -->
+  <circle cx="646" cy="480" r="22" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="646" y="480" fill="#92400E" font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central">T258?</text>
+  <circle cx="646" cy="536" r="22" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="646" y="536" fill="#92400E" font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central">T256?</text>
+
+  <!-- Front right col: T259, T257, T255? -->
+  <circle cx="728" cy="460" r="21" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="728" y="460" fill="#115E59" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="central">T259</text>
+  <circle cx="728" cy="509" r="21" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.8"/>
+  <text x="728" y="509" fill="#115E59" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="central">T257</text>
+  <circle cx="728" cy="558" r="21" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="728" y="558" fill="#92400E" font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central">T255?</text>
+
+  <text x="663" y="596" fill="#92400E" font-size="10.2" text-anchor="middle">左列 / 右下污渍较重，虚线孔号待核</text>
+
+  <!-- Lower 2 slots T231 / T230 -->
+  <rect x="556" y="618" width="214" height="86" rx="8" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.6"/>
+  <text x="663" y="635" fill="#1E293B" font-size="11" font-weight="700" text-anchor="middle">底部 2 槽</text>
+  <rect x="580" y="644" width="166" height="24" rx="4" fill="#334155"/>
+  <rect x="580" y="673" width="166" height="24" rx="4" fill="#334155"/>
+  <text x="663" y="656" fill="#FFFFFF" font-size="12.5" font-weight="700" text-anchor="middle" dominant-baseline="central">T231</text>
+  <text x="663" y="685" fill="#FFFFFF" font-size="12.5" font-weight="700" text-anchor="middle" dominant-baseline="central">T230</text>
+
+  <!-- Hub box M618 (points to T257/T259) -->
+  <rect x="802" y="454" width="82" height="58" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="843" y="476" fill="#92400E" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">M618</text>
+  <text x="843" y="497" fill="#92400E" font-size="10.2" text-anchor="middle" dominant-baseline="central">多孔块</text>
+  <path d="M 802 476 L 754 468" fill="none" stroke="#D97706" stroke-width="1.9" marker-end="url(#arr-amber)"/>
+  <path d="M 802 492 L 754 514" fill="none" stroke="#D97706" stroke-width="1.9" marker-end="url(#arr-amber)"/>
+
+  <!-- Hub note for M624 routed across to T410 -->
+  <rect x="802" y="556" width="82" height="44" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="843" y="578" fill="#92400E" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central">M624</text>
+
+  <!-- Axis info box -->
+  <text x="454" y="742" fill="#475569" font-size="11.2">• M614：指向主轴 / 导套端面</text>
+  <text x="454" y="762" fill="#475569" font-size="11.2">• M618：指向正面多孔块（T257 / T259 区域）</text>
+
+  <!-- ==================== Column 3: Channel 3 / Back-working ==================== -->
+  <rect x="918" y="132" width="414" height="650" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="918" y="132" width="414" height="650" rx="12" fill="url(#grid)" opacity="0.45"/>
+  <rect x="918" y="132" width="414" height="40" rx="12" fill="#1E293B"/>
+  <rect x="918" y="154" width="414" height="18" fill="#1E293B"/>
+  <text x="938" y="152" fill="#FFFFFF" font-size="14.5" font-weight="700" dominant-baseline="central">3 通道 / 背加工区（Y4 / -Z4+）</text>
+
+  <!-- Top vertical bracket T550? / T551 -->
+  <rect x="1018" y="190" width="166" height="64" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8"/>
+  <text x="1101" y="206" fill="#312E81" font-size="11" font-weight="700" text-anchor="middle">上方立座</text>
+  <rect x="1032" y="216" width="62" height="28" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="1063" y="230" fill="#92400E" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="central">T550?</text>
+  <rect x="1108" y="216" width="62" height="28" rx="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="1139" y="230" fill="#312E81" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">T551</text>
+
+  <!-- Front 4-tier block: left T440-T410, right T490-T460? -->
+  <rect x="954" y="278" width="212" height="216" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="1060" y="298" fill="#312E81" font-size="12" font-weight="700" text-anchor="middle">前排 4 层（背加工）</text>
+  <text x="1010" y="314" fill="#4338CA" font-size="10.2" text-anchor="middle">左侧面</text>
+  <text x="1110" y="314" fill="#4338CA" font-size="10.2" text-anchor="middle">右侧面</text>
+  <!-- 4 tiers -->
+  <g fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.4">
+    <rect x="968" y="324" width="84" height="34" rx="5"/><rect x="1068" y="324" width="84" height="34" rx="5"/>
+    <rect x="968" y="366" width="84" height="34" rx="5"/><rect x="1068" y="366" width="84" height="34" rx="5"/>
+    <rect x="968" y="408" width="84" height="34" rx="5"/><rect x="1068" y="408" width="84" height="34" rx="5"/>
+    <rect x="968" y="450" width="84" height="34" rx="5"/>
+  </g>
+  <rect x="1068" y="450" width="84" height="34" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <g fill="#312E81" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="1010" y="341">T440</text><text x="1110" y="341">T490</text>
+    <text x="1010" y="383">T430</text><text x="1110" y="383">T480</text>
+    <text x="1010" y="425">T420</text><text x="1110" y="425">T470</text>
+    <text x="1010" y="467">T410</text><text x="1110" y="467" fill="#92400E">T460?</text>
+  </g>
+
+  <!-- Rear 4-tier block: T540-T510 -->
+  <rect x="1188" y="278" width="126" height="216" rx="8" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="1251" y="298" fill="#312E81" font-size="12" font-weight="700" text-anchor="middle">后排 4 层</text>
+  <g fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.4">
+    <rect x="1202" y="324" width="98" height="34" rx="5"/>
+    <rect x="1202" y="366" width="98" height="34" rx="5"/>
+    <rect x="1202" y="408" width="98" height="34" rx="5"/>
+    <rect x="1202" y="450" width="98" height="34" rx="5"/>
+  </g>
+  <g fill="#312E81" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <text x="1251" y="341">T540</text>
+    <text x="1251" y="383">T530</text>
+    <text x="1251" y="425">T520</text>
+    <text x="1251" y="467">T510</text>
+  </g>
+
+  <!-- Cross-column routed arrow M624 -> T410 -->
+  <path d="M 884 578 C 912 578, 916 467, 964 467" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- Sub-spindle T500 -->
+  <rect x="1084" y="534" width="184" height="78" rx="12" fill="#E2E8F0" stroke="#475569" stroke-width="2.2"/>
+  <text x="1176" y="559" fill="#0F172A" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="central">T500</text>
+  <text x="1176" y="582" fill="#475569" font-size="11.5" font-weight="600" text-anchor="middle" dominant-baseline="central">副主轴（-Z4+ / Y4）</text>
+
+  <!-- Ejection chute T400 -->
+  <rect x="1008" y="624" width="152" height="36" rx="18" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="1084" y="642" fill="#334155" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">T400 排出位</text>
+
+  <!-- M622 callout beneath T500 -->
+  <rect x="1182" y="646" width="110" height="44" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="1237" y="662" fill="#92400E" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">M622</text>
+  <text x="1237" y="680" fill="#92400E" font-size="10.2" text-anchor="middle" dominant-baseline="central">T500 下方标注</text>
+  <line x1="1220" y1="646" x2="1202" y2="616" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- Summary note -->
+  <text x="938" y="742" fill="#475569" font-size="11.2">• M624：长线指向背加工前排刀座 T410</text>
+  <text x="938" y="762" fill="#475569" font-size="11.2">• 虚线号（T460? / T550?）按现场位置推断，待核</text>
+
+  <!-- Footer Legend -->
+  <rect x="0" y="798" width="1360" height="62" fill="#F1F5F9"/>
+  <line x1="0" y1="798" x2="1360" y2="798" stroke="#CBD5E1" stroke-width="1.2"/>
+  <g font-size="11.5" fill="#334155" dominant-baseline="central">
+    <rect x="28" y="810" width="14" height="14" rx="3" fill="#334155"/><text x="48" y="817">固定槽/排刀</text>
+    <rect x="132" y="810" width="14" height="14" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/><text x="152" y="817">动力/顶部刀位</text>
+    <rect x="248" y="810" width="14" height="14" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.2"/><text x="268" y="817">双排/多孔块</text>
+    <rect x="356" y="810" width="14" height="14" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.2"/><text x="376" y="817">背加工刀台</text>
+    <rect x="454" y="810" width="14" height="14" rx="3" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/><text x="474" y="817">主/副轴与导套</text>
+    <rect x="576" y="810" width="14" height="14" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/><text x="596" y="817">现场 M610–M624 阀</text>
+    <rect x="734" y="810" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" stroke-dasharray="3,2"/><text x="754" y="817">虚线标注（?）：原图模糊待核</text>
+  </g>
+  <text x="28" y="842" fill="#64748B" font-size="11.5" dominant-baseline="central">注：据现场标注脱敏重绘，不同机台配置与阀路接线可能存在差异，上机前以本机刀具表与实测出油口为准。</text>
+</svg>
