@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯GT26｜G系统C与程序结构"
+  short_description: "GT26 G代码系统C、+A/+B程序结构、G90/G91、G94/G95与G41/G42"
+  default_prompt: "请用 $gt26-prog 解释GT26的G代码系统C指令、程序结构或逐行程序含义。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0F4C81"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

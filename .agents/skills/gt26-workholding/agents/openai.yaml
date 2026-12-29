@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯GT26｜夹头导套与棒料推出"
+  short_description: "GT26主副夹头与动力导套拆调、无导套转换、棒料及推出器"
+  default_prompt: "请用 $gt26-workholding 指导GT26主副夹头、导套或棒料推出器的检查与调整。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0F4C81"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

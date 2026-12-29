@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜安全急停与联锁"
+  short_description: "XT32开停机、EX1000急停恢复、DCS安全测试与双门联锁"
+  default_prompt: "请用 $xt32-safety 排查XT32的安全测试、门联锁或急停恢复步骤。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

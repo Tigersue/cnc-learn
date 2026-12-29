@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜夹头导套与工件收集"
+  short_description: "XT32主副夹头与旋转导套拆调、无导套、推出器与前/后工件收集器"
+  default_prompt: "请用 $xt32-workholding 指导XT32夹头、旋转导套、推出器或前侧工件收集装置的检查与调整。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯GT26｜M代码与双通道同步"
+  short_description: "GT26 M代码表、主副轴Mx03/15、M9000等待码、复合/同步与高压阀"
+  default_prompt: "请用 $gt26-sync 解读或审查GT26双通道程序中的M代码与同步/等待逻辑。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0F4C81"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

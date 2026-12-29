@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜M代码与3通道同步"
+  short_description: "XT32 3通道M代码表、M9000 P123等待、M330–M363同步及M531/532/811"
+  default_prompt: "请用 $xt32-sync 解读或审查XT32 3通道程序中的M代码与同步/等待逻辑。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

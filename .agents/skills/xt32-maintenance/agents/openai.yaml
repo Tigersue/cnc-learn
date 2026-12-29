@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜三油一气冷却与点检"
+  short_description: "XT32三套油液防混加(VG68/15/2)、喷射调节、6bar气源与排屑排烟"
+  default_prompt: "请用 $xt32-maintenance 核查XT32三套油液规格、冷却液喷射调节或排屑点检。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

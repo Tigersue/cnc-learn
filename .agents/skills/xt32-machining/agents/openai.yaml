@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜加工循环与编程范例"
+  short_description: "XT32 G21/G33/G78螺纹、G83/G87/G84/G88钻攻、G07.1与§7.6全例"
+  default_prompt: "请用 $xt32-machining 查看XT32固定循环（G21/G78/G83/G84/G87/G88）或完整零件编程范例。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

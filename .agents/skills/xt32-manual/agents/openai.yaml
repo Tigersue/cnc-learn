@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜手册总导航"
+  short_description: "按任务定位XT32三册手册模块、双页码索引与7天跟学路线"
+  default_prompt: "请用 $xt32-manual 帮我定位XT32手册模块与对应原PDF页码。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

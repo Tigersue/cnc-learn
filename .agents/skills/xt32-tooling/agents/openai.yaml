@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜装刀刀座与皮带轮"
+  short_description: "XT32 S11/S12/S21皮带轮、PF/PA定位禁区、刀座装夹与护盖"
+  default_prompt: "请用 $xt32-tooling 查核XT32的PF/PA刀位表、S11/S12互斥、皮带轮或护盖要求。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

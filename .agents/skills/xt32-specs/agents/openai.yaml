@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜规格运动学与能力"
+  short_description: "XT32 8/9轴运动学、Ø38/32mm能力、S1/S4及S11–S51规格与工具"
+  default_prompt: "请用 $xt32-specs 查询XT32的8/9轴运动学、加工能力或转速扭矩限制。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+interface:
+  display_name: "托纳斯XT32｜面板T-MI与基本操作"
+  short_description: "31i-B Plus面板按键、指示灯四态、手轮四档、回零与T-MI导航"
+  default_prompt: "请用 $xt32-operation 解释XT32面板按键、指示灯、手轮回零或T-MI画面功能。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#0B5D4B"
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true
